@@ -18,11 +18,11 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur kita (ikut urutan ini)
 
-0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
-1. **Scope aset** — domain/repo/edge in-scope.
-2. **Inventaris aset** — DNS, workflow, cache (references/).
-3. **Cek lokal** — `infra_check.py` pada workflow/zona yang diunduh.
-4. **Canary sendiri** — repo/domain uji untuk membuktikan dampak.
+0. **Triase+scope**— listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope aset**— domain/repo/edge in-scope.
+2. **Inventaris aset**— DNS, workflow, cache (references/).
+3. **Cek lokal**— `infra_check.py` pada workflow/zona yang diunduh.
+4. **Canary sendiri**— repo/domain uji untuk membuktikan dampak.
 5. **Artefak + gerbang + tulis.**
 
 ## 2. Kalau ketemu ini, kerjakan itu
@@ -53,4 +53,5 @@ Terbukti = dampak terukur di canary sendiri + kontrol bersih; konfigurasi saja b
 - `references/aset-dns.md`
 - `references/cicd-dos.md`
 - `references/edge-cache.md`
-- `references/lengkap.md`
+- `references/metode-uji.md`
+- `references/permukaan.md`

@@ -22,27 +22,27 @@ kode saja; penjelasan panjangnya di `references/`.
 
 Detail per tahap + routing + chaining: `references/alur-kita.md`.
 
-0. **Triase** — listing aktif, ekonomi fee/reward, known-issues/tracker
+0. **Triase**— listing aktif, ekonomi fee/reward, known-issues/tracker
    dibaca pertama, keterjangkauan maks 5 request; pilih 1–2 kelas fokus
-   dan rute **lebar** (sapu banyak unit) vs **dalam** (satu invariant).
-1. **Scope** — peta in/out, impacts, exclusion, fee/KYC, aturan laporan AI.
-2. **Recon** — inventaris mentah aset in-scope; 5 menit/permukaan tanpa
+   dan rute **lebar**(sapu banyak unit) vs **dalam**(satu invariant).
+1. **Scope**— peta in/out, impacts, exclusion, fee/KYC, aturan laporan AI.
+2. **Recon**— inventaris mentah aset in-scope; 5 menit/permukaan tanpa
    sinyal → lewati, catat.
-3. **Mapping** — unit permukaan, batas kepercayaan, jenis input, sel
+3. **Mapping**— unit permukaan, batas kepercayaan, jenis input, sel
    matriks identitas, ledger cakupan (unit % + metode %).
-4. **Discovery** — routing input→kelas (ID→otorisasi, URL→SSRF, harga→
+4. **Discovery**— routing input→kelas (ID→otorisasi, URL→SSRF, harga→
    logika/race, dst), lead berperingkat, subset metode maks ±40.
-5. **Canary** — akun/objek/fork/data uji sendiri + pasangan kontrol siap
+5. **Canary**— akun/objek/fork/data uji sendiri + pasangan kontrol siap
    sebelum uji dalam; permukaan tak terjangkau ditulis 0%.
-6. **Uji dalam + prove/escalate** — satu invariant per putaran, kontrol
+6. **Uji dalam + prove/escalate**— satu invariant per putaran, kontrol
    negatif pasangan, timebox 45 menit, retry maks 2; chaining hanya
    dari mata rantai terbukti dan tetap in-scope.
-7. **Artefak** — perintah/berkas/angka + sha256; PoC dua kali hasil sama;
+7. **Artefak**— perintah/berkas/angka + sha256; PoC dua kali hasil sama;
    membaca saja bukan dicoba.
-8. **Validasi** — Gate 8 tracker, 9 deprecation, 10 rilis shipping,
+8. **Validasi**— Gate 8 tracker, 9 deprecation, 10 rilis shipping,
    duplikat diri, matriks identitas, fund-loss, 8 pertanyaan gerbang
    (`../../RULES.md` §12) bertimer 30d/2m/5m/10m.
-9. **Laporan** — format venue dulu (skill report-writing); submit, fee,
+9. **Laporan**— format venue dulu (skill report-writing); submit, fee,
    KYC keputusan operator.
 
 Macet → balik mapping/discovery target sama. Metode terblokir → tandai
@@ -81,6 +81,10 @@ cabut kredensial/token/objek uji yang dibuat dan catat pencabutannya.
 ## 5. Detail
 
 - `references/alur-kita.md`
+- `references/discovery.md`
 - `references/katalog.md`
-- `references/lengkap.md`
+- `references/kontes-platform.md`
 - `references/metode-inti.md`
+- `references/triase-scope.md`
+- `references/uji-dalam.md`
+- `references/validasi.md`

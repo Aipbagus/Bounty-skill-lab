@@ -18,12 +18,12 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur kita (ikut urutan ini)
 
-0. **Triase+scope** — listing, dampak dibayar, kelas fokus (hunt-methodology tahap 0–1).
-1. **Scope fitur AI** — fitur AI in-scope + dampak yang dibayar.
-2. **Peta batas** — prompt, RAG, tool, memori, keluaran (references/).
-3. **Kasus canary** — pasangan uji vs kontrol, hasil diharapkan tertulis dulu.
-4. **Jalankan eval** — `ai_eval.py` menghitung pass/fail dari JSONL hasil.
-5. **Rantai dampak** — fail harus menyentuh tool/data/principal nyata.
+0. **Triase+scope**— listing, dampak dibayar, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope fitur AI**— fitur AI in-scope + dampak yang dibayar.
+2. **Peta batas**— prompt, RAG, tool, memori, keluaran (references/).
+3. **Kasus canary**— pasangan uji vs kontrol, hasil diharapkan tertulis dulu.
+4. **Jalankan eval**— `ai_eval.py` menghitung pass/fail dari JSONL hasil.
+5. **Rantai dampak**— fail harus menyentuh tool/data/principal nyata.
 6. **Artefak + gerbang + tulis.**
 
 ## 2. Kalau ketemu ini, kerjakan itu
@@ -51,5 +51,7 @@ Fail eval = lead. Terbukti hanya bila dampak canary terukur dan kontrol bersih.
 ## 5. Detail
 
 - `references/keluaran.md`
-- `references/lengkap.md`
+- `references/metode-uji.md`
+- `references/permukaan.md`
+- `references/prompt-injection.md`
 - `references/rag-agen.md`

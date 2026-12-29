@@ -18,11 +18,11 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur (berurutan, jangan dibalik)
 
-1. **Kumpul (triase awal)** — program aktif dari listing resmi platformnya.
-2. **Saring** — scope, impacts, fee/KYC, crowd, delta segar.
-3. **Skor** — `radar.py` mengurutkan dari JSON lokal.
-4. **Pilih satu** — fokus dalam; jangan loncat program tanpa perintah operator.
-5. **Serahkan ke hunt-methodology** tahap 0 Triase (bukan langsung gali).
+1. **Kumpul (triase awal)**— program aktif dari listing resmi platformnya.
+2. **Saring**— scope, impacts, fee/KYC, crowd, delta segar.
+3. **Skor**— `radar.py` mengurutkan dari JSON lokal.
+4. **Pilih satu**— fokus dalam; jangan loncat program tanpa perintah operator.
+5. **Serahkan ke hunt-methodology**tahap 0 Triase (bukan langsung gali).
 
 ## 2. Kalau ketemu ini, kerjakan itu
 
@@ -49,4 +49,5 @@ Skor hanya urutan gali. Kelayakan akhir = listing resmi + permukaan terjangkau.
 
 ## 5. Detail
 
-- `references/lengkap.md`
+- `references/retro-radar.md`
+- `references/sumber-radar.md`

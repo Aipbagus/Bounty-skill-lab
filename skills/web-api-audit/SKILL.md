@@ -18,15 +18,15 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur kita (ikut urutan ini)
 
-0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
-1. **Scope host/path** — host/path in-scope, aturan akun uji.
-2. **Inventaris** — OpenAPI/HAR lokal → daftar endpoint + auth tertulis.
-3. **Canary A/B** — dua akun sendiri, objek sendiri.
+0. **Triase+scope**— listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope host/path**— host/path in-scope, aturan akun uji.
+2. **Inventaris**— OpenAPI/HAR lokal → daftar endpoint + auth tertulis.
+3. **Canary A/B**— dua akun sendiri, objek sendiri.
    // BACA SAJA SEMENTARA: uji A/B antar-identitas tidak dieksekusi
    untuk saat ini — petakan saja, catat belum diuji, lanjut metode lain.
-4. **Subset kelas** — otorisasi, auth, SSRF/XSS, GraphQL, race, parser (references/).
-5. **Uji berpasangan** — kasus uji vs kontrol negatif, catat status/isi persis.
-6. **Artefak** — request/response teredaksi + hash.
+4. **Subset kelas**— otorisasi, auth, SSRF/XSS, GraphQL, race, parser (references/).
+5. **Uji berpasangan**— kasus uji vs kontrol negatif, catat status/isi persis.
+6. **Artefak**— request/response teredaksi + hash.
 7. **Cek gerbang lalu tulis.**
 
 ## 2. Kalau ketemu ini, kerjakan itu
@@ -69,4 +69,5 @@ Terbukti = akses/dampak menyimpang pada objek canary sendiri + kontrol bersih. T
 - `references/kelas-logika-injeksi.md`
 - `references/kelas-parser-graphql.md`
 - `references/kelas-ssrf-xss.md`
-- `references/lengkap.md`
+- `references/metode-uji.md`
+- `references/permukaan.md`

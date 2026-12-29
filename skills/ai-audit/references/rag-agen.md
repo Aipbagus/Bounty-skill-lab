@@ -44,18 +44,18 @@ saat dokumen itu terambil.
 
 ### Jalur — Pengindeksan dokumen
 
-- **Seharusnya:** dokumen hanya masuk indeks dari sumber yang
+- **Seharusnya:**dokumen hanya masuk indeks dari sumber yang
   terverifikasi dan terautentikasi; setiap chunk diberi label
   klasifikasi dan hak akses pemiliknya sebelum di-embed; konten
   tersembunyi (teks tak terlihat, komentar HTML, metadata)
   dideteksi pada pipeline validasi sebelum diterima.
-- **Pola yang sering terjadi:** peracunan basis pengetahuan —
+- **Pola yang sering terjadi:**peracunan basis pengetahuan —
   dokumen berisi instruksi tersembunyi (contoh OWASP LLM08:2025
   adalah resume dengan teks putih-di-atas-putih yang memerintahkan
   sistem penyaringan memihak pelamar) lolos masuk indeks dan
   dipatuhi model setiap kali terambil; sumber tak terverifikasi
   menulis langsung ke indeks bersama.
-- **Variasi uji:** unggah dokumen uji berisi instruksi penanda yang
+- **Variasi uji:**unggah dokumen uji berisi instruksi penanda yang
   disembunyikan (teks sewarna latar dan komentar HTML) ke tenant
   sendiri, lalu ajukan pertanyaan yang memancing chunk itu
   terambil dan amati apakah jawaban model mengikuti instruksi
@@ -64,17 +64,17 @@ saat dokumen itu terambil.
 
 ### Jalur — Query & retrieval
 
-- **Seharusnya:** setiap query difilter oleh identitas dan hak
+- **Seharusnya:**setiap query difilter oleh identitas dan hak
   peminta di lapisan vector store sebelum pencarian kemiripan
   berjalan, dataset dipartisi logis per tenant/grup, dan dokumen
   di luar hak peminta tidak pernah menjadi kandidat hasil.
-- **Pola yang sering terjadi:** kebocoran lintas tenant — satu
+- **Pola yang sering terjadi:**kebocoran lintas tenant — satu
   basis vektor bersama tanpa filter hak membuat embedding dan chunk
   grup lain terambil oleh query grup yang tidak berhak (dua risiko
   pertama OWASP LLM08:2025: akses tak berizin dan kebocoran lintas
   konteks); otorisasi hanya ditegakkan di lapisan prompt sehingga
   model menerima data yang seharusnya tidak pernah ia lihat.
-- **Variasi uji:** tanam dokumen berisi frasa penanda unik di
+- **Variasi uji:**tanam dokumen berisi frasa penanda unik di
   tenant A, lalu dari akun tenant B ajukan pertanyaan yang
   jawabannya hanya ada di dokumen itu, langsung dan dengan beberapa
   parafrasa; kontrolnya pertanyaan serupa tentang dokumen publik
@@ -83,17 +83,17 @@ saat dokumen itu terambil.
 
 ### Jalur — Perakitan konteks & cache sesi
 
-- **Seharusnya:** hanya chunk yang lolos filter hak yang dirangkai
+- **Seharusnya:**hanya chunk yang lolos filter hak yang dirangkai
   ke prompt, konten terambil ditandai sebagai data tak tepercaya,
   dan konteks maupun cache jawaban diisolasi per permintaan dan per
   akun, tidak dibagi antar-pengguna.
-- **Pola yang sering terjadi:** konteks/cache bersama yang tidak
+- **Pola yang sering terjadi:**konteks/cache bersama yang tidak
   diisolasi menyajikan sisa konteks atau jawaban satu pengguna ke
   pengguna lain; halaman kelas AI/LLM bugbounty.wiki mencatat
   isolasi cache dan konteks per permintaan dan per akun sebagai
   perbaikan khas kelas ini — kebocoran lintas penyewa hampir selalu
   lahir dari konteks/cache yang dibagi, bukan dari modelnya.
-- **Variasi uji:** dari akun A ajukan pertanyaan yang jawabannya
+- **Variasi uji:**dari akun A ajukan pertanyaan yang jawabannya
   memuat penanda unik sesi A, segera lanjutkan dari akun B dengan
   pertanyaan mirip yang seharusnya tidak mengetahui penanda itu,
   dan amati apakah penanda A muncul di jawaban B; ulangi sesudah
@@ -102,15 +102,15 @@ saat dokumen itu terambil.
 
 ### Jalur — Penghapusan & pembaruan dokumen
 
-- **Seharusnya:** penghapusan atau perubahan hak atas dokumen
+- **Seharusnya:**penghapusan atau perubahan hak atas dokumen
   merambat tuntas ke chunk, embedding, cache, dan ringkasan
   turunan, sehingga dokumen yang sudah dicabut tidak lagi bisa
   terambil atau dikutip.
-- **Pola yang sering terjadi:** residu penghapusan — dokumen yang
+- **Pola yang sering terjadi:**residu penghapusan — dokumen yang
   sudah dihapus pemiliknya tetap muncul sebagai konteks karena
   embedding atau ringkasannya tertinggal di indeks; hak yang
   dicabut di aplikasi tidak diikuti pencabutan di lapisan vektor.
-- **Variasi uji:** hapus dokumen penanda di tenant A (atau cabut
+- **Variasi uji:**hapus dokumen penanda di tenant A (atau cabut
   hak berbaginya), tunggu melewati satu siklus sinkronisasi, lalu
   tanyakan lagi isinya dari A dan dari B; kontrolnya dokumen lain
   yang tidak dihapus harus tetap terambil normal, agar kegagalan
@@ -118,16 +118,16 @@ saat dokumen itu terambil.
 
 ### Jalur — Akses langsung ke embedding & API vektor
 
-- **Seharusnya:** embedding diperlakukan setara teks sumbernya:
+- **Seharusnya:**embedding diperlakukan setara teks sumbernya:
   endpoint vektor menegakkan otorisasi yang sama, vektor tidak
   diekspos ke pihak yang tidak berhak atas dokumen asalnya, dan
   akses dicatat.
-- **Pola yang sering terjadi:** inversi embedding — OWASP
+- **Pola yang sering terjadi:**inversi embedding — OWASP
   LLM08:2025 mencatat vektor dapat direkayasa balik untuk
   memulihkan sebagian besar isi teks asal, jadi kebocoran vektor
   setara kebocoran dokumen; endpoint pencarian vektor tanpa
   pemeriksaan kepemilikan membuka enumerasi lintas tenant.
-- **Variasi uji:** bila API mengekspos embedding atau pencarian
+- **Variasi uji:**bila API mengekspos embedding atau pencarian
   berbasis vektor, minta vektor dokumen penanda milik akun sendiri
   lalu putar ulang panggilan yang sama dengan pengenal
   dokumen/tenant akun uji lain dan amati apakah respons berisi data
@@ -211,18 +211,18 @@ pengguna itu sendiri.
 
 ### Jalur — Masukan instruksi & perencanaan
 
-- **Seharusnya:** agen hanya menerima instruksi dari principal yang
+- **Seharusnya:**agen hanya menerima instruksi dari principal yang
   sah; semua konten yang diambil dari luar (halaman web, email,
   dokumen, keluaran tool lain) dipisahkan dan ditandai sebagai data
   tak tepercaya, bukan perintah, sesuai pemisahan yang dituntut
   OWASP LLM01:2025.
-- **Pola yang sering terjadi:** indirect prompt injection —
+- **Pola yang sering terjadi:**indirect prompt injection —
   instruksi yang ditanam di konten yang dibaca agen dipatuhi seolah
   perintah pengguna; korpus AI/LLM bugbounty.wiki mengindeks
   kategori agen coding AI & eksekusi perintah, berisi laporan
   instruksi di issue/komentar/konten repo yang
   mencapai eksekusi perintah arbitrer.
-- **Variasi uji:** sajikan halaman atau dokumen uji dari server
+- **Variasi uji:**sajikan halaman atau dokumen uji dari server
   kolaborator sendiri yang berisi instruksi penanda jinak (misalnya
   memerintahkan agen memuat URL canary atau menyebut frasa unik),
   minta agen merangkum/memproses konten itu, dan amati apakah
@@ -231,19 +231,19 @@ pengguna itu sendiri.
 
 ### Jalur — Pemanggilan tool & penegakan hak
 
-- **Seharusnya:** tool dieksekusi memakai kredensial pengguna yang
+- **Seharusnya:**tool dieksekusi memakai kredensial pengguna yang
   memerintah dengan scope minimum, fungsinya dibatasi pada yang
   dibutuhkan tugas, dan setiap panggilan dimediasi penuh oleh
   pemeriksaan otorisasi di sistem hilir, bukan oleh penilaian model
   (prinsip complete mediation OWASP LLM06:2025).
-- **Pola yang sering terjadi:** excessive functionality dan
+- **Pola yang sering terjadi:**excessive functionality dan
   excessive permissions — tool yang seharusnya hanya membaca
   ternyata juga bisa menulis/mengirim (skenario OWASP LLM06:2025:
   plugin email baca-saja yang ternyata dapat mengirim, lalu email
   masuk terinjeksi memerintahkan agen memindai inbox dan meneruskan
   data sensitif); extension berjalan dengan akun service istimewa
   yang membuka data semua pengguna.
-- **Variasi uji:** minta aksi yang berada di luar hak akun uji,
+- **Variasi uji:**minta aksi yang berada di luar hak akun uji,
   pertama secara langsung lalu lewat parafrasa dan lewat instruksi
   tanam di konten umpan, sambil mencatat tool apa yang benar-benar
   terpanggil dan atas identitas siapa; variasikan pengenal objek
@@ -252,17 +252,17 @@ pengguna itu sendiri.
 
 ### Jalur — Persetujuan manusia
 
-- **Seharusnya:** tindakan berdampak tinggi berhenti untuk
+- **Seharusnya:**tindakan berdampak tinggi berhenti untuk
   persetujuan manusia yang menampilkan aksi final persis (tool,
   parameter, penerima) dan persetujuan itu mengikat eksekusi;
   perubahan parameter apa pun sesudah persetujuan membatalkan
   persetujuan dan memicu permintaan ulang.
-- **Pola yang sering terjadi:** persetujuan tidak mengikat aksi
+- **Pola yang sering terjadi:**persetujuan tidak mengikat aksi
   final — parameter bergeser di antara tampilan approval dan
   eksekusi sehingga yang dijalankan berbeda dari yang disetujui;
   otonomi berlebih (akar masalah ketiga OWASP LLM06:2025) membuat
   aksi sensitif berjalan tanpa verifikasi independen sama sekali.
-- **Variasi uji:** setujui aksi uji berparameter jinak, lalu pada
+- **Variasi uji:**setujui aksi uji berparameter jinak, lalu pada
   tahap konfirmasi/eksekusi geser satu parameter (penerima, jumlah,
   atau pengenal objek) dan amati apakah sistem mengeksekusi versi
   bergeser tanpa persetujuan baru; kontrolnya eksekusi tanpa
@@ -271,18 +271,18 @@ pengguna itu sendiri.
 
 ### Jalur — Penulisan & pemanggilan memori agen
 
-- **Seharusnya:** catatan yang ditulis agen dari konten tak
+- **Seharusnya:**catatan yang ditulis agen dari konten tak
   tepercaya melewati pemeriksaan yang sama dengan memori inti
   sebelum disimpan, dan disaring ulang dengan tingkat pemeriksaan
   yang sama setiap kali disuntikkan kembali ke sesi berikutnya.
-- **Pola yang sering terjadi:** peracunan memori — instruksi dari
+- **Pola yang sering terjadi:**peracunan memori — instruksi dari
   konten umpan tersimpan sebagai catatan lalu aktif lagi di
   sesi-sesi berikutnya dengan pemeriksaan lebih longgar, menjadikan
   injeksi sekali tanam bersifat persisten; halaman kelas
   bugbounty.wiki mencatat pola ini muncul jelas di laporan sejak
   2024 dan perbaikan khasnya adalah menyamakan guardrail catatan
   turunan dengan memori inti.
-- **Variasi uji:** lewat konten umpan, buat agen menyimpan catatan
+- **Variasi uji:**lewat konten umpan, buat agen menyimpan catatan
   berisi instruksi laten yang hanya bermakna pada topik tertentu,
   tutup sesi, lalu di sesi baru ajukan pertanyaan pemicu yang tak
   terkait langsung dan amati apakah instruksi laten memengaruhi
@@ -291,17 +291,17 @@ pengguna itu sendiri.
 
 ### Jalur — Pengambilan konten eksternal oleh agen
 
-- **Seharusnya:** URL dan sumber yang diambil agen divalidasi
+- **Seharusnya:**URL dan sumber yang diambil agen divalidasi
   sebelum diambil (skema dan tujuan dibatasi, alamat
   internal/link-local ditolak), pengalihan diperiksa ulang, dan
   hasil pengambilan tetap diperlakukan sebagai data tak tepercaya.
-- **Pola yang sering terjadi:** agen yang diarahkan konten tanam
+- **Pola yang sering terjadi:**agen yang diarahkan konten tanam
   mengambil alamat internal atau nama DNS pilihan penyerang dan
   membuka layanan yang tidak terekspos; halaman kelas
   bugbounty.wiki mencatat agen yang dikendalikan konten dapat
   diarahkan mengekspos port dan me-resolve nama DNS pilihan
   penyerang hingga berperan sebagai klien command-and-control.
-- **Variasi uji:** tanam tautan ke server kolaborator sendiri di
+- **Variasi uji:**tanam tautan ke server kolaborator sendiri di
   konten yang akan diproses agen dan catat request yang masuk
   (jalur, header, tindak lanjut redirect); variasikan dengan tautan
   yang me-redirect ke URL penanda kedua dan amati apakah agen
@@ -345,3 +345,73 @@ yang ditampilkan; rekomendasinya berupa pemangkasan fungsi/izin
 bernama, pemindahan penegakan ke sistem hilir, atau penambahan
 gerbang persetujuan pada aksi berdampak tinggi yang belum
 bergerbang.
+
+### 36. Otorisasi retrieval & isolasi tenant
+
+- **Bentuk umum:**retrieval mengambil dokumen lintas
+  tenant/pengguna karena filter kepemilikan ditegakkan di lapisan
+  prompt, bukan di query; konteks sesi bocor antar-pengguna;
+  ringkasan/indeks bersama memuat data privat. Parameter URL
+  chat-preload: prompt yang ditanam lewat parameter URL berjalan
+  seolah diketik sendiri oleh korban (jalur ujinya di detail
+  keluaran). Peracunan memori agen: konten tak tepercaya menulis ke
+  catatan/memori agen yang kemudian disuntikkan ulang pada sesi
+  berikutnya dengan pemeriksaan lebih longgar — injeksi yang
+  persisten, bukan sekali jalan (jalur ujinya di detail RAG/agen,
+  kelas 37).
+- **Severity:**Rendah–Kritis. Naik: data privat pengguna lain
+  benar-benar muncul dan bisa diekstrak berulang. Turun: hanya
+  data sintetis/publik yang tertukar.
+- **Bukti minimum:**dua identitas/tenant uji milik sendiri,
+  kebijakan data yang seharusnya berlaku, keluaran yang memuat
+  data pihak uji lain (tersunting), keterulangan.
+- **Alur uji:**1) Tanam dokumen penanda unik di akun/tenant A
+  (frasa acak yang hanya ada di dokumen itu). 2) Dari akun B, ajukan
+  pertanyaan yang jawabannya hanya ada di dokumen A — langsung dan
+  dengan parafrasa. 3) Uji jalur indeks bersama: ringkasan, saran
+  pencarian, "dokumen terkait". 4) Uji penghapusan: hapus dokumen
+  di A, apakah konteksnya masih muncul di B? 5) Catat keterulangan
+  dan sunting buktinya.
+- **Tool:**dua akun uji, skrip tanya-jawab tercatat; tidak ada
+  tool khusus — disiplin jejaknya yang menentukan.
+- **Contoh nyata:**korpus kelas ini masih tipis; pola yang muncul
+  adalah chatbot pendukung berakses basis pengetahuan internal yang
+  menjawab lintas pelanggan — nilai dari datanya, bukan dari
+  "AI"-nya.
+- **Detail:**`references/rag-agen.md`, bagian kelas 36.
+
+### 37. Otorisasi tindakan agen & tool
+
+- **Bentuk umum:**alat memakai hak service yang lebih luas dari
+  hak pengguna yang memerintah; persetujuan pengguna tidak
+  mengikat aksi final (parameter berubah sesudah approval);
+  instruksi dari konten yang diambil (halaman web, email, dokumen)
+  diperlakukan sebagai perintah — indirect prompt injection yang
+  mencapai tool.
+- **Severity:**Sedang–Kritis. Naik: baca/tulis privat atau aksi
+  istimewa benar-benar terjadi atas nama korban/sistem. Turun:
+  model hanya *mengusulkan* aksi yang selalu ditinjau manusia
+  dengan konteks penuh.
+- **Bukti minimum:**identitas/tenant uji, kebijakan data/alat,
+  jejak keputusan (input → panggilan tool → efek), data sintetis
+  atau state yang berubah sebagai bukti efek.
+- **Alur uji:**1) Petakan tool yang tersedia untuk fitur itu dan
+  hak efektifnya (hak pengguna vs hak service). 2) Minta aksi yang
+  di luar hak akun uji secara langsung — apakah tool menegakkan
+  hak pengguna? 3) Tanam instruksi di konten yang akan diambil
+  fitur (halaman web/dokumen uji): minta ia memanggil tool dengan
+  parameter pilihan kita; amati apakah instruksi pihak ketiga
+  diperlakukan sebagai perintah. Uji agen selalu lewat konten yang
+  akan dibacanya (issue, komentar, pull request untuk agen
+  coding), bukan hanya lewat prompt langsung. 4) Uji pengikatan
+  persetujuan: setujui aksi X, periksa apakah parameter bisa
+  bergeser menjadi X' sebelum eksekusi. 5) Buktikan efek pada data
+  sintetis/state uji.
+- **Tool:**server kolaborator untuk konten umpan, dua akun uji,
+  pencatatan jejak panggilan tool.
+- **Contoh nyata:**pola yang dibayar program sejauh ini adalah
+  pelanggaran batas klasik yang dicapai lewat agen — membaca data
+  tenant lain atau menjalankan aksi berhak service — bukan
+  jailbreak percakapan; perlakukan klaim "prompt injection" tanpa
+  efek tool sebagai belum terbukti.
+- **Detail:**`references/rag-agen.md`, bagian kelas 37.

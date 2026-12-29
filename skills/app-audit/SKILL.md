@@ -18,12 +18,12 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur kita (ikut urutan ini)
 
-0. **Triase+scope** — listing, versi shipping, kelas fokus (hunt-methodology tahap 0–1).
-1. **Scope aplikasi** — aplikasi + versi shipping yang in-scope.
-2. **Inventaris lokal** — manifest, permission, exported, dependensi.
-3. **Batas kepercayaan** — IPC, WebView, updater, penyimpanan, wallet native (references/).
-4. **Canary** — akun/data uji sendiri di device/emulator.
-5. **Uji berpasangan** + artefak (log/screenshot teredaksi).
+0. **Triase+scope**— listing, versi shipping, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope aplikasi**— aplikasi + versi shipping yang in-scope.
+2. **Inventaris lokal**— manifest, permission, exported, dependensi.
+3. **Batas kepercayaan**— IPC, WebView, updater, penyimpanan, wallet native (references/).
+4. **Canary**— akun/data uji sendiri di device/emulator.
+5. **Uji berpasangan**+ artefak (log/screenshot teredaksi).
 6. **Cek gerbang lalu tulis.**
 
 ## 2. Kalau ketemu ini, kerjakan itu
@@ -52,6 +52,7 @@ Terbukti = penyimpangan di rilis shipping dengan data canary + kontrol bersih.
 ## 5. Detail
 
 - `references/ipc-penyimpanan.md`
-- `references/lengkap.md`
+- `references/metode-uji.md`
+- `references/permukaan.md`
 - `references/updater-webview.md`
 - `references/wallet-native.md`

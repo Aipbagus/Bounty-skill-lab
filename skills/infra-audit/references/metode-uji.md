@@ -1,0 +1,111 @@
+# Metode Uji — infra-audit
+
+## Varian uji
+
+- **Cache input tak terkunci & Host-ignoring key (kelas 25):**
+  header/parameter pengubah respons di luar kunci cache; kunci
+  hanya-path meracuni lintas-vhost (Pingora). Selalu cache-buster
+  milik sendiri.
+- **Cache internal framework (kelas 25):**parameter internal pengubah
+  tipe respons tak terkunci di cache framework (Top-10 2025 #7),
+  bukan hanya CDN.
+- **Desync tunnel Upgrade + obfuskasi TE (kelas 24):**proxy
+  passthrough mentah tanpa 101 backend melewati ACL/WAF; buktikan
+  hanya pada antrean canary sendiri.
+- **HTTP/2 CONNECT (kelas 24/17):**primitif SSRF/pindai internal yang
+  dilewatkan cek SSRF HTTP/1 (Top-10 2025 #9).
+- **Cache CI job-rendah → job-rilis (kelas 28):**cache bersama tak
+  bertanda tangan dipulihkan job pemegang token publikasi; buktikan
+  di replika sendiri.
+- **Takeover × cookie parent (kelas 27/19):**subdomain menggantung
+  menerima cookie sesi berdomain parent; bukti sesi sendiri, laporkan
+  segera, lepaskan klaim.
+
+
+## Catatan hunt infra
+
+- Dua permukaan yang paling mudah terlupa (saran API): **worker/
+  webhook sesudah respons HTTP**(otorisasi asinkron — dinilai di
+  berkas 02 kelas 15) dan **updater/installer sesudah aplikasi
+  terpasang**(dinilai di berkas 04).
+- Aset nonproduksi (staging, dev, demo) sering in-scope sebagai domain
+  tetapi datanya produksi — periksa kebijakan program soal lingkungan
+  mana yang dihitung.
+
+
+## Deception pasif & kelas tipis edge
+
+Triase deception pasif sebelum probe aktif (banner umpan, layanan tak
+masuk akal, objek tanpa fungsi bisnis; indikator lemah bukan vonis,
+tersangka belum dipakai dari permukaan hunt), watermark canary
+catatan verifikasi lewat ekspor/log, revalidasi cache privat sesudah
+pencabutan (304 sesudah cabut = temuan), kesepakatan parser sebelum
+efek samping, SPF/DKIM/DMARC domain sendiri, bucket/presigned +
+artefak ekspor sesudah cabut, cache CI + catatan verifikasi artefak,
+amplifikasi DoS terukur terbatas pada aset sendiri. Lab .
+
+
+## Edge/cache/updater
+
+Cache self-poison/revision affinity, subdomain trust-correlation,
+0.CL/client desync koneksi sendiri, updater verify-race/verified
+tuple, FFI parser fuzz/cursor concordance. Lab ,
+, .
+
+
+## Traffic, scope, dan audit log
+
+Audit per modul: impor traffic HAR/Burp teredaksi ->
+template endpoint + petunjuk parameter, antrean draf terkunci host
+(header kredensial hanya boleh dihapus, operator yang mengirim)
+..; tambang secrets/endpoint JS keluaran teredaksi, fase
+scan aktif cek scope ulang, konfigurasi berlapis + workspace
+dedupe/atomik/join aman ..; approval fingerprint persis +
+engagement allow/deny/max_risk, audit append-only tanpa rahasia,
+rencana uji confirm/refute berbukti ..; kirim cloud
+approval hash teks persis .
+
+
+## Konfigurasi agen dan supply-chain skill
+Konfigurasi agen adalah permukaan eksekusi: hooks, MCP, izin, env,
+dan berkas instruksi dipindai seperti kode; skill pihak ketiga
+adalah artefak supply-chain yang ditinjau dan di-pin sebelum
+dipasang, tidak pernah dari unggahan ulang tak resmi. Peta
+trifecta mematikan per alur agen (data privat + konten tak
+tepercaya + kanal keluar dalam satu runtime) dan putus satu
+kakinya. Lab ...
+
+
+## CI cache lintas ref
+
+- **restore-keys fallback:**ref asing panaskan cache prefix sama, build protected memakai fallback; terbukti bila artefak penanda asing dikonsumsi. Kontrol: exact key + hash lockfile.
+
+
+## Metode tambahan
+
+- **Admission webhook timeout fail-open:**Aset/input: cluster lokal, validating webhook canary sengaja lambat melewati timeout saat admission workload penanda. Kontrol negatif: webhook menjawab cepat menolak workload yang sama. Vonis: TERBUKTI bila workload terlarang tetap admitted saat timeout (failurePolicy longgar); tidak terbukti bila timeout menolak/menunda admission. Batas izin: cluster lokal/namespace canary sendiri.
+- **HTTP/3 QPACK header differential:**Aset/input: proxy HTTP/3 + backend canary sendiri, header duplikat/kasus campuran yang ter-decode beda di proxy (ACL) vs backend (otorisasi). Kontrol negatif: header tunggal kanonis memberi keputusan sama di dua lapisan. Vonis: TERBUKTI bila proxy mengizinkan berdasar nilai satu dan backend bertindak berdasar nilai lain pada resource canary; tidak terbukti bila salah satu lapisan menolak duplikat. Batas izin: proxy/backend canary sendiri atau scope tertulis, tanpa desync antrean pihak lain.
+
+
+## Metode tool — amass
+
+- **ASN/blok IP → host di luar daftar subdomain:**reverse mapping organisasi
+  menemukan host in-scope yang tak ada di daftar awal, kepemilikan terverifikasi.
+  Kontrol: IP tetangga bukan milik target tidak diklaim.
+- **Sertifikat SAN liar:**nama di SAN yang tak ter-resolve ditelusuri;
+  vonis bila nama SAN hidup dan milik target. Kontrol: nama acak tidak ada.
+- **Diff permukaan antarwaktu:**enumerasi berkala, host baru/menghilang;
+  vonis bila host baru terverifikasi scope. Kontrol: snapshot sama diulang tetap.
+Hasil mentah = lead; vonis dari verifikasi kepemilikan/scope, bukan output tool.
+
+
+## Metode tool — subfinder, naabu, dnsx
+
+- **subfinder **subdomain menggantung, rekursi label,
+  wildcard gate. Kontrol: label acak tidak resolve, wildcard terdeteksi.
+- **naabu **port non-HTTP terbuka, rantai CDN-aware,
+  rate policy. Kontrol: port tertutup diam, host canary dikenal.
+- **dnsx **resolusi massal, dangling record, wildcard.
+  Kontrol: nama mustahil NXDOMAIN, wildcard sama untuk label acak.
+- Jalankan lewat `runner.py tool-rencana <tool> kunci=nilai` sesudah
+  scope tertulis; hasil mentah = lead, bukan temuan.

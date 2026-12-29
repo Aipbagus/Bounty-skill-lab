@@ -25,45 +25,45 @@ Aplikasi). Catatan riset: `~/workspace/research_notes/katalog-bug-20261204/`.
 ## Cara memakai katalog ini (aturan pakai)
 
 1. **Checklist dibangun dari model target, bukan dari seluruh
-   katalog.** Petakan dulu aset bernilai, aktor, batas kepercayaan,
+   katalog.**Petakan dulu aset bernilai, aktor, batas kepercayaan,
    dan siklus hidup target (tahap alur kita hunt-methodology), lalu pilih
    5–8 kelas yang masuk akal dari berkas permukaan yang relevan.
    Katalog penuh adalah peta, bukan daftar centang wajib.
-2. **Status dicatat per hipotesis, bukan per kelas.** Pakai status:
+2. **Status dicatat per hipotesis, bukan per kelas.**Pakai status:
    `tidak relevan` · `belum ditinjau` · `kontrol terkonfirmasi` ·
    `anomali` · `temuan terbukti`. "BOLA diperiksa" tidak berarti apa
    pun tanpa objek, role, dan transisi yang dicakup.
-3. **Satu entri kanonis per kelas.** Permukaan primer sebuah kelas
+3. **Satu entri kanonis per kelas.**Permukaan primer sebuah kelas
    ditentukan oleh **tempat kontrol seharusnya ditegakkan**, bukan
    tempat gejala terlihat. Contoh: aplikasi Android menampilkan data
    akun lain karena API tidak memeriksa kepemilikan → kelas primernya
    BOLA di Web/API, bukan penyimpanan lokal Android. Kelas yang sama
    ditautkan silang dari permukaan lain, tidak diduplikasi.
-4. **Akar masalah dan dampak adalah field terpisah.** RCE, account
+4. **Akar masalah dan dampak adalah field terpisah.**RCE, account
    takeover, dan info disclosure sering adalah *dampak*; akar
    masalahnya deserialisasi, otorisasi hilang, atau kebocoran cache.
    Saat mencatat lead, tulis keduanya — ini juga sidik jari untuk
    cek duplikat (Gate 8/8X).
-5. **Pisahkan putaran cakupan dari putaran kedalaman.** Setelah
+5. **Pisahkan putaran cakupan dari putaran kedalaman.**Setelah
    pemetaan, pilih 2–3 batas bernilai tertinggi dan telusuri sampai
    state akhir (accounting sepanjang siklus hidup posisi, izin
    sesudah perubahan identitas, otorisasi job sesudah role dicabut).
    Kegagalan utama berburu berbekal checklist: menganggap "semua
    permukaan disentuh" sama dengan "semua kontrol penting dievaluasi".
-6. **Angka korpus adalah sinyal, bukan estimasi peluang.** Volume
+6. **Angka korpus adalah sinyal, bukan estimasi peluang.**Volume
    laporan memory corruption (25 ribu) tidak membuatnya prioritas di
    atas accounting Web3 untuk profil kami. Tren yang naik (kontrak
    pintar ×4,1 pangsa laporan terbaru; DOM XSS; deserialisasi tak
    aman; XXE; SQL injection) berguna sebagai pengingat cakupan.
-7. **Nomor kelas bersifat append-only.** Kelas baru selalu mendapat
+7. **Nomor kelas bersifat append-only.**Kelas baru selalu mendapat
    nomor berikutnya (kelas 39 dst.) dan tidak pernah mengubah nomor
    lama, agar rujukan dari dossier, lead register, dan skill tidak
    pernah rusak. Subentri memakai huruf (21A/21B).
 
 Setiap entri kelas di berkas 01–05 memuat, selain bentuk umum,
-severity, dan bukti minimum: **alur uji** (langkah kerja per kelas),
-**tool** (dari toolchain yang benar-benar terpasang — lihat daftar
-di ../hunt-methodology/SKILL.md `hunt`), dan **contoh nyata** dari laporan
+severity, dan bukti minimum: **alur uji**(langkah kerja per kelas),
+**tool**(dari toolchain yang benar-benar terpasang — lihat daftar
+di ../hunt-methodology/SKILL.md `hunt`), dan **contoh nyata**dari laporan
 disclosed bugbounty.wiki (halaman kelas dibaca 4 Des 2026;
 pengembangan katalog pada tanggal yang sama menambah kelas 39
 prototype pollution sebagai entri tersendiri, memisah 21A
@@ -71,7 +71,7 @@ deserialisasi dari 21B XXE, dan melengkapi clickjacking/open
 redirect di kelas 19).
 
 Pengembangan putaran kelima (8 Des 2026) menambah sudut kedua di
-setiap kelas: **Pola pertahanan (sudut auditor)** — bagaimana
+setiap kelas: **Pola pertahanan (sudut auditor)**— bagaimana
 program seharusnya melindungi diri dari serangan kelas itu, dalam
 tiga lapis: kontrol pencegahan utama yang konkret per mekanisme
 kelas (bukan nasihat generik), lapisan pendukung berupa deteksi,
@@ -104,10 +104,10 @@ setiap kelas, ditambang dari halaman kelas bugbounty.wiki, repo
 GitHub tepercaya per domain (SWC Registry, Trail of Bits
 building-secure-contracts, PayloadsAllTheThings, HackTricks, OWASP
 MASTG & LLM Top 10, riset PortSwigger, dokumentasi resmi
-Chainlink/GitHub/Electron): **cara kerja seharusnya** — model
+Chainlink/GitHub/Electron): **cara kerja seharusnya**— model
 perilaku benar program/fitur itu (alur yang dimaksud, invarian dan
 titik validasi yang ditegakkan implementasi yang benar), dan
-**pola berhasil — yang dicari** — bentuk bug konkret yang terbukti
+**pola berhasil — yang dicari**— bentuk bug konkret yang terbukti
 berulang kali menghasilkan laporan disclosed untuk kelas itu.
 Pasangan ini adalah alat pemetaan hunt: pegang model "seharusnya",
 lalu cari penyimpangannya persis di titik yang disebut pola
@@ -116,7 +116,7 @@ berhasilnya.
 Pengembangan putaran kedua (4 Des 2026 malam) menambang 17 halaman
 kelas wiki yang belum dibaca, panduan bugbounty.fyi/learn dan
 /advanced, serta Hall of Fame Immunefi. Hasilnya: hampir setiap
-kelas kini juga memuat **pola terbukti (korpus)** — kategori teknik
+kelas kini juga memuat **pola terbukti (korpus)**— kategori teknik
 yang benar-benar menghasilkan laporan disclosed, lengkap dengan
 jumlah laporannya (mis. korpus BAC: bypass login & autentikasi
 2.284 teknik; korpus ATO: penautan OAuth 169, manipulasi respons
@@ -142,11 +142,11 @@ Pasangan di repo ini: metode hunt lengkap ada di `skills/hunt/`
 format per venue ada di skill `../report-writing/SKILL.md`
 (`skills/hunt/ (../report-writing/SKILL.md)`); radar program di skill
 `../program-radar/SKILL.md` (`skills/hunt/ (../program-radar/SKILL.md)`). Katalog ini adalah
-**indeks kelasnya** — checklist uji per famili tetap di referensi,
+**indeks kelasnya**— checklist uji per famili tetap di referensi,
 katalog menunjuk ke sana. Skill `hunt` merujuk katalog ini
 secara eksplisit sebagai indeks kelas resmi di **Scope**
 (penyusunan daftar hipotesis: pilih 5–8 kelas, catat nomor kelas +
-status per hipotesis) dan **Uji dalam** (pemilihan hipotesis, putaran
+status per hipotesis) dan **Uji dalam**(pemilihan hipotesis, putaran
 cakupan vs kedalaman, pencatatan nomor kelas pada setiap lead).
 
 ## Indeks kelas global (statistik bugbounty.wiki, 4 Des 2026)
@@ -226,11 +226,11 @@ dampak itu:
 
 ## Contoh laporan nyata untuk dipelajari
 
-- **RCE** — write-up Google $90.000; GitHub Pages (beberapa RCE via
+- **RCE**— write-up Google $90.000; GitHub Pages (beberapa RCE via
   konfigurasi Kramdown tidak aman) $25.000; KindleDrip (dari alamat
   email Kindle ke pemakaian kartu kredit korban) $18.000; Tailscale
   (DNS rebinding) $10.000.
-- **Account takeover** — membuka kunci mobil merek besar dari jarak
+- **Account takeover**— membuka kunci mobil merek besar dari jarak
   jauh (Nov 2026); Telegram Desktop: ATO satu klik via injeksi IPC;
   rantai 4 bug lewat WebView rewards → ATO penuh.
 - Setiap halaman kelas di bugbounty.wiki adalah pelajaran: cara kerja

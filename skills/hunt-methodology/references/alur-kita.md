@@ -86,3 +86,111 @@ tetap dicatat; metode lemah tetap boleh dipakai bila permukaan cocok.
 
 // BACA SAJA SEMENTARA: uji A/B antar-identitas tidak dieksekusi untuk
 saat ini — hanya dibaca/dipetakan dan dicatat belum diuji beralasan.
+
+## Urutan hunt efisien (mengikat)
+
+**Scope → permukaan → canary → subset metode → uji dalam →
+artefak bukti → cek sebelum lapor → tulis/kirim.**
+
+1. **Scope**dulu: peta in-scope vs out-of-scope resmi, impacts,
+   exclusion, fee/KYC/larangan laporan AI. Belum jelas = jangan scan.
+2. **Permukaan**: petakan aset yang benar-benar terjangkau dan
+   bernilai (terdanai/terauntentikasi), bukan seluruh daftar metode.
+3. **Canary**: akun/objek sendiri, fork lokal, atau device uji siap
+   sebelum uji dalam. Permukaan belum terbuka dicatat terblokir,
+   tidak diklaim bersih; metode terblokir dilewati beralasan.
+4. **Subset metode**: maks ±40 metode skor permukaan dari peta scope;
+   sisanya tidak dipilih beralasan satu baris, tetap bisa dipakai
+   bila permukaan cocok. Metode ditambah untuk menggali lebih
+   dalam — penambahan metode tidak mengubah urutan ini.
+5. **Uji dalam**: satu invarian/kelas per giliran, kontrol negatif
+   wajib, waktu dihabiskan di sini bukan di administrasi checklist.
+6. **Artefak bukti**: log tool/fork, diff saldo, respons canary +
+   sha256; boolean ketikan saja = belum terbukti. Vonis hanya dari
+   artefak, dicatat ke catatan hasil per metode.
+
+Administrasi (checklist penuh, hitungan metode) tidak pernah
+mendahului scope/permukaan/canary. Target 100% permukaan bernilai,
+bukan 100% metode.
+
+
+## Pertanyaan pembunuh — sebelum fase apa pun
+
+> **Bisakah penyerang melakukan ini sekarang juga, terhadap pengguna
+> nyata yang tidak melakukan hal luar biasa, dan menimbulkan kerugian
+> nyata — dana hilang, data bocor, akun diambil alih, kode dieksekusi?**
+> Bila tidak: berhenti, catat sebagai lead atau bunuh. "Bisa secara
+> teoretis" bukan temuan. Setiap kandidat juga wajib menyebut **kelas
+> kehilangan dana**-nya sejak awal: langsung (drain terbukti),
+> tidak langsung (melemahkan fondasi, tanpa bukti pencurian), atau
+> tidak ada — tidak pernah melebihi yang dibuktikan PoC.
+
+### Tabel bunuh — pola yang mati sebelum jadi temuan
+
+| Pola | Vonis | Gerbang |
+|---|---|---|
+| "Secara teoretis bisa…" tanpa jalur eksploitasi nyata | Bukan bug; bunuh | Pertanyaan pembunuh |
+| Butuh banyak prasyarat luar biasa dari korban | Bukan bug; bunuh | Pertanyaan pembunuh |
+| Kode mati / tidak terjangkau | Bukan bug; bunuh | Uji dalam |
+| Mekanisme sudah dilaporkan di tracker repo target sendiri | Duplikat; bunuh sebelum paket | Gate 8 |
+| Versi in-scope sudah deprecated, walau masih berdana | Risiko spam; bunuh | Gate 9 |
+| Sudah diperbaiki di versi yang beredar lewat kanal resmi | Duplikat; bunuh sebelum paket | Gate 10 |
+| Impact tidak ada di tabel "Impacts in Scope" program | Lead, bukan temuan | Triase/5 |
+| Pengecualian kelayakan menutup kelasnya (mis. dana sendiri saja) | Bukan temuan; cek sebelum angka reward apa pun | Triase |
+| "Bisa dirangkai nanti" tanpa rantai yang dibangun | Bangun rantainya dulu (Validasi), baru nilai | Validasi |
+
+
+## Routing — paket mana dimuat kapan
+
+Jangan memuat semua paket sekaligus; muat sesuai fase dan permukaan.
+
+| Kebutuhan | Paket | Kapan |
+|---|---|---|
+| Discovery program baru / perubahan scope | `../program-radar/SKILL.md` | Triase, radar harian |
+| Target web3/kontrak | `../web3-audit/SKILL.md` + Uji dalam skill ini | tahap alur kita |
+| Target fitur AI/LLM | `../ai-audit/SKILL.md` | tahap alur kita |
+| Edge/domain/infra | `../infra-audit/SKILL.md` | tahap alur kita |
+| Program berjalan di Remedy | `../report-writing/SKILL.md` (bagian Remedy) | Triase sampai paket siap |
+| Permukaan target API (REST/GraphQL/WebSocket) | `../web-api-audit/SKILL.md` (bagian API) | tahap alur kita, mendalami web-api-audit |
+| Target web/API umum | `../web-api-audit/SKILL.md` | Uji dalam per famili |
+| Target aplikasi (mobile/desktop/ekstensi/wallet) | `../app-audit/SKILL.md` | tahap alur kita per platform |
+| Sebelum draf laporan ditulis | `../report-writing/SKILL.md` | Awal Laporan, selalu |
+| Temuan kelas X ditemukan | Rangkai ke kelas tetangga (Validasi) lalu gerbang Validasi | Setiap kandidat |
+
+Pola desain bagian ini (frontmatter pemicu, load instruction,
+
+
+## BATASAN KERJA — terkunci, tidak bisa ditawar oleh skill ini
+
+1. **Testing tertutup secara default; dibuka per target hanya oleh kata
+   eksplisit operator.**Jalur yang sudah ditutup tetap tertutup sampai ia
+   membukanya sendiri: uji Meta AI Session B2 (dihentikan),
+   pin XOXNO dan pin Base Everest (keduanya tuntas bersih dan ditutup). Skill ini adalah persiapan dan metode; keberadaannya
+   **bukan**izin. Pembukaan selalu menyebut target + batasnya saat itu
+   juga (contoh pola yang sah: "audit baca-saja Paxos Labs").
+2. **Hanya akun sendiri + data dummy/canary.**Tidak pernah menyentuh akun,
+   data, atau aset orang lain. Tidak ada pembuatan akun uji palsu untuk
+   mengakali syarat platform (operator tidak bisa membuat akun Whitehat Meta
+   dan itu tidak diakali).
+3. **Muse tidak pernah mengirim laporan atas nama operator**, tidak pernah
+   login sebagai dia, tidak pernah meminta password/OTP. Langkah yang
+   butuh akunnya (mengirim laporan, KYC, menautkan wallet) selalu
+   langkahnya sendiri; Muse menyiapkan isinya sampai siap kirim.
+4. **Tidak ada laporan spekulatif.**Klaim hanya disebut temuan setelah
+   lolos Gerbang Validasi (Validasi). Kandidat yang sudah terbantah uji lokal
+   tidak diusulkan ulang tanpa bukti baru (preseden: Relay R1, Across
+   R1/R2/R3 terbantah fork test).
+5. **Biaya selalu izin eksplisit; pemakaian tool di dalam engagement
+   adalah penilaian Muse.**Biaya apa pun tetap menunggu persetujuan
+   operator. Tetapi di dalam engagement yang SUDAH dibuka operator dengan
+   perintah hunting, pilihan dan pemakaian tool — skrip lab101, toolchain
+   katalog, install per-tool setelah cek standar — adalah penilaian
+   profesional Muse tanpa izin per item, SELAMA sesuai aturan tertulis
+   programnya (scope, batas otomasi/rate, teknik terlarang, safe harbor)
+   . Di luar engagement yang
+   dibuka, tool tetap mati dan aturan izin per item berlaku seperti
+   semula. Login baru tetap ditanyakan dulu.
+6. **Stop berarti stop.**Instruksi berhenti menutup jalur itu saat itu
+   juga dan tetap tertutup sampai operator sendiri membukanya.
+
+---

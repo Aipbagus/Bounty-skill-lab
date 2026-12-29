@@ -18,14 +18,14 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur kita (ikut urutan ini)
 
-0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
-1. **Scope kontrak** — kontrak + impacts in-scope dari listing resmi.
-2. **Peta permukaan** — fungsi external/public, peran, aset yang bergerak.
-3. **Pindai lokal** — `web3_scan.py` menghasilkan lead berbaris, bukan temuan.
-4. **Pilih invariant** — akuntansi, akses, oracle, signature, upgrade, bridge (references/).
-5. **Buktikan di fork** — PoC lokal terukur + kontrol negatif pasangan.
-6. **Cek gerbang** — tracker, deprecation, rilis shipping, duplikat.
-7. **Tulis** — fund-loss direct/indirect/none sesuai yang PoC buktikan.
+0. **Triase+scope**— listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope kontrak**— kontrak + impacts in-scope dari listing resmi.
+2. **Peta permukaan**— fungsi external/public, peran, aset yang bergerak.
+3. **Pindai lokal**— `web3_scan.py` menghasilkan lead berbaris, bukan temuan.
+4. **Pilih invariant**— akuntansi, akses, oracle, signature, upgrade, bridge (references/).
+5. **Buktikan di fork**— PoC lokal terukur + kontrol negatif pasangan.
+6. **Cek gerbang**— tracker, deprecation, rilis shipping, duplikat.
+7. **Tulis**— fund-loss direct/indirect/none sesuai yang PoC buktikan.
 
 ## 2. Kalau ketemu ini, kerjakan itu
 
@@ -57,7 +57,8 @@ Lead dari pindai ≠ bug. Terbukti hanya sesudah PoC fork menunjukkan penyimpang
 
 - `references/akuntansi-akses.md`
 - `references/interaksi-signature.md`
-- `references/lengkap.md`
+- `references/metode-uji.md`
 - `references/oracle-state.md`
+- `references/permukaan.md`
 - `references/token-liveness.md`
 - `references/upgrade-bridge.md`

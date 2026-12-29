@@ -20,14 +20,14 @@ kode saja; penjelasan panjangnya di `references/`.
 
 ## 1. Alur kita — tahap 8 Validasi, tahap 9 Laporan
 
-1. **Validasi dulu** — 8 pertanyaan gerbang + Gate 8/9/10 (RULES §12) sebelum kalimat pertama.
-3. **Format venue** — field wajib, batas, severity, syarat PoC dari listing resmi.
-3. **Fakta terverifikasi** — fungsi/baris/angka persis dari artefak.
-4. **Struktur** — ringkasan, dampak, reproduksi, kontrol negatif, fund-loss, perbaikan.
-5. **Cek mesin** — `report_check.py` menolak seksi hilang/placeholder.
-6. **Baca sebagai triager** — klaim tidak melebihi PoC; validasi bertimer
+1. **Validasi dulu**— 8 pertanyaan gerbang + Gate 8/9/10 (RULES §12) sebelum kalimat pertama.
+3. **Format venue**— field wajib, batas, severity, syarat PoC dari listing resmi.
+3. **Fakta terverifikasi**— fungsi/baris/angka persis dari artefak.
+4. **Struktur**— ringkasan, dampak, reproduksi, kontrol negatif, fund-loss, perbaikan.
+5. **Cek mesin**— `report_check.py` menolak seksi hilang/placeholder.
+6. **Baca sebagai triager**— klaim tidak melebihi PoC; validasi bertimer
    30 detik reality check, 2 menit dampak, 5 menit dedup, 10 menit kualitas.
-7. **Kirim** — keputusan operator; fee/submit bukan langkah skill ini.
+7. **Kirim**— keputusan operator; fee/submit bukan langkah skill ini.
 
 ## 2. Kalau ketemu ini, kerjakan itu
 
@@ -54,4 +54,6 @@ Laporan siap hanya bila cek mesin lulus + gerbang 8/9/10 bersih +
 
 ## 5. Detail
 
-- `references/lengkap.md`
+- `references/bukti-paket.md`
+- `references/format-venue.md`
+- `references/standar-laporan.md`
