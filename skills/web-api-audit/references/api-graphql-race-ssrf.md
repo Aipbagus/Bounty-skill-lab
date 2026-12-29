@@ -2,13 +2,13 @@
 
 GraphQL dalam, koneksi persisten/CSWSH, paritas versi/klien, resource/business-flow, race finansial, SSRF baca-balik + SSPP, dan unsafe consumption.
 
-Rujukan § API: §0–3 alur di `references/api-alur.md`, §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`; famili annex di detail famili.
+Rujukan § API: §0–3 alur di `references/api-alur.md`, §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`; famili referensi di detail famili.
 
 ---
 
 ### 4.6 GraphQL dalam
 
-Loop dasar: annex famili 8. Pendalaman dari dua buku/sumber
+Loop dasar: referensi famili 8. Penggalian dari dua buku/sumber
 terverifikasi — *Black Hat GraphQL* (Aleks & Farhi, No Starch 2023)
 dan riset Escape (Kalos & Carossio; 130.000+ endpoint di *State of
 GraphQL Security 2023*; ±200.000 GraphQL API dari scan 1 juta domain,
@@ -107,7 +107,7 @@ resolver yang lolos, bukan introspeksinya. [RISET-3 JL-1; RISET-1 §2, §4]
 
 ### 4.7 WebSocket & koneksi persisten / asinkron
 
-Loop penuh: annex famili 16 (tiga keputusan dipisah — autentikasi
+Loop penuh: referensi famili 16 (tiga keputusan dipisah — autentikasi
 koneksi, otorisasi per-kanal/per-event, nasib pekerjaan setelah
 pencabutan). Penegasan dari sisi API:
 
@@ -115,7 +115,7 @@ pencabutan). Penegasan dari sisi API:
   per pesan adalah pola gagalnya; uji langganan sesi A ke kanal
   objek/tenant B, kirim event/aksi tulis lewat koneksi yang dibuka
   dengan konteks peran rendah, dan uji reconnect dengan token
-  kedaluwarsa/sudah dicabut. [annex famili 16]
+  kedaluwarsa/sudah dicabut. [referensi famili 16]
 - **Cross-Site WebSocket Hijacking (CSWSH)** adalah bagian dari
   keluarga request forgery di *Black Hat GraphQL* Ch. 9 dan berlaku
   umum untuk WebSocket ber-autentikasi cookie tanpa validasi Origin:
@@ -123,11 +123,11 @@ pencabutan). Penegasan dari sisi API:
   korban. [RISET-2 §4]
 - Hasil job/ekspor asinkron yang bisa diunduh siapa pun pemegang
   tautannya tanpa batas waktu adalah BOLA orde-dua — uji dengan
-  sesi B dan sesi anonim. [annex famili 1, 16]
+  sesi B dan sesi anonim. [referensi famili 1, 16]
 
 ### 4.8 Paritas versi & klien (API9:2023)
 
-Loop dasar: annex famili 13. Pendalaman dari inventaris §2 Tahap A:
+Loop dasar: referensi famili 13. Penggalian dari inventaris §2 Tahap A:
 
 - **Diff antarversi:** turunkan/naikkan nomor versi pada path yang
   sama dan bandingkan respons (status, skema field, keberadaan
@@ -189,7 +189,7 @@ Loop dasar: annex famili 13. Pendalaman dari inventaris §2 Tahap A:
 
 ### 4.10 Race condition pada API finansial/trading
 
-Loop dasar: annex famili 9. Pola disclosed yang berulang dan dibayar
+Loop dasar: referensi famili 9. Pola disclosed yang berulang dan dibayar
 [RISET-3 §E] — satu-satunya gerbang finansial yang runtuh oleh
 konkurensi adalah **check-then-act non-atomik**:
 
@@ -214,7 +214,7 @@ konkurensi adalah **check-then-act non-atomik**:
 
 ### 4.11 SSRF lewat parameter API (API7:2023) + SSPP
 
-Loop dasar SSRF: annex famili 12. Pola disclosed yang dibayar
+Loop dasar SSRF: referensi famili 12. Pola disclosed yang dibayar
 [RISET-3 §G] — SSRF yang dibayar selalu punya **jalur baca-balik**
 atau **jalur pintas validasi**:
 

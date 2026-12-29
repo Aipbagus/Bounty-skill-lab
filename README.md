@@ -1,4 +1,4 @@
-# bounty-skill-lab
+# Bounty-skill-lab
 
 Ini skill bug bounty kami. Susunannya sederhana: **satu skill, satu folder**.
 Penjelasan panjang tinggal di `references/` folder itu, kode yang
@@ -40,7 +40,7 @@ fund-loss, 8 pertanyaan gerbang. Detail tiap tahap ada di:
 Metode adalah acuan, bukan batas: sesudah subset dicoba tetap gali sampai
 celah terkecil. Metode terblokir dilewati beralasan, bukan titik berhenti.
 Vonis nol hanya untuk metode yang benar-benar dicoba dengan artefak.
-Tutup ronde: cabut kredensial/objek uji, catat buku hasil.
+Tutup ronde: cabut kredensial/objek uji, catat hasilnya.
 
 ## Install
 
@@ -68,8 +68,9 @@ README.md                       # berkas ini
 
 Aturan penempatan: berkas baru masuk folder skill pemiliknya; topik baru yang
 benar-benar mandiri jadi folder skill baru; tidak ada berkas `*-detail-*` di
-akar dan tidak ada folder per sumber eksternal — pola dari sumber lain
-ditulis ulang sebagai metode kami dengan atribusi di skill pemiliknya.
+akar dan tidak ada folder/seksi per sumber luar. Materi dari luar dilebur ke
+topik yang sudah ada — yang ditambah hanya isi metode, invarian, kode, atau
+deskripsinya, ditulis sebagai metode kami.
 
 ## Kode tiap skill (cek sendiri)
 
@@ -83,7 +84,4 @@ Penjelasan panjang tidak di SKILL.md, tapi di `references/`.
 
 ## Status
 
-Repo privat kami. Isinya metodologi kami sendiri plus arena
-web3/web-api/aplikasi/AI/infra, laporan, dan radar, ditata dengan
-susunan di atas. Belum menggantikan repo skill/lab lama sampai terbukti
-enak dipakai di hunt sungguhan.
+Repo privat kami, dipakai untuk hunt kami sendiri.

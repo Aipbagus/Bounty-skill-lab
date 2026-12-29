@@ -2,7 +2,7 @@
 
 Status tooling terverifikasi, penegasan bukti khas API, gerbang/pagar, checklist lapangan, daftar jangan-lapor, sumber, yang ditolak saat riset, dan gerbang promosi status kandidat.
 
-Rujukan § API: §0–3 alur di `references/api-alur.md`, §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`; famili annex di detail famili.
+Rujukan § API: §0–3 alur di `references/api-alur.md`, §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`; famili referensi di detail famili.
 
 ---
 
@@ -144,7 +144,7 @@ masuk daftar ini.
    kegagalan otorisasi bukan IDOR/BOLA. [RISET-3, sintesis pola 8]
 5. **Field ekstra di respons yang memang publik menurut desain**,
    atau respons 200 berisi data kosong/teredaksi (= authZ bekerja
-   diam-diam) — jebakan annex famili 1, berlaku penuh di sini.
+   diam-diam) — jebakan referensi famili 1, berlaku penuh di sini.
 6. **Header keamanan hilang generik** (HSTS, content-type sniffing,
    dsb.) tanpa rantai dampak pada API-nya — kecuali konteks spesifik
    yang terbukti (mis. rangkaian Escape §4.6 butir 8, itupun sebagai
@@ -158,18 +158,18 @@ masuk daftar ini.
    transformation", klasifikasi "interesting", alert mentah ZAP/Burp:
    semuanya sinyal awal, bukan kerentanan. [RISET-1 §2]
 10. **Perbedaan presentasi UI antar-klien tanpa perbedaan keputusan
-    server** — yang dihitung keputusan server (jebakan annex
+    server** — yang dihitung keputusan server (jebakan referensi
     famili 13).
 11. **Versi API lama yang masih hidup tetapi menegakkan kontrol yang
     sama** — "endpoint lama masih hidup" sendirian bukan temuan;
-    buktikan selisih keputusannya. [annex famili 13]
+    buktikan selisih keputusannya. [referensi famili 13]
 12. **Respons identik untuk ID apa pun** karena server membaca dari
     konteks sesi dan mengabaikan parameter ID — bukan BOLA.
-    [annex famili 1]
+    [referensi famili 1]
 
-## 10. Sumber, status kandidat & gerbang promosi
+## 10. Status metode & gerbang pakai
 
-### Sumber yang dipakai (semua terverifikasi saat riset)
+### Bahan yang dipakai
 
 **Resmi/otoritatif** [RISET-1]: OWASP API Security Project — Top 10
 2023 + halaman kategori API1/2/3/5 (owasp.org/www-project-api-security/,
@@ -218,7 +218,7 @@ LinkFinder.
 ### Status & gerbang promosi
 
 Skill ini berstatus **KANDIDAT**. Promosi
-mengikuti gerbang yang sama dengan modul lain di skill `hunt`:
+mengikuti gerbang yang sama dengan modul lain di hunt-methodology:
 sebuah pola naik status hanya bila ia menghasilkan (atau secara
 terukur mencegah kesalahan pada) temuan nyata di target lapangan —
 dicatat dengan tanggal, target, dan hasilnya di bagian ini. Sampai

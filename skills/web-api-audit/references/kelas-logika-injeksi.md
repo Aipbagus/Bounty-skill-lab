@@ -31,7 +31,7 @@ Katalog kelas 15–16 lengkap dengan worksheet invarian, jalur uji per tahap, da
   sebelum/sesudah adalah dampaknya.
 - **Tool:** skrip Python (asyncio/threads) untuk gelombang paralel
   gaya single-packet; ZAP untuk menangkap request dasar; lembar
-  worksheet invarian finansial annex.
+  worksheet invarian finansial referensi.
 - **Contoh nyata (wiki):** dua kupon valid dipakai bergantian dua
   kali masing-masing — diskon menumpuk sampai total keranjang nol
   karena cek duplikat hanya mengingat kode terakhir; manipulasi skor
@@ -83,7 +83,7 @@ Katalog kelas 15–16 lengkap dengan worksheet invarian, jalur uji per tahap, da
   AgentCore SDK — flag pip lolos dari blocklist karakter (CVE-2026-
   12530, High).
 - **Pola terbukti (korpus):** Kategori teknik korpus SQLi (1.262): endpoint login & autentikasi 204, teknik konfirmasi buta 160, parameter list/filter REST 117, parameter ID numerik 87. Vektor yang berulang lolos: parameter sort/ORDER BY (nama kolom tidak bisa di-bind sebagai parameter) dan input yang jarang disanitasi — header Accept-Language, Via, Referer, User-Agent, serta nilai cookie. Sisi command injection dari korpus RCE (7.400 teknik terindeks): konsol manajemen 597 dan formulir konfigurasi jaringan 358 — field DNS, gateway, hostname, dan nama berkas berakhir di perintah shell.
-- **Di sistem kita:** modul kondisional annex (SSTI, NoSQL, prototype
+- **Di sistem kita:** modul kondisional referensi (SSTI, NoSQL, prototype
   pollution — kini kelas 39 di `references/kelas-kripto-proto.md`).
 - **Cara kerja seharusnya:** Semua nilai dari pengguna mencapai query database hanya sebagai parameter terikat (prepared statement / parameterized query), tidak pernah dirangkai ke dalam string SQL; khusus nama kolom dan arah ORDER BY yang memang tidak bisa di-bind, nilainya dipilih dari allowlist tetap. Akun database yang dipakai aplikasi berjalan dengan hak minimum, dan pesan error mentah database tidak pernah dikembalikan ke klien. Untuk perintah OS, fitur tidak merakit string shell dari input — argumen diteruskan sebagai array ke eksekusi langsung dengan nilai yang di-allowlist. Untuk template, input pengguna hanya boleh menjadi data/variabel yang dirender, tidak pernah dikompilasi sebagai template itu sendiri, dan engine dijalankan dengan sandbox bila tersedia.
 - **Pola berhasil — yang dicari:** Halaman SQL injection bugbounty.wiki menempatkan titik masuk tersering di endpoint login/autentikasi, parameter list/filter REST, dan id numerik — dan menekankan vektor yang berulang lolos justru yang jarang disanitasi: parameter sort/ORDER BY serta header Accept-Language, Via, Referer, User-Agent, dan nilai cookie. PayloadsAllTheThings memberi urutan konfirmasinya: karakter pemecah sintaks untuk memicu error, kondisi tautologi untuk bypass login, lalu konfirmasi buta boolean (perbedaan isi/status respons) dan time-based (SLEEP/WAITFOR dibandingkan baseline berulang) sebelum tool seperti sqlmap dipakai mengonfirmasi, termasuk varian second-order yang payload-nya disimpan dulu dan baru meledak di query lain. Untuk SSTI, halaman PayloadsAllTheThings per engine memakai probe aritmetika khas delimiter engine-nya ({{7*7}} untuk Jinja2/Twig, ${7*7}, <%= 7*7 %>) pada field yang dirender seperti nama, subjek email, dan invoice, lalu eskalasi mengikuti pohon objek engine tersebut. Untuk command injection, pemisah shell (;, |, &&, $()) diuji pada argumen fitur ekspor/konversi dan field konfigurasi yang berakhir di perintah sistem.

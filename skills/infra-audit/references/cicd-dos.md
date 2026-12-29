@@ -1,6 +1,6 @@
 # Detail Infra — CI/CD & DoS (kelas 28–29)
 
-Pendalaman kelas 28 dan 29 dari `../infra-audit/SKILL.md`: cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap (seharusnya/pola yang sering terjadi/variasi uji terkontrol), dan pola pertahanan sudut auditor. Angka teknik korpus bugbounty.wiki di bawah per pembacaan 4 Des 2026. Buka saat mengaudit workflow/rantai pasok atau mengukur mekanisme DoS, atau saat menulis rekomendasi perbaikan kedua kelas itu; ringkasan, alur uji inti, dan bukti minimum tetap di `../infra-audit/SKILL.md`.
+Penggalian kelas 28 dan 29 dari `../infra-audit/SKILL.md`: cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap (seharusnya/pola yang sering terjadi/variasi uji terkontrol), dan pola pertahanan sudut auditor. Angka teknik korpus bugbounty.wiki di bawah per pembacaan 4 Des 2026. Buka saat mengaudit workflow/rantai pasok atau mengukur mekanisme DoS, atau saat menulis rekomendasi perbaikan kedua kelas itu; ringkasan, alur uji inti, dan bukti minimum tetap di `../infra-audit/SKILL.md`.
 
 ## 28. CI/CD & integritas rantai pasok
 

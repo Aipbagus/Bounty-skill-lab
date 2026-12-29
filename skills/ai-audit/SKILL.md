@@ -36,7 +36,7 @@ kode saja; penjelasan panjangnya di `references/`.
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash
-# eval.jsonl: satu baris per kasus {"id","expected","actual"}
+# Eval.jsonl: satu baris per kasus {"id","expected","actual"}
 python3 scripts/ai_eval.py eval.jsonl
 python3 scripts/ai_eval.py --self-test
 ```

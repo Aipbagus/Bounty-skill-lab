@@ -1,7 +1,7 @@
 ---
 name: report-writing
 description: >-
-  Gerbang format laporan per venue, validasi sebelum tulis, kelas fund-loss. Muat otomatis di awal Fase 6 sebelum draf pertama.
+  Gerbang format laporan per venue, validasi sebelum tulis, kelas fund-loss. Muat otomatis di awal Laporan sebelum draf pertama.
 ---
 
 # Menulis Laporan — format venue dulu, baru kalimat

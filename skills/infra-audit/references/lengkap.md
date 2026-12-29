@@ -10,7 +10,7 @@ API biasa — karena itu bagian ini berdiri sendiri (saran taksonomi API
 berbayar, 4 Des 2026). Setiap kelas memuat alur uji, tool (toolchain
 terpasang kami), dan contoh nyata bila tersedia dari korpus
 bugbounty.wiki (dibaca 4 Des 2026; angka wiki di bawah per tanggal
-itu). Pendalaman per kelas — cara kerja seharusnya, pola berhasil,
+itu). Penggalian per kelas — cara kerja seharusnya, pola berhasil,
 jalur uji per tahap, pola pertahanan sudut auditor — ada di berkas
 detail yang dirujuk tiap kelas dan didaftar di akhir dokumen; buka
 berkasnya saat menguji atau menulis rekomendasi kelas tersebut.
@@ -64,7 +64,7 @@ template (lead miskonfigurasi/CVE), ffuf (konten tersembunyi).
   dulu sebelum smuggling; respons 504 yang tertunda adalah indikator
   desync yang berguna. Halaman kelas wiki memuat jalur baca dari
   deteksi CL.TE/TE.CL klasik sampai varian HTTP/2.
-- **Di sistem kita:** WEB2-ANNEX famili 11 (termasuk varian
+- **Di sistem kita:** web-api-audit famili 11 (termasuk varian
   HTTP/2→1.1).
 - **Detail:** `references/edge-cache.md`, bagian kelas 24.
 
@@ -263,7 +263,7 @@ template (lead miskonfigurasi/CVE), ffuf (konten tersembunyi).
   layanan bernilai, bukan banjir permintaan mentah.
 - **Detail:** `references/cicd-dos.md`, bagian kelas 29.
 
-## Varian pendalaman (oracle canary, lab I-041–I-046)
+## Varian uji
 
 - **Cache input tak terkunci & Host-ignoring key (kelas 25):**
   header/parameter pengubah respons di luar kunci cache; kunci
@@ -294,25 +294,25 @@ template (lead miskonfigurasi/CVE), ffuf (konten tersembunyi).
   tetapi datanya produksi — periksa kebijakan program soal lingkungan
   mana yang dihitung.
 
-## Pendalaman ronde 2 — deception pasif & kelas tipis edge
+## Deception pasif & kelas tipis edge
 
 Triase deception pasif sebelum probe aktif (banner umpan, layanan tak
 masuk akal, objek tanpa fungsi bisnis; indikator lemah bukan vonis,
-tersangka dikarantina dari permukaan hunt), watermark canary
-provenans lewat ekspor/log, revalidasi cache privat sesudah
+tersangka belum dipakai dari permukaan hunt), watermark canary
+catatan verifikasi lewat ekspor/log, revalidasi cache privat sesudah
 pencabutan (304 sesudah cabut = temuan), kesepakatan parser sebelum
 efek samping, SPF/DKIM/DMARC domain sendiri, bucket/presigned +
-artefak ekspor sesudah cabut, cache CI + provenans artefak,
+artefak ekspor sesudah cabut, cache CI + catatan verifikasi artefak,
 amplifikasi DoS terukur terbatas pada aset sendiri. Lab I-100–I-107.
 
-## Pendalaman ronde 7 — edge/cache/updater
+## Edge/cache/updater
 
 Cache self-poison/revision affinity, subdomain trust-correlation,
 0.CL/client desync koneksi sendiri, updater verify-race/verified
 tuple, FFI parser fuzz/cursor concordance. Lab A-463–A-465,
 A-468–A-469, I-222–I-225.
 
-## Pola HuntKit ronde 3
+## Traffic, scope, dan audit log
 
 Audit per modul: impor traffic HAR/Burp teredaksi ->
 template endpoint + petunjuk parameter, antrean draf terkunci host
@@ -358,7 +358,7 @@ approval hash teks persis F-124.
   mengaudit workflow/rantai pasok atau mengukur mekanisme DoS, atau
   menulis rekomendasi perbaikan kelas 28/29.
 
-## Pola ECC (affaan-m/ECC, MIT — ditulis ulang)
+## Konfigurasi agen dan supply-chain skill
 Konfigurasi agen adalah permukaan eksekusi: hooks, MCP, izin, env,
 dan berkas instruksi dipindai seperti kode; skill pihak ketiga
 adalah artefak supply-chain yang ditinjau dan di-pin sebelum
@@ -367,16 +367,16 @@ trifecta mematikan per alur agen (data privat + konten tak
 tepercaya + kanal keluar dalam satu runtime) dan putus satu
 kakinya. Lab I-252..I-254.
 
-## Pendalaman 28 Des 2026 — CI cache lintas ref (lab I-260)
+## CI cache lintas ref
 
 - **I-260 restore-keys fallback:** ref asing panaskan cache prefix sama, build protected memakai fallback; terbukti bila artefak penanda asing dikonsumsi. Kontrol: exact key + hash lockfile.
 
-## Pendalaman ronde 2b 28 Des 2026 — epoch, 0-RTT, MCP roots
+## Epoch, 0-RTT, MCP roots
 
 - **Admission webhook timeout fail-open:** Aset/input: cluster lokal, validating webhook canary sengaja lambat melewati timeout saat admission workload penanda. Kontrol negatif: webhook menjawab cepat menolak workload yang sama. Vonis: TERBUKTI bila workload terlarang tetap admitted saat timeout (failurePolicy longgar); tidak terbukti bila timeout menolak/menunda admission. Batas izin: cluster lokal/namespace canary sendiri.
 - **HTTP/3 QPACK header differential:** Aset/input: proxy HTTP/3 + backend canary sendiri, header duplikat/kasus campuran yang ter-decode beda di proxy (ACL) vs backend (otorisasi). Kontrol negatif: header tunggal kanonis memberi keputusan sama di dua lapisan. Vonis: TERBUKTI bila proxy mengizinkan berdasar nilai satu dan backend bertindak berdasar nilai lain pada resource canary; tidak terbukti bila salah satu lapisan menolak duplikat. Batas izin: proxy/backend canary sendiri atau scope tertulis, tanpa desync antrean pihak lain.
 
-## Metode per tool 28 Des 2026 — amass dimaksimalkan (lab I-263–I-265)
+## Metode per tool 28 Des 2026 — amass dimaksimalkan
 
 - **I-263 ASN/blok IP → host di luar daftar subdomain:** reverse mapping organisasi
   menemukan host in-scope yang tak ada di daftar awal, kepemilikan terverifikasi.
@@ -387,7 +387,7 @@ kakinya. Lab I-252..I-254.
   vonis bila host baru terverifikasi scope. Kontrol: snapshot sama diulang tetap.
 Hasil mentah = lead; vonis dari verifikasi kepemilikan/scope, bukan output tool.
 
-## Metode per tool lanjutan 28 Des 2026 — subfinder, naabu, dnsx (lab I-266–I-274)
+## Metode per tool lanjutan 28 Des 2026 — subfinder, naabu, dnsx
 
 - **subfinder I-266–I-268:** subdomain menggantung, rekursi label,
   wildcard gate. Kontrol: label acak tidak resolve, wildcard terdeteksi.

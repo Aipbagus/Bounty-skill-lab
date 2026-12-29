@@ -43,7 +43,7 @@ kode saja; penjelasan panjangnya di `references/`.
 python3 scripts/web3_scan.py ./contracts
 python3 scripts/web3_scan.py ./contracts --json > evidence/leads.json
 python3 scripts/web3_scan.py --self-test
-# lanjut: forge test --fork-url <rpc> --match-test <poc>   # fork lokal, bukan mainnet
+# Lanjut: forge test --fork-url <rpc> --match-test <poc>   # fork lokal, bukan mainnet
 ```
 
 Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa

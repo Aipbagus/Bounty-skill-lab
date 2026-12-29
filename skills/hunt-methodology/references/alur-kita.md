@@ -21,7 +21,7 @@ Aturan main: `../../../RULES.md`.
 | 9 | Laporan | temuan tervalidasi | format venue, cek mesin lulus, keputusan submit/fee/KYC operator | — |
 
 Tutup ronde (bukan tahap hunt): cabut kredensial/token/objek uji yang
-dibuat, catat buku hasil, sinkronkan cakupan (unit % + metode dicoba %).
+dibuat, catat catatan hasil, sinkronkan cakupan (unit % + metode dicoba %).
 
 ## Rute lebar vs dalam (dipilih di triase)
 
@@ -83,3 +83,6 @@ tetap dicatat; metode lemah tetap boleh dipakai bila permukaan cocok.
 `surface.md` recon+mapping (2–3), `discovery.md` lead+subset (4),
 `checklist.md` status metode (4–6), `evidence/` artefak (7),
 `validation.md` gerbang (8), `verdict.md` vonis + tutup ronde (8–9).
+
+// BACA SAJA SEMENTARA: uji A/B antar-identitas tidak dieksekusi untuk
+saat ini — hanya dibaca/dipetakan dan dicatat belum diuji beralasan.

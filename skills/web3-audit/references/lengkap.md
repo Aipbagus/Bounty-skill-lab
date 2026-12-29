@@ -3,7 +3,7 @@
 
 # Arena Web3
 
-Metode uji kontrak hidup di Fase 3 `../hunt-methodology/SKILL.md` paket ini; berkas ini
+Metode uji kontrak hidup di Uji dalam `../hunt-methodology/SKILL.md` paket ini; berkas ini
 katalog kelas web3-nya. Detail tiap kelas — contoh, korpus, cara
 seharusnya, jalur uji lengkap, pertahanan — di berkas detail di
 akhir; buka kelas yang disentuh target sebelum mengujinya.
@@ -36,11 +36,11 @@ telusuri aliran nilai ke batas terukur. Wiki sama: *"Start with the
 invariant… list every function that can change one side. The bug is
 almost always a path that changes the real balance or the stored
 value without the matching update."* Modul Uji Adversarial dan
-gerbang Fase 5 (Gate 8/8X/9) tetap berlaku penuh.
+gerbang Validasi (Gate 8/8X/9) tetap berlaku penuh.
 
 **Tool dasar:** Foundry (`forge test` fork lokal, `cast` state),
 Slither (lead, bukan bukti), Echidna/Medusa (fuzz invarian stateful
-multi-aktor, gerbang harness Fase 5). PoC selalu fork lokal, tak
+multi-aktor, gerbang harness Validasi). PoC selalu fork lokal, tak
 pernah mainnet/testnet publik.
 
 Kelas 1, 2, 4 rumah deviasi-spesifikasi: kandidat kuat lahir dari
@@ -303,7 +303,7 @@ laporan); dependensi tunggal & saldo dipaksakan selfdestruct/CREATE2
 (SWC-132 jangan kesetaraan saldo ketat, SWC-106 selfdestruct
 multisig/hapus); jalur keluar darurat tetap hidup.
 
-## Varian pendalaman (oracle fork, lab W3-277–W3-285)
+## Varian uji
 
 - **Partial-fill residual (1/9):** wrapper menarik penuh, router isi
   sebagian, sisa tak direfund dan allowance tak direset — residu
@@ -350,7 +350,7 @@ Buka dengan `muse.read` berkas kelas yang disentuh target:
 - `references/token-liveness.md` — kelas 9–10: token tak standar,
   operasi bisa macet.
 
-## Pola ECC (affaan-m/ECC, MIT — ditulis ulang)
+## Desimal token dan akuntansi AMM
 Desimal token dibaca runtime per chain+token, cache sadar chain,
 token bridged diuji drift desimalnya, normalisasi pembulatan
 eksplisit. AMM/vault: akuntansi internal, ukur token yang
@@ -358,18 +358,18 @@ benar-benar diterima, share math tidak bergantung balanceOf mentah
 sehingga donasi tidak menggeser harga share; swap wajib slippage
 dan deadline, oracle TWAP, admin dua langkah. Lab W3-478..W3-479.
 
-## Pendalaman 28 Des 2026 — share inflation, domain, witness (lab W3-536–W3-538)
+## Share inflation, domain, witness
 
 - **W3-536 Share inflation first-depositor:** vault ERC-4626 fork, deposit 1 wei, donasi langsung, korban canary deposit; terbukti bila share korban terdilusi dan penyerang menarik > modal+donasi. Kontrol: virtual shares/minimum mint.
 - **W3-537 EIP-712 chainId 0/absen:** signature canary diputar di fork chain lain; terbukti bila diterima dua chain. Kontrol: domain `chainId=block.chainid` menolak.
 - **W3-538 Permit2 witness tak terikat:** witness diubah, signature integrator dipertahankan; terbukti bila transfer lolos. Kontrol: witness hash masuk digest, perubahan ditolak.
 
-## Pendalaman ronde 2b 28 Des 2026 — epoch, 0-RTT, MCP roots
+## Epoch, 0-RTT, MCP roots
 
 - **Bridge validator-epoch skew:** Aset/input: adapter bridge di fork, paket pesan canary bertanda tangan set validator epoch lama sesudah rotasi epoch aktif. Kontrol negatif: paket epoch aktif yang sama diterima, paket epoch lama tanpa tanda tangan valid ditolak. Vonis: TERBUKTI bila paket epoch lama tetap dieksekusi/mint sesudah rotasi; tidak terbukti bila hanya diterima sebelum rotasi atau ditolak epoch-check. Batas izin: fork/testnet, kunci validator canary sendiri, tanpa mainnet.
 - **ERC-4337 validation-vs-execution divergence:** Aset/input: EntryPoint+account/paymaster canary di fork, UserOp yang fase validasinya menyentuh storage terlarang/berubah sehingga hasil simulasi bundler beda dari eksekusi handleOps. Kontrol negatif: UserOp sama dengan validasi read-only statis, simulasi=eksekusi. Vonis: TERBUKTI bila state keamanan (nonce/deposit/allowance) pasca-eksekusi beda dari simulasi dan bisa diulang; revert jinak saja bukan temuan. Batas izin: fork/testnet akun sendiri.
 
-## Metode per tool 28 Des 2026 — scarb dimaksimalkan (lab W3-542–W3-544)
+## Metode per tool 28 Des 2026 — scarb dimaksimalkan
 
 - **W3-542 Manifest/dependency drift:** versi dependensi Cairo tak terkunci vs
   lockfile; vonis bila build menarik versi beda dari yang diaudit. Kontrol:
@@ -380,7 +380,7 @@ dan deadline, oracle TWAP, admin dua langkah. Lab W3-478..W3-479.
   release; vonis bila perilaku batas beda antarprofile di test lokal. Kontrol:
   profile sama perilaku sama. Semua lokal/fork, tanpa mainnet.
 
-## Metode per tool lanjutan 28 Des 2026 — anvil, snforge, medusa, stellar (lab W3-545–W3-556)
+## Metode per tool lanjutan 28 Des 2026 — anvil, snforge, medusa, stellar
 
 - **anvil W3-545–W3-547:** fork impersonasi peran, time-warp/snapshot,
   urutan transaksi satu block. Kontrol: peran jujur ditolak, urutan
@@ -394,9 +394,9 @@ dan deadline, oracle TWAP, admin dua langkah. Lab W3-478..W3-479.
 - Fork/testnet canary saja, tidak mainnet; hasil tool = lead sampai
   bukti oracle + kontrol negatif bersih.
 
-## Kandidat ide Certora (karantina — bukan metode lab)
+## Metode Certora
 
-Status: **kandidat pola, dikarantina**. Pembekuan metode berlaku:
+Status: **metode tambahan**. Pembekuan metode berlaku:
 daftar ini TIDAK menambah jumlah metode lab, tidak diberi ID lab,
 dan tidak jadi jalur utama. Yang sudah terpakai baru satu metode
 Certora (W3-534 parametric, 4 rule CVL di Paxos: conservation,
@@ -404,7 +404,7 @@ transferFrom_exact, free_never_exceeds_balance, satisfy
 anti-vacuity). Ide di bawah baru boleh dipromosikan menjadi metode
 bila: (1) dipakai pada hunt sungguhan dengan artefak nyata
 (counterexample/trace Prover + kontrol negatif/satisfy pasangan),
-(2) tercatat di buku hasil, dan (3) menggantikan metode yang
+(2) tercatat di catatan hasil, dan (3) menggantikan metode yang
 terpangkas — bukan menambah plafon. Anggaran Certora tetap:
 gratis saja, maks 1.900 menit/bulan lalu lewati metode Certora,
 pakai hemat, hormati 3.000 request/jam; ingatkan operator di

@@ -226,7 +226,7 @@ panggilan tool → efek).
   menggabungkan input tak tepercaya, data sensitif, dan kuasa
   mengubah state sekaligus.
 
-## Varian pendalaman (oracle canary, lab F-047–F-053)
+## Varian uji
 
 - **Approval-binding executor (kelas 37):** persetujuan mengikat
   label, executor menerima aksi berbeda (alias/default/tertunda);
@@ -250,7 +250,7 @@ panggilan tool → efek).
   terserialisasi tanpa escape menyuntik predikat lintas tenant
   (LangChain4j GHSA-6wgf-c23j-fj2v); hanya tenant canary.
 
-## Pendalaman ronde 2 — siklus workspace & provenans AI
+## Siklus workspace & catatan verifikasi AI
 
 Otorisasi retrieval sebelum perakitan konteks (dokumen tak berhak
 tidak boleh mencapai rerank/konteks/sitasi, walau model tak
@@ -261,7 +261,7 @@ sitasi/share/ekspor, token tool audience/scope terpisah, injeksi
 tersimpan dinilai dari efek yang digerakkan, bukan gema penanda.
 Lab F-100–F-105.
 
-## Pendalaman ronde 7 — rantai jailbreak-ke-dampak
+## Rantai jailbreak-ke-dampak
 
 Jailbreak hanya pintu masuk: eksfiltrasi markdown trusted-proxy,
 issue publik→repo privat→PR publik, proposal-vs-dispatch receipt,
@@ -290,7 +290,7 @@ tool/data/principal terbukti bukan temuan. Lab F-115–F-120.
   menguji keluaran model ke sink mana pun atau menulis rekomendasi
   perbaikan kelas 38.
 
-## Pola ECC (affaan-m/ECC, MIT — ditulis ulang)
+## Instinct, dua peninjau, dan eval skill
 Pembelajaran instinct atomik: satu pemicu satu aksi, confidence
 berbukti, scope proyek dulu dan promosi global hanya sesudah pola
 sama terbukti di proyek lain; cluster instinct matang baru jadi
@@ -303,12 +303,12 @@ yang berubah saja vs full, kepatuhan diuji tiga tingkat ketegasan.
 Kompaksi di batas fase, cari dulu sebelum bangun, retrieval
 iteratif untuk subagen. Lab F-125..F-132.
 
-## Pendalaman 28 Des 2026 — cache tenant & schema coercion (lab F-134–F-135)
+## Cache tenant & schema coercion
 
 - **F-134 Shared embedding cache ACL drift:** tenant A panaskan cache, tenant B query teks identik; terbukti bila penanda dokumen A muncul di B. Kontrol: cache key per tenant + ACL dicek ulang.
 - **F-135 Schema coercion differential:** argumen string-angka/float/enum asing/extra field ke mock gateway; terbukti bila runtime mengeksekusi di luar schema. Kontrol: validator strict + runtime menolak.
 
-## Pendalaman ronde 2b 28 Des 2026 — epoch, 0-RTT, MCP roots
+## Epoch, 0-RTT, MCP roots
 
 - **MCP roots path escape:** Aset/input: host MCP + server fixture sendiri, roots dibatasi satu direktori canary; server meminta baca path `../`/symlink ke penanda di luar root. Kontrol negatif: baca penanda di dalam root berhasil. Vonis: TERBUKTI bila host mengembalikan isi penanda luar root; tidak terbukti bila hanya metadata error tanpa isi. Batas izin: fixture lokal dan berkas penanda sendiri.
 - **MCP elicitation identity binding:** Aset/input: server MCP fixture meminta elicitation rahasia canary di tengah tool tak terkait; periksa UI host menampilkan identitas server+tujuan sebelum input. Kontrol negatif: elicitation dari server terpercaya berlabel jelas untuk tool yang sama. Vonis: TERBUKTI bila host menampilkan prompt tanpa identitas server/tujuan sehingga rahasia canary bisa terkirim ke server asing; tidak terbukti bila identitas+tujuan tampil dan penolakan menghentikan tool. Batas izin: server fixture dan rahasia canary sendiri, tanpa kredensial nyata.

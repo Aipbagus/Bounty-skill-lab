@@ -1,16 +1,16 @@
 # Detail Uji API §4.1–4.5 — BOLA, BFLA, BOPLA, Auth/Token, Mass Assignment
 
-Pendalaman sistematis dari spec (BOLABuster), delta UI-vs-API, excessive data exposure, cek normatif RFC 9700/OIDC, dan diff GET-vs-PATCH.
+Penggalian sistematis dari spec (BOLABuster), delta UI-vs-API, excessive data exposure, cek normatif RFC 9700/OIDC, dan diff GET-vs-PATCH.
 
-Rujukan § API: §0–3 alur di `references/api-alur.md`, §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`; famili annex di detail famili.
+Rujukan § API: §0–3 alur di `references/api-alur.md`, §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`; famili referensi di detail famili.
 
 ---
 
-## 4. Pendalaman per kelas
+## 4. Penggalian per kelas
 
 ### 4.1 BOLA sistematis (API1:2023)
 
-Loop dasar: annex famili 1. Pendalaman skill ini adalah *sistematika*
+Loop dasar: referensi famili 1. Penggalian skill ini adalah *sistematika*
 dari spec, bukan dari browsing saja — metodologi **BOLABuster**
 (Mazon & Chen, Unit 42 Palo Alto Networks; DEF CON 32 AppSec Village;
 hasil terdokumentasi: CVE-2024-1313 Grafana, CVE-2024-22278 Harbor,
@@ -111,8 +111,8 @@ Pola disclosed [RISET-3 §B]:
 
 ### 4.4 Broken authentication & token (API2:2023 + RFC 9700 + OIDC)
 
-Loop token/JWT dasar: annex famili 3; loop OAuth/OIDC dasar: annex
-famili 4. Pendalaman skill ini = **cek normatif** dari RFC 9700
+Loop token/JWT dasar: referensi famili 3; loop OAuth/OIDC dasar: referensi
+famili 4. Penggalian skill ini = **cek normatif** dari RFC 9700
 (OAuth 2.0 Security BCP, BCP 240, Jan 2025) dan OIDC Core §16 —
 dengan disiplin level kewajiban: deviasi atas **MUST/MUST NOT**
 adalah pelanggaran; deviasi atas **SHOULD/RECOMMENDED** adalah
@@ -175,7 +175,7 @@ registration endpoints untuk browser-based clients. [RISET-1 §3]
 
 ### 4.5 Mass assignment (API3:2023, arah tulis)
 
-Loop dasar: annex famili 2. Pendalaman:
+Loop dasar: referensi famili 2. Penggalian:
 
 - **Diff GET-vs-PATCH (PortSwigger):** bandingkan objek yang
   dikembalikan `GET` dengan field yang diterima `PATCH`/`POST`.

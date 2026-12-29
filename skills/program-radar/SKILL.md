@@ -35,7 +35,7 @@ kode saja; penjelasan panjangnya di `references/`.
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash
-# programs.json: [{"name","reward_max","fee","crowd","fresh_days","scope_units"}]
+# Programs.json: [{"name","reward_max","fee","crowd","fresh_days","scope_units"}]
 python3 scripts/radar.py programs.json
 python3 scripts/radar.py --self-test
 ```

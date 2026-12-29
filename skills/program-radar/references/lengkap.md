@@ -1,7 +1,7 @@
 # Isi lengkap (detail)
 
 
-# Radar Program (Fase 0)
+# Radar Program
 
 Discovery saja; listing platform target tetap otoritas scope.
 
@@ -10,9 +10,9 @@ Discovery saja; listing platform target tetap otoritas scope.
 
 <!-- sumber: skills/hunt/ (../program-radar/SKILL.md)../hunt-methodology/SKILL.md -->
 
-# bugbounty.fyi — Radar Program & Perubahan Bug Bounty + Pembelajaran
+# Bugbounty.fyi — Radar Program & Perubahan Bug Bounty + Pembelajaran
 
-> **AI LOAD INSTRUCTION**: muat untuk discovery dan pemantauan perubahan program (Fase 0); jangan pernah memakai datanya sebagai otoritas scope/reward — verifikasi selalu ke listing resmi program.
+> **AI LOAD INSTRUCTION**: muat untuk discovery dan pemantauan perubahan program (Triase); jangan pernah memakai datanya sebagai otoritas scope/reward — verifikasi selalu ke listing resmi program.
 
 Skill: BugBountyFYI Radar — indeks lintas-platform untuk program baru, perubahan reward/scope, pause/closure, dan materi belajar dari laporan disclosed.
 Sumber diperiksa langsung (homepage, /changes, /changes.rss, /platforms, /faq, /about, /method + Product Hunt). Angka cakupan berubah harian — selalu sebut tanggal saat mengutipnya.

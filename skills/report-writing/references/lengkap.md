@@ -1,9 +1,9 @@
 # Isi lengkap (detail)
 
 
-# Gerbang Laporan — otomatis di awal Fase 6
+# Gerbang Laporan — otomatis di awal Laporan
 
-Berkas ini BUKAN skill terpisah: alur hunt Fase 6 wajib menjalankannya sebelum draf pertama, untuk semua arena dan venue. Bagian Remedy dan katalog format laporan menyatu di sini. Pembuat PDF PoC: `make_poc_pdfs.py` di paket ini.
+Berkas ini BUKAN skill terpisah: alur hunt Laporan wajib menjalankannya sebelum draf pertama, untuk semua arena dan venue. Bagian Remedy dan katalog format laporan menyatu di sini. Pembuat PDF PoC: `make_poc_pdfs.py` di paket ini.
 
 
 ---
@@ -12,7 +12,7 @@ Berkas ini BUKAN skill terpisah: alur hunt Fase 6 wajib menjalankannya sebelum d
 
 # Riset Format Laporan — Samakan dengan Laporan Disclosed Sebelum Menulis
 
-> **AI LOAD INSTRUCTION**: muat sebelum draf laporan apa pun ditulis (awal Fase 6), tanpa kecuali domain; hasilkan FORMAT-CARD.md dulu, baru menulis.
+> **AI LOAD INSTRUCTION**: muat sebelum draf laporan apa pun ditulis (awal Laporan), tanpa kecuali domain; hasilkan FORMAT-CARD.md dulu, baru menulis.
 
 Skill: Report Format Research — sebelum draf laporan temuan apa pun ditulis, cari dulu laporan disclosed yang serupa di bugbounty.wiki (dari segi target/program, lalu platform, lalu kelas bug) dan ekstrak DNA formatnya, agar laporan kita berformat seperti laporan hunter asli yang terbayar — bukan generik, bukan terasa AI, bukan spam.
 Aturan tetap: untuk setiap laporan temuan — semua domain, web3, web2, aplikasi, dan lainnya — cari dulu format report yang serupa dari segi target ataupun platformnya, dan alur pelaporan yang benar-benar sudah diterima, agar format kita tidak dibilang spam/AI dan bukan karangan AI.
@@ -33,7 +33,7 @@ Sumber yang diperiksa langsung: `bugbounty.wiki/reports`, satu halaman laporan p
 - BOB A3-01 ditutup spam di Remedy sebagai duplikat. Triager membaca cepat; laporan yang terlihat seperti template massal mati sebelum isinya dinilai.
 - Aturan lama yang tetap berlaku dan skill ini operasionalkan: penulisan laporan spesifik dan terukur (fungsi, baris, angka PoC persis), caveat jujur, tanpa template bloat dan tanpa dampak yang dilebihkan .
 
-## Sumber: bugbounty.wiki
+## Format laporan
 
 - Indeks laporan: `https://bugbounty.wiki/reports` — 91.673 laporan publik dari 2.030 program. Kartu indeks memuat: judul, kelas bug, program, jenis sumber (Write-up / Advisory), tanggal disclosed, payout. Ada filter severity (Any/Critical/High/Medium/Low) dan tampilan Newest / Highest paid.
 - Halaman laporan: `https://bugbounty.wiki/r/<slug-program>-<slug-judul>`. Isinya adalah REWRITE oleh situs (dua tab: versi hunter + versi penjelasan pemula) yang dicek passage-by-passage terhadap aslinya; footer "Additional Details" memuat deskripsi satu baris (jenis, kelas, program, payout, tanggal disclosed) + Published/Updated. **Teks asli (write-up penulis atau disclosure platform) ditautkan dari halaman itu dan adalah "the record"** — untuk kecocokan teratas, baca aslinya, bukan hanya rewrite-nya.
@@ -109,7 +109,7 @@ Kerangka yang dipertahankan rewrite wiki dari laporan aslinya, dan yang konsiste
 
 # Remedy Bug Bounty Submissions
 
-> **AI LOAD INSTRUCTION**: muat hanya saat program target berjalan di Remedy, sejak Fase 0 (skor arena memakai tabel Remedy) sampai paket laporan siap; jangan campur listing platform lain untuk proyek yang sama.
+> **AI LOAD INSTRUCTION**: muat hanya saat program target berjalan di Remedy, sejak Triase (skor arena memakai tabel Remedy) sampai paket laporan siap; jangan campur listing platform lain untuk proyek yang sama.
 
 ## Use only Remedy's own listing
 
@@ -155,7 +155,7 @@ Remedy Vulnerability Scoring System 1.0 Score: <score> (<severity band>)
 Content rules per section:
 
 - **Bug Description:** what the bug is and where (contract/function/line), concise and technical.
-- **Impact:** what an attacker gains or what breaks, with the measured PoC numbers and honest preconditions/caveats. This section MUST also state explicitly whether loss of funds is possible -- direct drain path, indirect stepping-stone only, or not possible -- with the basis in one or two sentences (standing rule; the same statement is mandatory in every finding summary on every platform, see the hunt skill, Fase 5).
+- **Impact:** what an attacker gains or what breaks, with the measured PoC numbers and honest preconditions/caveats. This section MUST also state explicitly whether loss of funds is possible -- direct drain path, indirect stepping-stone only, or not possible -- with the basis in one or two sentences (standing rule; the same statement is mandatory in every finding summary on every platform, see the hunt skill, Validasi).
 - **Risk Breakdown:** the three template lines above are mandatory. RVSS 1.0 = Remedy Vulnerability Scoring System, Remedy's CVSS-based scoring model adapted for Web3 (per Hexens' own Glider write-up); its calculator lives inside the Remedy form and the Glider IDE (glide.r.xyz), and its metric specification is NOT published in any public document. Until it is, fill the score with the CVSS v3.1 base score of the finding's vector as the documented approximation, and add a short "Score basis:" line under the score stating the vector and asking triage to confirm with the in-form RVSS 1.0 Calculator. Difficulty to Exploit and the score must be consistent with the severity selected in the form.
 - **Recommendation:** the concrete fix.
 - **References:** repo link + pin, affected files/lines, relevant docs or standards.
@@ -334,18 +334,18 @@ submisi resmi operator: selalu Inggris bersih setara penutur asli,
 angka disalin dari blok FACTS, dan tidak ada satu kalimat pun yang
 menyalin laporan orang lain (pola format boleh, kalimat tidak).
 
-## Standar paket kami (mengikat, dari skill `hunt` Fase 5–6)
+## Standar paket kami
 
 - Blok FACTS dibekukan + manifest bukti SHA-256 sebelum menulis.
 - Tingkat validasi dinamai eksplisit: `poc_verified` /
   `replay_stable` untuk Web; fork PoC + kontrol untuk Web3.
-- Blok provenans verifikasi (siapa menjalankan apa, kapan, di
+- Blok catatan verifikasi verifikasi (siapa menjalankan apa, kapan, di
   lingkungan apa) dan blok keputusan tercatat (mengapa severity ini,
   mengapa bukan duplikat) menyertai paket.
 - Redaksi bukti: tidak ada kredensial, data pengguna lain, atau
   secret apa pun di lampiran.
 
-## Pendalaman ronde 2 — bundel bukti berpasangan
+## Bundel bukti berpasangan
 
 Bundel bukti wajib berisi versi build/fixture, id scope, pasangan
 serangan+kontrol satu-variabel, invarian harapan, asersi aktual,
@@ -360,20 +360,20 @@ Ronde 3 triase/negosiasi: judul dampak+prasyarat, rebuttal duplikat
 beda material, kuantifikasi dampak, eskalasi prasyarat realistis,
 jangkar tabel+preseden, follow-up bernilai+SLA. Lab L-200–L-205.
 
-## Pola ECC (affaan-m/ECC, MIT — ditulis ulang)
+## Verification loop dan gerbang klaim selesai
 Verification loop: cek yang didefinisikan proyek dijalankan dengan
 toolchain terpaku (build, tipe, lint, tes, keamanan, diff),
 pindai secret hanya mencetak berkas:baris. Gerbang klaim selesai
 menolak selesai tanpa bukti cek. Lab L-215..L-216.
 
-## Mutu bukti lab 28 Des 2026 (lab L-223–L-226)
+## Mutu bukti lab 28 Des 2026
 
 - **L-223 Vonis tiga baris:** cek, runner, bukti dipisah; timeout/dilewati tidak pernah tampil lulus.
 - **L-224 Rekap status akhir:** tiap metode tepat satu status; jumlah status = total metode, termasuk sesudah proses dihentikan.
 - **L-225 Canary jalur bukti:** fixture lulus + tak pasti sebelum batch; canary gagal menahan vonis.
 - **L-226 Manifest + sidik lingkungan:** drift tool/env ditandai ENV_DRIFT, bukan langsung divonis.
 
-## Pendalaman ronde 2b 28 Des 2026 — epoch, 0-RTT, MCP roots
+## Epoch, 0-RTT, MCP roots
 
 - **Kalibrasi severity buta internal:** Aset/input: dua salinan paket sendiri yang hanya beda satu delta dampak, dinilai scorer/rubrik tanpa tahu pasangan. Kontrol negatif: dua salinan identik mendapat severity sama. Vonis: rubrik dinyatakan tak konsisten bila delta satu variabel menggeser severity >1 tingkat tanpa alasan tertulis; perbaiki rubrik sebelum submit. Batas izin: internal saja, probe tidak pernah disubmit ke program.
 - **Flake-rate determinisme PoC:** Aset/input: PoC dijalankan 10× dari fixture bersih yang sama, catat lulus/gagal+sebab. Kontrol negatif: fixture kontrol negatif 10× tetap bersih. Vonis: paket siap hanya bila PoC lulus ≥9/10 dan kontrol 10/10 bersih; di bawah itu laporkan rate apa adanya atau perbaiki harness. Batas izin: fixture/fork/canary sendiri.

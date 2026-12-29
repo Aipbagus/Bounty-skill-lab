@@ -3,10 +3,10 @@
 
 # Arena Aplikasi
 
-Metodologi + katalog kelas aplikasi di **Fase 3**: Android/iOS,
+Metodologi + katalog kelas aplikasi di **Uji dalam**: Android/iOS,
 Electron, desktop native, ekstensi browser, wallet. Sisi klien di
 sini; API backend di `../web-api-audit/SKILL.md` via inventaris backend/paritas
-dan famili 13/16 annex Web2.
+dan famili 13/16 referensi Web2.
 
 Research-first, pola ditulis ulang (tanpa menyalin teks/payload/
 kode) dari OWASP MASTG (CC-BY-SA-4.0), skill `mastg`
@@ -21,8 +21,8 @@ perangkat. Korpus bugbounty.wiki (4 Des 2026): mobile 1.492
 laporan, median $1.500, top $14k; memory corruption 25.250, median
 $4.000, top $250k. Playbook lima bagian: loop inti, permukaan,
 cek cepat, sering terlewat, routing (pola Cybermes, Apache-2.0).
-Semua pola **kandidat pola**
-sampai gerbang promosi Fase 8 `../hunt-methodology/SKILL.md` terpenuhi.
+Semua pola **pola**
+sampai gerbang promosi Radar `../hunt-methodology/SKILL.md` terpenuhi.
 
 ## Standar bukti
 
@@ -30,7 +30,7 @@ sampai gerbang promosi Fase 8 `../hunt-methodology/SKILL.md` terpenuhi.
   dekompilasi/artefak; (2) *perilaku boundary teramati* pada
   perangkat/VM kita dengan akun uji kita; (3) *dampak
   terverifikasi* pada prinsipal/aset yang dilindungi. Hanya
-  tingkat 3 boleh berlabel validasi Fase 5 (`poc_verified`/
+  tingkat 3 boleh berlabel validasi Validasi (`poc_verified`/
   `replay_stable`); dekompilasi saja tidak pernah cukup.
 - **Komponen terekspos bukan temuan.** Wajib dijawab: siapa
   mengendalikan inputnya, aksi/data terlindungi apa yang
@@ -47,7 +47,7 @@ sampai gerbang promosi Fase 8 `../hunt-methodology/SKILL.md` terpenuhi.
   Instrumentasi/bypass proteksi (pinning, root/jailbreak detection)
   hanya pada build/perangkat kita dan bila aturan program tidak
   melarangnya — sebagian program melarang modifikasi biner, baca di
-  Fase 1. Aplikasi tanpa program bounty: tanpa izin tertulis,
+  Scope. Aplikasi tanpa program bounty: tanpa izin tertulis,
   riset pasif publik saja (kasus Tangent).
 - **Impacts in Scope dan Gate 8/9/10 berlaku:** tanpa baris impact
   yang membayar = lead; tracker/deprecation/versi beredar dicek
@@ -177,9 +177,9 @@ famili Web2 1/13; API murni → `../web-api-audit/SKILL.md`.
 **7. Kualifikasi & serah-terima.** Kandidat keluar dengan enam hal:
 prinsipal terdampak, aset dilindungi, kontrol yang gagal (+ di
 komponen mana seharusnya), konsekuensi teramati, tingkat bukti,
-status pembersihan. Lalu gerbang Fase 5 (Gate 8/9/10; kelas
+status pembersihan. Lalu gerbang Validasi (Gate 8/9/10; kelas
 kehilangan dana — biasanya tidak langsung/tidak ada, apa adanya),
-format Fase 6 via `../report-writing/SKILL.md`, kirim oleh operator sendiri Fase 7.
+format Laporan via `../report-writing/SKILL.md`, kirim oleh operator sendiri Tutup ronde.
 Statis-saja ditahan sebagai lead + catatan konfirmasi pemilik apa
 yang menaikkannya. **Akuntansi ber-ID (MASTG v2):** kontrol (MASVS)
 → kelemahan (MASWE/kelas 30–35) → tes (MASTG); cakupan dari ID tes
@@ -192,7 +192,7 @@ berulang, temuan atau bukan.
 ## Kelas
 
 Permukaan: mobile; desktop/Electron; ekstensi browser;
-wallet/signing. Pendalaman tiap kelas di berkas detail akhir.
+wallet/signing. Penggalian tiap kelas di berkas detail akhir.
 
 ### 30. IPC, deep link & privileged bridge
 - **Permukaan/bentuk:** mobile/Electron/ekstensi; komponen
@@ -371,17 +371,17 @@ updater channel/publisher binding.
   (MASVS-PLATFORM-2). Buka dengan `muse.read` saat menguji
   updater/WebView atau rekomendasi kelas 34/35.
 
-## Pendalaman 28 Des 2026 — sideload & prerelease (lab P-251–P-252)
+## Sideload & prerelease
 
 - **P-251 DLL/dylib sideloading:** library canary penanda di direktori aplikasi/cwd salinan sendiri; terbukti bila dimuat dan jalan sebagai aplikasi. Kontrol: path absolut/signature validation.
 - **P-252 Electron prerelease unsigned:** mock update lokal sajikan versi lebih tinggi tanpa signature di channel prerelease; terbukti bila diunduh/dijalankan. Kontrol: signature salah ditolak semua channel.
 
-## Pendalaman ronde 2b 28 Des 2026 — epoch, 0-RTT, MCP roots
+## Epoch, 0-RTT, MCP roots
 
 - **Autofill/credential-provider domain binding:** Aset/input: aplikasi canary + clone/associated-domain tak cocok yang meminta kredensial autofill/passkey canary. Kontrol negatif: aplikasi/origin terdaftar yang benar menerima tawaran kredensial. Vonis: TERBUKTI bila kredensial canary ditawarkan/diisi ke clone berdomain tak cocok; tidak terbukti bila hanya daftar kosong atau peringatan domain menghalangi pengisian. Batas izin: perangkat, aplikasi clone, dan kredensial canary sendiri.
 - **Share-extension file-URL ingestion:** Aset/input: share target/extension aplikasi, berkas canary dibagikan sebagai file URL dengan nama/path traversal (`../`, symlink, nama ganda). Kontrol negatif: berkas canary bernama normal tersimpan di sandbox tujuan. Vonis: TERBUKTI bila berkas tertulis/terbaca di luar sandbox share atau menimpa berkas canary lain; tidak terbukti bila nama dinormalisasi dan ditolak. Batas izin: build/perangkat sendiri, berkas penanda sendiri.
 
-## Metode per tool 28 Des 2026 — apktool & bundletool dimaksimalkan (lab P-256–P-261)
+## Metode per tool 28 Des 2026 — apktool & bundletool dimaksimalkan
 
 - **apktool P-256–P-258:** komponen exported tanpa permission yang bisa dipanggil
   aplikasi canary lain; resource/config bocor nilai lingkungan non-publik; diff
@@ -392,7 +392,7 @@ updater channel/publisher binding.
   beda varian permission/komponen. Kontrol: modul utama, konfigurasi sama,
   varian sama. Build/perangkat canary sendiri; hasil mentah = lead.
 
-## Metode per tool lanjutan 28 Des 2026 — jadx & frida (lab P-262–P-267)
+## Metode per tool lanjutan 28 Des 2026 — jadx & frida
 
 - **jadx P-262–P-264:** secret/endpoint bundle, WebView/JS interface,
   diff permukaan dua versi APK. Kontrol: build bersih diam, versi sama

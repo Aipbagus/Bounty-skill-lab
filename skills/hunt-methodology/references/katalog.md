@@ -19,14 +19,14 @@ Dibangun 4 Des 2026 dari tiga sumber: (1) korpus **bugbounty.wiki**
 (91 ribu+ laporan disclosed; 30 kelas dengan jumlah laporan, median,
 dan bounty tertinggi per kelas — angka per 4 Des 2026), (2) ideasi
 API berbayar (GPT-6.2-Sol) untuk taksonomi dan anatomi laporan, dan
-(3) pengalaman hunt kami sendiri (skill `hunt` + annex Web2 dan
+(3) pengalaman hunt kami sendiri (hunt-methodology + referensi Web2 dan
 Aplikasi). Catatan riset: `~/workspace/research_notes/katalog-bug-20261204/`.
 
 ## Cara memakai katalog ini (aturan pakai)
 
 1. **Checklist dibangun dari model target, bukan dari seluruh
    katalog.** Petakan dulu aset bernilai, aktor, batas kepercayaan,
-   dan siklus hidup target (Fase 0–1 skill `hunt`), lalu pilih
+   dan siklus hidup target (tahap alur kita hunt-methodology), lalu pilih
    5–8 kelas yang masuk akal dari berkas permukaan yang relevan.
    Katalog penuh adalah peta, bukan daftar centang wajib.
 2. **Status dicatat per hipotesis, bukan per kelas.** Pakai status:
@@ -78,7 +78,7 @@ kelas (bukan nasihat generik), lapisan pendukung berupa deteksi,
 pencatatan, dan pembatasan dampak bila pencegahan lolos, dan
 fokus pemeriksaannya: kontrol mana yang dibuktikan auditor ada
 atau tidak ada di target. Bidang ini adalah sumber bagian
-Rekomendasi pada laporan firma (Fase 6 skill `hunt`):
+Rekomendasi pada laporan firma (Laporan hunt-methodology):
 laporan kita ditulis dengan dua suara — hunter yang membuktikan
 celahnya dan auditor profesional yang menunjukkan cara
 menutupnya — dan rekomendasi generik tempelan halaman CWE
@@ -142,11 +142,11 @@ Pasangan di repo ini: metode hunt lengkap ada di `skills/hunt/`
 format per venue ada di skill `../report-writing/SKILL.md`
 (`skills/hunt/ (../report-writing/SKILL.md)`); radar program di skill
 `../program-radar/SKILL.md` (`skills/hunt/ (../program-radar/SKILL.md)`). Katalog ini adalah
-**indeks kelasnya** — checklist uji per famili tetap di annex,
+**indeks kelasnya** — checklist uji per famili tetap di referensi,
 katalog menunjuk ke sana. Skill `hunt` merujuk katalog ini
-secara eksplisit sebagai indeks kelas resmi di **Fase 1**
+secara eksplisit sebagai indeks kelas resmi di **Scope**
 (penyusunan daftar hipotesis: pilih 5–8 kelas, catat nomor kelas +
-status per hipotesis) dan **Fase 3** (pemilihan hipotesis, putaran
+status per hipotesis) dan **Uji dalam** (pemilihan hipotesis, putaran
 cakupan vs kedalaman, pencatatan nomor kelas pada setiap lead).
 
 ## Indeks kelas global (statistik bugbounty.wiki, 4 Des 2026)
@@ -224,7 +224,7 @@ dampak itu:
 | Information disclosure (7.258 laporan, top $100k) | 11 BOLA baca · 26 eksposur aset/secrets · 25 cache deception · 31 penyimpanan lokal aplikasi · 36 retrieval AI lintas tenant |
 | Pencurian dana Web3 | 1 accounting · 2 kontrol akses · 3 oracle/pricing · 5 reentrancy/CPI · 8 bridge |
 
-## Contoh laporan nyata untuk dipelajari (dari halaman kelas wiki)
+## Contoh laporan nyata untuk dipelajari
 
 - **RCE** — write-up Google $90.000; GitHub Pages (beberapa RCE via
   konfigurasi Kramdown tidak aman) $25.000; KindleDrip (dari alamat
@@ -235,6 +235,6 @@ dampak itu:
   rantai 4 bug lewat WebView rewards → ATO penuh.
 - Setiap halaman kelas di bugbounty.wiki adalah pelajaran: cara kerja
   kelasnya, apa yang dicoba hunter, dan laporan aslinya. Jadikan
-  bahan Fase 1B sebelum menguji kelas itu di target baru — pola yang
+  bahan belajar ahli sebelum menguji kelas itu di target baru — pola yang
   terbukti, bukan untuk menyalin laporan orang (lihat aturan
   anti-plagiarisme di skill `../report-writing/SKILL.md`).

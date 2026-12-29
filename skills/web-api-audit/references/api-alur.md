@@ -1,14 +1,14 @@
 # Detail Uji API — Kedudukan, OWASP API Top 10 & Alur Lima Tahap
 
-Pendalaman API berstatus kandidat: hubungan dengan annex, kerangka OWASP API Security Top 10 2023, alur rekon pasif sampai packaging, dan tiga prinsip lintas-kelas. Rujukan § dalam berkas API: §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`.
+Penggalian API berstatus kandidat: hubungan dengan referensi, kerangka OWASP API Security Top 10 2023, alur rekon pasif sampai packaging, dan tiga prinsip lintas-kelas. Rujukan § dalam berkas API: §4.1–4.5 di `references/api-otorisasi-auth.md`, §4.6–4.12 di `references/api-graphql-race-ssrf.md`, §5–10 di `references/api-tooling-bukti.md`.
 
 ---
 
 # Uji API — Skill Khusus Pengujian Keamanan API (REST, GraphQL, WebSocket)
 
-> **AI LOAD INSTRUCTION**: muat saat permukaan target adalah API (REST/GraphQL/WebSocket) di Fase 2–3; standar bukti tetap dari `../web-api-audit/SKILL.md` skill `hunt` — skill ini mendalami, bukan menggantikan.
+> **AI LOAD INSTRUCTION**: muat saat permukaan target adalah API (REST/GraphQL/WebSocket) di tahap alur kita; standar bukti tetap dari `../web-api-audit/SKILL.md` hunt-methodology — skill ini mendalami, bukan menggantikan.
 
-Skill: API Testing — pendalaman khusus pengujian API di dalam perburuan
+Skill: API Testing — penggalian khusus pengujian API di dalam perburuan
 bug bounty: rekon permukaan API, matriks otorisasi per peran, dan
 pembuktian per kelas, dibangun riset-dulu dari sumber otoritatif dan
 praktisi terbukti (aturan berdiri: skill baru tidak
@@ -19,17 +19,17 @@ Catatan riset lengkap:
 RISET-2 praktisi, RISET-3 disclosed report, RISET-4 rekon & tooling).
 
 **Status: KANDIDAT.** Semua pola di skill ini berstatus kandidat —
-sama seperti modul-modul baru lain di skill `hunt` — sampai
+sama seperti modul-modul baru lain di hunt-methodology — sampai
 hasil lapangan pada target nyata membuktikannya (gerbang promosi di
 §10). Jangan menyajikan pola skill ini sebagai metode yang sudah
 terbukti di portofolio kita.
 
-## 0. Kedudukan terhadap skill `hunt` — mendalami, bukan menduplikasi
+## 0. Kedudukan terhadap hunt-methodology — mendalami, bukan menduplikasi
 
-Skill ini adalah **pendalaman** dari permukaan API yang sudah dipetakan
+Skill ini adalah **penggalian** dari permukaan API yang sudah dipetakan
 skill induk `hunt`, khususnya `../web-api-audit/SKILL.md`:
 
-| Topik | Di annex (loop dasar) | Di skill ini (pendalaman) |
+| Topik | Di referensi (loop dasar) | Di skill ini (penggalian) |
 |---|---|---|
 | BOLA/IDOR | Famili 1 — loop A/B inti | §4.1 — metodologi sistematis dari spec (BOLABuster), referensi tak langsung, pola disclosed |
 | Mass assignment | Famili 2 | §4.5 — diff GET-vs-PATCH, uji nilai valid/invalid, pola field status finansial |
@@ -43,8 +43,8 @@ Yang **tidak** ditulis ulang di sini dan tetap otoritatif di tempatnya:
 - **Standar bukti seragam** — hidup di `../web-api-audit/SKILL.md` ("Standar bukti
   seragam", berlaku untuk semua famili) dan dirujuk oleh §6 skill ini.
 - **Disiplin fase, Gate 8, kelas kehilangan dana, packaging** — hidup
-  di `hunt/../hunt-methodology/SKILL.md` (Fase 3–6). Skill ini mempertajam matriks
-  uji Fase 3 untuk permukaan API; ia tidak mengganti fase apa pun.
+  di `hunt/../hunt-methodology/SKILL.md` (tahap alur kita). Skill ini mempertajam matriks
+  uji Uji dalam untuk permukaan API; ia tidak mengganti fase apa pun.
 - **Format laporan** — sebelum draf apa pun, skill
   `../report-writing/SKILL.md` tetap wajib dijalankan.
 
@@ -195,7 +195,7 @@ kolom = konteks pemanggil — **anonim, akun uji A (pemilik), akun uji B
 (bukan pemilik, peran sama), akun uji peran rendah, akun uji peran
 lain/tenant lain**. Tiap sel diuji dan dicatat keputusannya
 (diizinkan/ditolak + isi respons). Matriks ini adalah bentuk konkret
-dari matriks authZ Fase 3 skill induk untuk permukaan API, diperluas
+dari matriks authZ Uji dalam skill induk untuk permukaan API, diperluas
 dengan dua penegasan:
 
 - **Uji verb tulis pada endpoint yang bacanya aman.** Pola disclosed
@@ -218,7 +218,7 @@ dibantah triager. [RISET-3, pola pembuktian 2]
 
 ### Tahap E — Packaging
 
-Tunduk penuh pada skill induk Fase 6 + `../report-writing/SKILL.md`.
+Tunduk penuh pada skill induk Laporan + `../report-writing/SKILL.md`.
 Kandidat API keluar dengan: pasangan request/respons A/B, aftermath
 di permukaan otoritatif (§6), klasifikasi API1–API10 yang benar (§1),
 kelas kehilangan dana, dan angka dampak terukur.

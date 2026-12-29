@@ -3,9 +3,9 @@
 
 # Arena Web & API
 
-Checklist 18 famili annex Web2 (Fase 3: jalur web HackerOne, aset web
+Checklist 18 famili referensi Web2 (Uji dalam: jalur web HackerOne, aset web
 program mana pun, permukaan web pendamping Web3; mempertajam matriks
-authZ Fase 3, bukan menggantikannya), pendalaman khusus API, dan
+authZ Uji dalam, bukan menggantikannya), penggalian khusus API, dan
 katalog kelas 11–23 + 39. Broken access control kelas terbanyak kedua
 di bugbounty.wiki (10.012 laporan, top $500k), IDOR kelas berbayar
 paling umum menurut bugbounty.fyi; angka wiki dibaca 4 Des 2026.
@@ -22,10 +22,10 @@ httpx, nuclei (lead, bukan bukti), ffuf+SecLists, Dalfox, sqlmap
 (`python3 ~/workspace/tools/sqlmap`). Burp tidak dipasang, ZAP
 menutup proxy-nya; tooling API terverifikasi di detail tooling.
 
-**Pendalaman API berstatus KANDIDAT** sampai menghasilkan (atau
+**Penggalian API berstatus KANDIDAT** sampai menghasilkan (atau
 terukur mencegah kesalahan pada) temuan nyata, dicatat
 tanggal/target/hasil. Riset `~/workspace/research_notes/api-skill-20261202/`
-dan `web2-app-ideation-20261130/`. Pola annex ditulis ulang sebagai
+dan `web2-app-ideation-20261130/`. Pola referensi ditulis ulang sebagai
 pola saja (AgntX-Hunter BP5 MIT; famili 13–18 vs OWASP WSTG
 CC-BY-SA-4.0 + PayloadsAllTheThings; playbook Cybermes Apache-2.0).
 
@@ -53,7 +53,7 @@ CC-BY-SA-4.0 + PayloadsAllTheThings; playbook Cybermes Apache-2.0).
   wajib tak menyala; tanpa itu tak naik `poc_verified`.
 - **Kontrol negatif dulu, serangan kedua;** identifier dipanen sah
   (share link, daftar member, traffic/GET sendiri).
-- Kandidat keluar Fase 3 dengan **tingkat validasi**
+- Kandidat keluar Uji dalam dengan **tingkat validasi**
   (`poc_verified`/`replay_stable`/fork), **kelas kehilangan dana**
   (langsung/tidak langsung/tidak ada), **angka dampak terukur** —
   atau tetap lead.
@@ -140,7 +140,7 @@ provider keputusan biaya; pola UcelX/captcha-solver MIT), konektor AI
 SSRF→internal, smuggling→bypass); tiap instans tetap dibuktikan.
 Temuan aplikasi kembali ke famili 13/16.
 
-## Uji API (REST/GraphQL/WebSocket, Fase 2–3)
+## Uji API (REST/GraphQL/WebSocket, tahap alur kita)
 
 Mendalami famili 1,2,3,8,13,16; bukti/fase/Gate 8/packaging/
 `../report-writing/SKILL.md` tetap di tempatnya. **OWASP API Top 10 2023:** API1 BOLA
@@ -163,14 +163,14 @@ sumber/versi/klien/method/peran/objek, diff spec-traffic, Producer→
 Consumer, PVE, nilai objek nyata saja. **C Matriks** operasi ×
 (anonim/A/B/peran rendah/tenant lain) + verb tulis, semua method/
 content-type, objek prioritas rendah. **D Bukti** kontrol negatif
-dulu. **E Packaging** Fase 6+laporan, A/B, aftermath, klasifikasi,
+dulu. **E Packaging** Laporan+laporan, A/B, aftermath, klasifikasi,
 kehilangan dana, dampak.
 
 **Prinsip:** handler tulis lebih lemah dari baca (uji verb tulis =
 nilai tertinggi); spec peta bukan temuan ("operasi apa, objek siapa,
 peran apa, buktinya?"); kontrol negatif dulu.
 
-**Pendalaman §4:** 4.1 BOLA BOLABuster/referensi tak langsung/ID sah ·
+**Penggalian §4:** 4.1 BOLA BOLABuster/referensi tak langsung/ID sah ·
 4.2 BFLA delta UI-API, peran×tenant · 4.3 BOPLA baca field-per-field,
 serialisasi utuh · 4.4 RFC 9700/OIDC MUST=pelanggaran, SHOULD=
 kelemahan, uji tanpa auth · 4.5 diff GET-PATCH, valid vs invalid,
@@ -283,7 +283,7 @@ sub-parser envelope, address-poisoning, receipt seal wallet.
 - `~/workspace/custom-skills/hunt/references/kelas-parser-graphql.md` — kelas 21–22; buka saat menguji deserialisasi/XXE/GraphQL.
 - `~/workspace/custom-skills/hunt/references/kelas-kripto-proto.md` — kelas 23+39, varian, catatan, ronde 2/7; buka saat menguji kripto/prototype/varian.
 
-## Pola ECC (affaan-m/ECC, MIT — ditulis ulang)
+## Click-path, kesiapan produksi, dan canary-watch
 Audit click-path menelusuri tiap tombol sampai keadaan akhir untuk
 bug antar-fungsi yang saling membatalkan. Audit kesiapan produksi
 berbasis bukti lokal per lensa risiko, tanpa mengirim data repo
@@ -291,17 +291,17 @@ keluar. Canary-watch pasca-rilis membandingkan endpoint, aset,
 error konsol, dan performa terhadap baseline sebelum rilis.
 Lab A-516..A-518.
 
-## Pendalaman 28 Des 2026 — webhook replay & GraphQL cost (lab A-529–A-530)
+## Webhook replay & GraphQL cost
 
 - **A-529 Replay webhook:** webhook canary valid dikirim ulang persis dan timestamp digeser dalam toleransi; terbukti bila event diproses dua kali mengubah state. Kontrol: nonce/idempotency menolak replay.
 - **A-530 GraphQL cost fan-out:** alias/fragment/interface berulang; terbukti bila cost terhitung di bawah ambang tapi resolver aktual melebihi batas. Kontrol: depth+complexity+resolver count memblokir.
 
-## Pendalaman ronde 2b 28 Des 2026 — epoch, 0-RTT, MCP roots
+## Epoch, 0-RTT, MCP roots
 
 - **Multipart duplicate-part differential:** Aset/input: endpoint upload canary, body multipart dua part nama sama (part pertama lolos kebijakan tipe/ukuran, part kedua penanda yang melanggar). Kontrol negatif: satu part penanda yang sama ditolak kebijakan. Vonis: TERBUKTI bila validator menilai part pertama tetapi penyimpanan/pemrosesan memakai part kedua; tidak terbukti bila part terpilih konsisten di semua lapisan. Batas izin: akun/tenant canary sendiri, berkas penanda tak berbahaya.
 - **HTTP/3 0-RTT replay:** Aset/input: endpoint POST pengubah state canary via HTTP/3, early-data 0-RTT request sendiri diputar ulang dalam jendela resumption. Kontrol negatif: request sama via 1-RTT/fresh key hanya diproses sekali. Vonis: TERBUKTI bila replay menimbulkan efek ganda (dua record/kredit canary); tidak terbukti bila 0-RTT ditolak untuk method pengubah state atau idempotency menahan. Batas izin: akun canary dan endpoint dalam scope saja, tanpa request pengguna lain.
 
-## Metode per tool 28 Des 2026 — tool tipis dimaksimalkan (lab A-535–A-558)
+## Metode per tool 28 Des 2026 — tool tipis dimaksimalkan
 
 Prinsip: tiap tool punya beberapa jalur bukti beda; hasil tool mentah = lead,
 vonis hanya bukti terukur + kontrol negatif bersih di aset canary in-scope.
@@ -336,7 +336,7 @@ vonis hanya bukti terukur + kontrol negatif bersih di aset canary in-scope.
   beda konteks query vs body vs header, regresi dugaan lama di build baru.
   Kontrol: parameter/konteks jinak diam, build lama bereaksi.
 
-## Metode per tool lanjutan 28 Des 2026 — gau & dalfox (lab A-559–A-564)
+## Metode per tool lanjutan 28 Des 2026 — gau & dalfox
 
 - **gau A-559–A-561:** endpoint arsip yang masih hidup vs mati, parameter
   terlupakan di URL lama, diff permukaan arsip antarwaktu. Kontrol: path

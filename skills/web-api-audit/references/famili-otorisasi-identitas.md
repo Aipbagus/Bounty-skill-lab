@@ -1,10 +1,10 @@
 # Detail Famili 1–7 — Otorisasi & Identitas
 
-Checklist famili annex Web2: BOLA, mass assignment, JWT, OAuth/OIDC, SAML, reset, sesi. Dibuka dari `../web-api-audit/SKILL.md` saat menguji famili tersebut; di bawah ini asal pola, playbook lima bagian, dan standar bukti seragam versi penuh (ringkasannya di berkas utama).
+Checklist famili referensi Web2: BOLA, mass assignment, JWT, OAuth/OIDC, SAML, reset, sesi. Dibuka dari `../web-api-audit/SKILL.md` saat menguji famili tersebut; di bawah ini asal pola, playbook lima bagian, dan standar bukti seragam versi penuh (ringkasannya di berkas utama).
 
 ---
 
-# Annex Web2 — Checklist Uji per Famili (pendamping ../hunt-methodology/SKILL.md)
+# Checklist Uji per Famili
 
 Pola dari AgntX-Hunter (BP5, MIT) setelah inspeksi
 penuh — pola saja, ditulis ulang dalam format dan istilah pipeline
@@ -13,32 +13,32 @@ dijalankan.
 
 Perluasan (famili 13–18, perluasan famili 10–11, dan modul
 kondisional di akhir): disusun dari analisis API berbayar atas gap
-annex ini, diverifikasi silang ke OWASP WSTG (CC-BY-SA-4.0) dan logika
+referensi ini, diverifikasi silang ke OWASP WSTG (CC-BY-SA-4.0) dan logika
 deteksi PayloadsAllTheThings — pola saja, ditulis ulang dalam format
 kita; tidak ada teks atau payload yang disalin. Catatan riset:
 `~/workspace/research_notes/web2-app-ideation-20261130/`.
 
-Annex ini dipakai di **Fase 3** untuk target Web2: jalur web HackerOne,
+Referensi ini dipakai di **Uji dalam** untuk target Web2: jalur web HackerOne,
 aset web di program mana pun, dan permukaan web pendamping target Web3.
-Ia mempertajam matriks authZ Fase 3 per kelas kelemahan — bukan
+Ia mempertajam matriks authZ Uji dalam per kelas kelemahan — bukan
 menggantikannya. Tiap famili berisi: loop uji inti, permukaan yang
 sering terlewat, dan jebakan false positive. Payload dan contoh di
 lapangan tetap tunduk pada aturan program yang sedang dikerjakan.
 
-**Pendalaman API:** untuk target yang permukaannya API, famili murni
-API di annex ini (1, 2, 3, 8, 13, 16) didalami oleh pendalaman API
+**Penggalian API:** untuk target yang permukaannya API, famili murni
+API di referensi ini (1, 2, 3, 8, 13, 16) didalami oleh penggalian API
 (detail API §4, status kandidat,
 dibangun riset-dulu, status kandidat): rekon permukaan API
 (mining spec/Postman/JS, penemuan GraphQL), inventaris bertanda
-sumber + peta Producer→Consumer, matriks uji per peran, pendalaman
+sumber + peta Producer→Consumer, matriks uji per peran, penggalian
 per kelas (BOLA sistematis dari spec, cek normatif RFC 9700, GraphQL
 dalam, race API finansial, SSRF baca-balik), tooling terverifikasi,
 dan daftar jangan-lapor khas API. Standar bukti tetap yang di bawah
-ini — pendalaman itu merujuknya, bukan menggantikannya.
+ini — penggalian itu merujuknya, bukan menggantikannya.
 
 ## Pola playbook lima bagian
 
-Setiap famili di annex ini dibaca dengan pola yang sama:
+Setiap famili di referensi ini dibaca dengan pola yang sama:
 **1. Loop inti** (langkah uji), **2. Permukaan uji** (di mana
 mencari), **3. Cek cepat** (uji penentu paling murah dulu),
 **4. Sering terlewat** (yang luput dari penguji lain, plus
@@ -89,10 +89,10 @@ milik kita.
   kontrol wajib: input jinak pada titik injeksi yang sama tidak
   menyalakan penanda. Tanpa kontrol itu — atau bila hanya ada
   refleksi — kandidat tidak naik ke `poc_verified` (jalur sisi-klien,
-  Fase 5). (Pola dari Agentic-Bug-Hunter setelah
+  Validasi). (Pola dari Agentic-Bug-Hunter setelah
   inspeksi — pola saja; paketnya sendiri vonis jangan-instal.)
-- Setiap kandidat keluar dari Fase 3 dengan tiga hal tertulis:
-  **tingkat validasi** yang dituju (Fase 5: `poc_verified` /
+- Setiap kandidat keluar dari Uji dalam dengan tiga hal tertulis:
+  **tingkat validasi** yang dituju (Validasi: `poc_verified` /
   `replay_stable` / PoC fork untuk Web3), **kelas kehilangan dana**
   (langsung / tidak langsung / tidak ada), dan **angka dampak
   terukur** — atau ia tetap lead.

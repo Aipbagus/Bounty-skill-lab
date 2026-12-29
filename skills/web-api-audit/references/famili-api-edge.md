@@ -63,7 +63,7 @@ bukan satu retry yang kebetulan lolos.
 
 **Cek cepat:** dua request paralel identik pada operasi satu-kali (bila otomasi diizinkan program).
 
-**Routing berikutnya:** selisih terukur → logika bisnis (10); artefak ganda → bukti Fase 5.
+**Routing berikutnya:** selisih terukur → logika bisnis (10); artefak ganda → bukti Validasi.
 ## 10. Logika bisnis & alur kerja
 
 **Loop inti:** petakan alur multi-langkah dan titik serah data
@@ -305,7 +305,7 @@ pembuatan → transisi → penerimaan.
 origin asing kita, `null`, subdomain liar, dan skema tak lazim,
 selalu dibaca bersama `Access-Control-Allow-Credentials` dan
 sensitivitas responsnya → inventarisasi handler `postMessage` dari
-bundle JS (disiplin file-per-file Fase 3): periksa validasi origin
+bundle JS (disiplin file-per-file Uji dalam): periksa validasi origin
 pengirim di penerima dan `targetOrigin` di pengirim, terutama pada
 iframe tertanam dan jendela pembayaran/SSO → embedding: periksa
 `frame-ancestors`/X-Frame-Options hanya untuk aksi pengubah state
@@ -414,7 +414,7 @@ error); tanpa sinyal, modul ini tidak menghabiskan time-box.
 
 ## Penutup: rangkai antar-famili
 
-Sesuai Fase 4, temuan kecil Web2 dirangkai sebelum dinilai: reset
+Sesuai Validasi, temuan kecil Web2 dirangkai sebelum dinilai: reset
 sandi membuka sesi, BOLA membuka logika bisnis, SSRF membuka permukaan
 internal, smuggling membuka bypass front-end. Satu bypass yang berlaku
 di seluruh permukaan yang sudah dipetakan bernilai jauh di atas
@@ -428,7 +428,7 @@ kembali ke famili 13 dan 16 di berkas ini; sebaliknya
 selisih paritas yang ditemukan di sini menjadi hipotesis pertama yang
 diperiksa di register komponen aplikasi.
 
-## Rujukan metode ronde 2 (lab A-300–A-323)
+## Rujukan metode ronde 2
 
 Honeypot defensif dan kontrol negatif berpasangan (A-300–A-306),
 account-flow awal/akhir siklus (A-307–A-317: pre-ATO, verifikasi,

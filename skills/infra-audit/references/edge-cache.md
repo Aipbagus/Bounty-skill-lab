@@ -1,6 +1,6 @@
 # Detail Infra — Edge & Cache (kelas 24–25)
 
-Pendalaman kelas 24 dan 25 dari `../infra-audit/SKILL.md`: cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap (seharusnya/pola yang sering terjadi/variasi uji terkontrol), dan pola pertahanan sudut auditor. Angka teknik korpus bugbounty.wiki di bawah per pembacaan 4 Des 2026. Buka saat menguji smuggling/desync atau cache, atau saat menulis rekomendasi perbaikan kedua kelas itu; ringkasan, alur uji inti, dan bukti minimum tetap di `../infra-audit/SKILL.md`.
+Penggalian kelas 24 dan 25 dari `../infra-audit/SKILL.md`: cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap (seharusnya/pola yang sering terjadi/variasi uji terkontrol), dan pola pertahanan sudut auditor. Angka teknik korpus bugbounty.wiki di bawah per pembacaan 4 Des 2026. Buka saat menguji smuggling/desync atau cache, atau saat menulis rekomendasi perbaikan kedua kelas itu; ringkasan, alur uji inti, dan bukti minimum tetap di `../infra-audit/SKILL.md`.
 
 ## 24. Request smuggling & ketidaksepakatan parser
 

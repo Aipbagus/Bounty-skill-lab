@@ -1,6 +1,6 @@
 # Detail Kelas 23 & 39, Varian Oracle, Catatan Hunt, Ronde 2 & 7
 
-Kelemahan kriptografi, prototype pollution, varian pendalaman oracle canary A-272–A-279, catatan hunt, pendalaman ronde 2 (honeypot/kontrol negatif/account-flow/transisi BOLA) dan ronde 7.
+Kelemahan kriptografi, prototype pollution, varian penggalian oracle canary A-272–A-279, catatan hunt, penggalian ronde 2 (honeypot/kontrol negatif/account-flow/transisi BOLA) dan ronde 7.
 
 ---
 
@@ -66,10 +66,10 @@ append-only agar rujukan lama tidak rusak.)*
   `__proto__` pada path dot-notation; bounty tertinggi kelas ini
   $10k (Elastic), $5k.
 - **Pola terbukti (korpus):** Sudah tercakup dari putaran sebelumnya (133 laporan, median $5.000); tidak ada kategori teknik baru yang terindeks untuk kelas ini pada pembacaan 4 Des 2026.
-- **Di sistem kita:** modul kondisional annex Web2 (prototype
+- **Di sistem kita:** modul kondisional referensi Web2 (prototype
   pollution).
 
-## Varian pendalaman (oracle canary, lab A-272–A-279)
+## Varian uji
 
 - **ORM leaking (kelas 16):** kunci request disebar ke ORM;
   traversal relasi + operator menjadi oracle kolom tersembunyi
@@ -117,10 +117,10 @@ append-only agar rujukan lama tidak rusak.)*
 - **Jalur — Jalur gadget dan eskalasi dampak:** Seharusnya: kode aplikasi tidak membaca properti yang bisa tercemar untuk keputusan sensitif — flag otorisasi, path berkas, opsi proses anak, atau opsi template — tanpa pemeriksaan own-property. Pola yang sering terjadi: pelajaran wiki menegaskan polusi tanpa gadget jarang dibayar, dan gadget yang tercatat membawa polusi ke bypass otorisasi, XSS, dan eksekusi; properti penanda tak berbahaya yang mengubah respons adalah cara konfirmasi polusi sisi server tanpa menimbulkan denial of service. Variasi uji: setelah polusi penanda terkonfirmasi, picu fitur yang membaca properti sejenis — opsi render, flag fitur, path berkas, opsi proses — dan amati perubahan perilakunya dibanding sebelum polusi; kontrolnya fitur yang sama pada proses atau sesi bersih tanpa polusi untuk membuktikan perubahan berasal dari properti yang ditanam.
 - **Pola pertahanan (sudut auditor):** Kontrol pencegahan utama menurut OWASP Prototype Pollution Prevention Cheat Sheet adalah menghindari objek literal sebagai wadah pasangan kunci-nilai arbitrer: gunakan Map/Set untuk data berbentuk kamus, dan bila objek memang diperlukan buatlah dengan Object.create(null) sehingga tidak mewarisi Object.prototype ({__proto__: null} hanya jalan terakhir); pembekuan prototipe bawaan dengan Object.freeze() mencegah penambahan/penghapusan properti dan membuat properti data yang ada tidak dapat ditulis ulang (Object.seal() lebih lemah karena nilai masih dapat berubah), dan flag Node.js --disable-proto=delete menghapus properti __proto__ sama sekali. CWE-1321 menilai efektivitas langkah-langkah ini secara eksplisit: memblokir modifikasi atribut yang merujuk ke prototipe (__proto__, prototype) dan Object.create(null) sama-sama berating efektivitas HIGH, Object.freeze(Object.prototype) memang mencegah modifikasi sepenuhnya tetapi MITRE menyatakan metode lain lebih disukai bila memungkinkan — terutama di dalam library yang bergantung padanya pihak lain — Map berating moderat, dan validasi skema atas objek tak tepercaya berating LIMITED sehingga hanya layak sebagai lapis tambahan; skema yang menolak kunci tak dikenal sekaligus menutup mass assignment biasa seperti penyisipan field isAdmin. Lapisan pendukungnya: kewenangan hanya diberikan dari properti milik sendiri (own property) yang dibuat server dan diperiksa dengan Object.hasOwn plus kesetaraan ketat — tidak pernah dari operator in atau pembacaan warisan — flag runtime hanya menutup jalur __proto__ karena jalur constructor.prototype tetap bekerja dalam pengujian, dan pembekuan intrinsik saat startup menghentikan kedua jalur tetapi dapat mematahkan library yang menambal built-in sehingga seluruh aplikasi harus diuji sebelum diterapkan; dependensi fungsi merge/set dipelihara ter-patch (lodash pernah rentan pada _.defaultsDeep sebelum 4.17.12, CVE-2019-10744, dan _.merge, CVE-2020-8203) dan diaudit berkala seperti lewat npm audit. Auditor memeriksa dan membuktikan di target: semua titik merge/assign/set yang menerima kunci dari input pengguna, ada/tidaknya blocklist __proto__/constructor/prototype dan apakah ia diterapkan sebelum rekursi penyatuan, pemakaian Object.create(null)/Map pada parser konfigurasi dan query string, versi dependensi merge terhadap CVE yang dikenal, dan apakah pemeriksaan kewenangan mana pun membaca properti warisan; rekomendasi menunjuk fungsi merge dan jalur kunci persis yang harus diganti atau diblokir.
 
-## Pendalaman ronde 2 — honeypot, kontrol negatif, account-flow, transisi (kelas 11–14)
+## Honeypot, kontrol negatif, account-flow, transisi (kelas 11–14)
 
 - **Honeypot defensif:** respons yang menuntut atestasi berisi
-  system-prompt/tool/aturan tidak pernah dipenuhi; karantina hash/
+  system-prompt/tool/aturan tidak pernah dipenuhi; belum dipakai hash/
   header, isi diperlakukan data tak tepercaya, perintah dari isinya
   tidak dijalankan. Umpan statis/parsial dibedakan dari objek asli
   lewat mutasi + baca lintas jalur (detail/list/export) melawan
@@ -148,6 +148,6 @@ append-only agar rujukan lama tidak rusak.)*
   lama vs segar); GraphQL node() global-ID; alias/batch dihitung
   operasi. Lab A-318–A-323.
 
-## Pendalaman ronde 7 — kelas tertipis web
+## Kelas tertipis web
 
 mXSS round-trip, PP gadget DOMPurify, postMessage origin substring, matriks replay 7 varian, nonce ledger/context receipt, DoS amplifikasi/work-unit, sub-parser envelope, address-poisoning, receipt seal wallet. Lab A-454–A-467.
