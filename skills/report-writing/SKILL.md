@@ -15,6 +15,8 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Venue melarang teks AI → operator menulis final sendiri; skill ini memberi format+fakta+PoC.
 - Kontrol negatif belum bersih → belum boleh klaim terbukti/reward.
 - Gate 8/9/10 belum dicek → jangan kirim.
+- PoC belum dua kali hasil sama / matriks identitas bolong → belum siap tulis.
+- Delapan pertanyaan gerbang (`../../RULES.md` §12) belum semua "ya" → tahan.
 
 ## 1. Alur (berurutan, jangan dibalik)
 
@@ -22,7 +24,8 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 2. **Fakta terverifikasi** — fungsi/baris/angka persis dari artefak.
 3. **Struktur** — ringkasan, dampak, reproduksi, kontrol negatif, fund-loss, perbaikan.
 4. **Cek mesin** — `report_check.py` menolak seksi hilang/placeholder.
-5. **Baca sebagai triager** — klaim tidak melebihi PoC.
+5. **Baca sebagai triager** — klaim tidak melebihi PoC; validasi bertimer
+   30 detik reality check, 2 menit dampak, 5 menit dedup, 10 menit kualitas.
 6. **Kirim** — keputusan operator; fee/submit bukan langkah skill ini.
 
 ## 2. Routing — sinyal → langkah
@@ -45,7 +48,8 @@ target): keluarannya lead/inventaris/cek, bukan vonis dan bukan serangan.
 
 ## 4. Vonis
 
-Laporan siap hanya bila cek mesin lulus + gerbang 8/9/10 bersih + klaim = bukti.
+Laporan siap hanya bila cek mesin lulus + gerbang 8/9/10 bersih +
+8 pertanyaan gerbang semua "ya" + klaim = bukti.
 
 ## 5. Detail
 

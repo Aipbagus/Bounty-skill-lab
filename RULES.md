@@ -20,6 +20,11 @@ beralasan tertulis; hunt tidak berhenti di metode itu.
 - Membaca bukan mencoba. Metode berstatus dicoba wajib artefak:
   perintah/berkas/angka (log tool/fork, diff saldo, respons canary, sha256).
 - Kontrol negatif wajib sebelum vonis terbukti dan sebelum angka reward.
+- PoC dijalankan **dua kali** dengan hasil sama sebelum laporan ditulis;
+  klaim wajib request/response atau trace persis, bukan parafrase.
+- Matriks identitas untuk klaim otorisasi: anon vs login, akun canary
+  sendiri vs akun uji kedua, peran rendah vs peran berwenang — sel yang
+  tidak diuji ditulis belum diuji, bukan dianggap bersih.
 - Kelas fund-loss (direct/indirect/none) tidak melebihi yang dibuktikan PoC.
 - Vonis nol hanya untuk metode yang benar-benar dicoba; permukaan terblokir
   dinyatakan terblokir, tidak diklaim bersih. 100% permukaan terjangkau
@@ -49,12 +54,54 @@ Kredensial hanya di Secure Vault / berkas 0600, tidak pernah dicetak ke log
 atau chat. Rahasia dan temuan belum terungkap tidak dikirim ke relay/model
 eksternal. Akun uji hanya dalam scope yang mengizinkan; KYC memakai
 identitas utama operator.
+- **Cabut di akhir ronde:** setiap kredensial, token, sesi, API key, dan
+  objek uji yang dibuat selama hunt dicabut/dihapus sebelum ronde ditutup,
+  dan pencabutannya dicatat. Yang tidak bisa dicabut ditulis apa adanya.
 
 ## 8. Metode dibekukan, hasil yang bicara
 Jumlah metode tidak dikejar. Tiap metode yang dipakai dicatat di buku hasil
 dengan artefak; KPI = temuan tervalidasi per 10 jam hunt. Metode lemah
 bukan jalur utama, tetap boleh dipakai bila permukaan cocok. Kandidat baru
 karantina sampai terbukti di hunt sungguhan.
+
+## 9. Triase keterjangkauan sebelum gali dalam
+Sebelum recon/uji dalam, uji keterjangkauan permukaan dengan **maks 5
+request/cek** (listing resmi terbaca, aset in-scope hidup, permukaan
+auth/fork/private terjangkau atau terblokir, ekonomi fee vs reward,
+known-issues/tracker dibaca pertama). Hasil triase menentukan rute:
+permukaan tidak terjangkau dicatat 0% dan tidak diklaim bersih; jangan
+buang jam menggali permukaan yang sejak awal tidak bisa dibuktikan.
+
+## 10. Hygiene pengujian operasional
+- Hormati rate limit program; pakai header identifikasi bila program
+  memintanya; patuhi larangan otomasi program.
+- Aliran uang hanya akun canary sendiri, nominal minimal; bila uji
+  berhasil, **berhenti dan dokumentasikan** — jangan diulang, jangan
+  diambil/dipertahankan hasilnya.
+- Tidak ada aksi destruktif ke objek orang lain; uji tulis memakai objek
+  sendiri atau uji tanpa mutasi. Retry kegagalan yang sama maks 2 kali,
+  lalu catat terblokir dan lanjut metode lain (bukan pindah bounty).
+
+## 11. Timebox — jangan lubang kelinci
+- Recon satu permukaan: 5 menit tanpa sinyal → lewati, catat.
+- Satu parameter/invariant: 45 menit tanpa kemajuan terukur → parkir
+  beralasan, lanjut antrean berikutnya di target yang sama.
+- Validasi temuan bertimer: 30 detik reality check, 2 menit dampak,
+  5 menit dedup (Gate 8/9/10), 10 menit kualitas laporan.
+Timebox mengatur urutan kerja, bukan memotong bukti: yang belum terbukti
+tetap Belum, bukan Mati.
+
+## 12. Delapan pertanyaan gerbang (sebelum tulis/kirim)
+1. Aset dan dampaknya benar-benar in-scope menurut listing resmi?
+2. Perilaku menyimpang dari yang dirancang, bukan fitur/dokumentasi?
+3. PoC dua kali hasil sama + kontrol negatif bersih + artefak ber-hash?
+4. Matriks identitas lengkap untuk klaim otorisasi (atau celahnya ditulis)?
+5. Dampak terbukti sebesar klaim; kelas fund-loss tidak melebihi PoC?
+6. Gate 8 tracker, Gate 9 deprecation, Gate 10 rilis shipping bersih?
+7. Bukan duplikat diri dan bukan known-issue publik?
+8. Format venue, severity, fee/KYC/submit sudah jelas keputusan operator?
+Satu saja "tidak/belum" → belum siap tulis/kirim; perbaiki atau turunkan
+vonisnya, jangan ditambal kalimat.
 
 ## Penempatan kode
 

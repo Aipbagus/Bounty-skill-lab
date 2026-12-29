@@ -21,8 +21,10 @@ sendiri, atau lab lokal. Aturan main lengkap di [RULES.md](RULES.md).
 | `report-writing` | Sebelum menulis laporan — gerbang format per venue |
 | `program-radar` | Memilih / memantau program, delta segar |
 
-Plus `RULES.md` — aturan main: scope dulu, canary sendiri, kontrol negatif,
-artefak bukti, gerbang tracker/deprecation/rilis, submit keputusan operator.
+Plus `RULES.md` — aturan main: scope dulu, triase keterjangkauan 5 request,
+canary sendiri, kontrol negatif, PoC dua kali + matriks identitas, hygiene
+operasional, timebox, 8 pertanyaan gerbang, pencabutan kredensial akhir
+ronde, gerbang tracker/deprecation/rilis, submit keputusan operator.
 
 ## Urutan hunt (mengikat)
 
@@ -52,6 +54,7 @@ skills/<nama>/SKILL.md          # alur ringkas + routing + kode yang dijalankan
 skills/<nama>/scripts/*.py      # kode lokal skill itu (analisis/artefak/cek)
 skills/<nama>/references/*.md   # detail pendukung skill itu saja
 RULES.md                        # aturan main
+LICENSE                         # lisensi repo ini
 install.sh                      # installer (--hermes | --claude | --muse)
 README.md                       # berkas ini
 ```

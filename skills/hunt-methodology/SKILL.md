@@ -15,6 +15,8 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Program tidak aktif / scope tidak jelas → berhenti, jangan gali.
 - Permukaan berbayar (auth/fork/private) tidak terjangkau → catat 0%, jangan klaim bersih.
 - Reward realistis < fee + waktu → lewati, kecuali alasan reputasi tertulis.
+- Triase keterjangkauan maks 5 request/cek dulu: listing, aset hidup,
+  permukaan auth/fork/private, ekonomi fee, known-issues/tracker.
 
 ## 1. Alur (berurutan, jangan dibalik)
 
@@ -22,9 +24,12 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 2. **Permukaan** — daftar unit yang benar-benar bisa diuji; yang terblokir ditulis 0%.
 3. **Canary** — akun/aset/fork sendiri siap sebelum uji dalam.
 4. **Subset metode** — maks ±40, diskor dari permukaan (bukan semua metode).
-5. **Uji dalam** — satu invariant per putaran, kontrol negatif selalu pasangan.
+5. **Uji dalam** — satu invariant per putaran, kontrol negatif selalu pasangan;
+   timebox recon 5 menit, parameter/invariant 45 menit, retry maks 2 kali.
 6. **Artefak** — perintah/berkas/angka + hash; membaca saja bukan dicoba.
-7. **Cek sebelum lapor** — tracker (Gate 8), deprecation (9), rilis shipping (10), duplikat sendiri.
+7. **Cek sebelum lapor** — tracker (Gate 8), deprecation (9), rilis shipping (10),
+   duplikat sendiri, PoC dua kali, matriks identitas, 8 pertanyaan gerbang
+   (`../../RULES.md` §12) bertimer 30d/2m/5m/10m.
 8. **Tulis/kirim** — format venue dulu; submit & fee keputusan operator.
 
 ## 2. Routing — sinyal → langkah
@@ -50,7 +55,10 @@ target): keluarannya lead/inventaris/cek, bukan vonis dan bukan serangan.
 
 ## 4. Vonis
 
-Terbukti = perilaku menyimpang + dampak in-scope + kontrol negatif bersih + artefak. Selain itu Mati (dengan bukti) atau Belum (dengan alasan). Nol hanya untuk metode yang dicoba.
+Terbukti = perilaku menyimpang + dampak in-scope + kontrol negatif bersih +
+artefak + PoC dua kali hasil sama. Selain itu Mati (dengan bukti) atau
+Belum (dengan alasan). Nol hanya untuk metode yang dicoba. Tutup ronde:
+cabut kredensial/token/objek uji yang dibuat dan catat pencabutannya.
 
 ## 5. Detail
 
