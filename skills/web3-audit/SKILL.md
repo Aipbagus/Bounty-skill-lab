@@ -37,6 +37,8 @@ kode saja; penjelasan panjangnya di `references/`.
 | Proxy / bridge | references/upgrade-bridge.md |
 | Token aneh / liveness | references/token-liveness.md |
 
+| Butuh templat uji fork siap pakai | references/metode-uji.md — templat uji siap pakai |
+
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash

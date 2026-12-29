@@ -109,3 +109,85 @@ Hasil mentah = lead; vonis dari verifikasi kepemilikan/scope, bukan output tool.
   Kontrol: nama mustahil NXDOMAIN, wildcard sama untuk label acak.
 - Jalankan lewat `runner.py tool-rencana <tool> kunci=nilai` sesudah
   scope tertulis; hasil mentah = lead, bukan temuan.
+
+
+## Templat uji siap pakai
+
+Bukti dibuat di repo/domain canary sendiri. Penanda unik tiap
+putaran, misalnya `CANARY-7f3a`. Konfigurasi yang terbaca saja
+adalah lead; terbukti perlu dampak terukur di canary + kontrol.
+
+Injeksi konteks workflow — judul/isi dari luar tidak boleh jadi
+perintah. Di repo canary sendiri, buat workflow yang meniru pola
+target, lalu buka PR berjudul penanda:
+
+```text
+Judul PR canary: $(echo CANARY-7f3a)
+```
+
+Pola aman yang dibandingkan:
+
+```yaml
+env:
+  JUDUL: ${{ github.event.pull_request.title }}
+run: echo "$JUDUL"
+```
+
+Sinyal: penanda tercetak sebagai hasil perintah, bukan sebagai
+teks judul. Kontrol: judul teks biasa tercetak apa adanya.
+Jangan pernah membuka PR uji seperti ini ke repo orang lain.
+
+`pull_request_target` — periksa pasangan berbahaya ini di berkas
+workflow target (baca saja):
+
+```bash
+grep -n "pull_request_target" -A5 .github/workflows/*.yml
+grep -n "actions/checkout" -A3 .github/workflows/*.yml
+```
+
+Sinyal lead: trigger itu + checkout kode kepala PR + rahasia
+tersedia. Buktinya tetap di repo canary yang meniru polanya.
+
+DNS menggantung — nama canary yang menunjuk layanan yang sudah
+tidak diklaim:
+
+```bash
+dig +short <subdomain-canary> CNAME
+dig +short <subdomain-canary> A
+```
+
+Kontrol: nama acak yang tidak ada (NXDOMAIN). Sinyal: CNAME
+menunjuk layanan pihak ketiga yang bisa diklaim ulang. Jangan
+mengklaim aset program; catat dan laporkan, klaim hanya atas
+domain canary sendiri untuk membuktikan mekanismenya.
+
+Cache — header penanda tidak boleh tersimpan untuk pengunjung lain:
+
+```bash
+curl -s -H "X-Canary: CANARY-7f3a" "https://<host>/halaman?cb=CANARY-7f3a"
+curl -s "https://<host>/halaman?cb=CANARY-7f3a"
+```
+
+Sinyal: respons kedua membawa penanda padahal tidak mengirimnya.
+Kontrol: parameter `cb` unik lain bersih. Hanya halaman canary/
+publik yang memang in-scope, jumlah permintaan kecil.
+
+OIDC — klaim subjek token CI harus terikat repo+ref yang benar.
+Di repo canary, cetak klaim (bukan tokennya):
+
+```yaml
+permissions:
+  id-token: write
+steps:
+  - run: echo "subjek harus repo+ref canary ini saja"
+```
+
+Sinyal: peran cloud menerima subjek dari repo/ref lain. Buktikan
+dengan repo canary kedua milik sendiri, bukan repo program.
+
+Dependensi — nama paket internal yang belum terdaftar di registry
+publik adalah lead; jangan mendaftarkan nama milik program.
+Buktikan mekanismenya dengan nama canary karangan sendiri.
+
+Catatan tiap uji: aset in-scope, perintah persis, hasil uji,
+hasil kontrol, vonis satu baris.

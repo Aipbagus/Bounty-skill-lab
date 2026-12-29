@@ -43,3 +43,30 @@ menolak selesai tanpa bukti cek. Lab ...
 
 - **Kalibrasi severity buta internal:**Aset/input: dua salinan paket sendiri yang hanya beda satu delta dampak, dinilai scorer/rubrik tanpa tahu pasangan. Kontrol negatif: dua salinan identik mendapat severity sama. Vonis: rubrik dinyatakan tak konsisten bila delta satu variabel menggeser severity >1 tingkat tanpa alasan tertulis; perbaiki rubrik sebelum submit. Batas izin: internal saja, probe tidak pernah disubmit ke program.
 - **Flake-rate determinisme PoC:**Aset/input: PoC dijalankan 10× dari fixture bersih yang sama, catat lulus/gagal+sebab. Kontrol negatif: fixture kontrol negatif 10× tetap bersih. Vonis: paket siap hanya bila PoC lulus ≥9/10 dan kontrol 10/10 bersih; di bawah itu laporkan rate apa adanya atau perbaiki harness. Batas izin: fixture/fork/canary sendiri.
+
+
+## Menampilkan isian uji di laporan
+
+Triager harus bisa mengulang dari laporan saja. Tampilkan isian
+uji apa adanya dengan penanda canary, token/cookie diredaksi,
+dan kontrol pasangannya tepat di bawahnya:
+
+```text
+Permintaan uji (akun canary sendiri):
+<metode> <path>
+<isian persis, penanda CANARY-<acak>, rahasia diredaksi>
+
+Hasil: <status + potongan isi yang menunjukkan dampak>
+
+Kontrol negatif (beda satu variabel):
+<metode> <path>
+<isian kontrol persis>
+
+Hasil kontrol: <status + isi, bersih>
+```
+
+Aturan mainnya: klaim dampak tidak melebihi yang ditunjukkan
+pasangan itu; isian yang menyentuh data orang lain tidak pernah
+ada di paket; penanda canary dijelaskan satu kalimat supaya
+triager tahu itu data uji kita. PoC dua kali hasil sama disebut
+apa adanya, termasuk bila sekali gagal.

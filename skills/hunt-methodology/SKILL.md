@@ -59,6 +59,8 @@ beralasan, lanjut metode lain. Tidak pindah bounty tanpa perintah operator.
 | Input ID/URL/harga/token/file | routing discovery di references/alur-kita.md |
 | Lead terbukti, dampak kecil | prove/escalate/chaining, scope dicek ulang tiap lompatan |
 
+| Butuh paket uji (penanda+kontrol) | references/uji-dalam.md — paket uji; isian di skill arena |
+
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash

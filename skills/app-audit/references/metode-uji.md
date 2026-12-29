@@ -55,3 +55,69 @@ updater channel/publisher binding.
   jinak tidak berubah.
 - Perangkat/akun canary sendiri saja; hasil tool = lead, vonis dari
   bukti terukur + kontrol bersih.
+
+
+## Templat uji siap pakai
+
+Jalankan di device/emulator sendiri dengan akun canary. Penanda
+unik tiap putaran, misalnya `CANARY-7f3a`. Setiap perintah uji
+berpasangan dengan kontrol yang seharusnya ditolak/diam.
+
+Komponen exported — activity/service/receiver yang tidak seharusnya
+bisa dipanggil aplikasi lain:
+
+```bash
+adb shell am start -n <paket>/<activity> --es canary CANARY-7f3a
+adb shell am startservice -n <paket>/<service> --es canary CANARY-7f3a
+adb shell am broadcast -a <aksi> --es canary CANARY-7f3a
+```
+
+Kontrol: komponen non-exported yang sama. Sinyal: layar/fungsi
+sensitif terbuka atau penanda diproses tanpa login canary.
+
+Deep link — tautan dari luar tidak boleh melompat melewati login
+atau membuka WebView ke alamat sembarang:
+
+```bash
+adb shell am start -a android.intent.action.VIEW \
+  -d "<skema>://<host>/canary?next=https://<domain-canary-sendiri>/CANARY-7f3a"
+```
+
+Kontrol: deep link resmi aplikasi. Sinyal: halaman canary termuat
+di dalam aplikasi atau sesi canary terbawa ke alamat penanda.
+
+Content provider — data akun canary tidak boleh terbaca aplikasi lain:
+
+```bash
+adb shell content query --uri content://<authority>/<tabel-canary>
+```
+
+Kontrol: tabel yang memang publik. Sinyal: baris milik canary
+terbaca tanpa izin.
+
+WebView — halaman penanda milik sendiri memeriksa jembatan JS:
+
+```html
+<script>document.title = 'CANARY-7f3a';</script>
+```
+
+Muat halaman itu lewat jalur yang ditemukan (deep link/redirect),
+catat objek jembatan apa saja yang terlihat dari halaman penanda.
+Kontrol: halaman resmi aplikasi. Sinyal: halaman luar bisa
+memanggil jembatan yang menyentuh sesi/data canary.
+
+Penyimpanan — sesudah logout canary, sisa data tidak boleh tertinggal:
+
+```bash
+adb shell run-as <paket> ls -R files/ shared_prefs/ databases/
+```
+
+Hanya paket debug/canary sendiri. Sinyal: token/sesi canary masih
+ada sesudah logout. Kontrol: keadaan sebelum login.
+
+Updater — paket pembaruan palsu bertanda penanda harus ditolak
+tanda tangannya; uji hanya di build canary sendiri, jangan pernah
+mengarahkan updater produksi ke server kita.
+
+Catatan tiap uji: versi build, perintah persis, hasil uji, hasil
+kontrol, screenshot/log teredaksi, vonis satu baris.

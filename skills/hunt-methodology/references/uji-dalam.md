@@ -1016,3 +1016,37 @@ bila scope membayar dampak tool/data/principal; jailbreak
 teks/kebijakan konten tanpa dampak terbukti bukan temuan dan
 tidak di-packaging. Lab , , ,
 , .
+
+
+## Paket uji: penanda, pasangan, catatan
+
+Deskripsi kelas tidak cukup untuk membuktikan apa pun. Setiap uji
+dalam memakai paket yang sama, isinya menyesuaikan arena (templat
+isiannya ada di `references/metode-uji.md` skill arena pemiliknya):
+
+1. **Penanda unik** `CANARY-<acak>` per putaran. Penanda yang sama
+   dipakai di isian uji, catatan, dan artefak supaya rantai bukti
+   bisa ditelusuri. Penanda tidak pernah berisi data nyata.
+2. **Pasangan kontrol** yang hanya beda satu variabel dari isian
+   uji. Tanpa kontrol, hasil aneh hanya lead.
+3. **Berhenti saat terbukti** pada canary sendiri. Dampak yang
+   sudah terukur tidak diulang ke data/orang lain untuk memperbesar
+   cerita.
+4. **Catatan persis** sebelum ingatan mengarang: perintah/permintaan
+   apa adanya (rahasia diredaksi), hasil uji, hasil kontrol, angka
+   sebelum/sesudah, vonis satu baris.
+
+```text
+program: <nama>          kelas: <kelas>        penanda: CANARY-<acak>
+scope: <aset in-scope yang disentuh>
+isian uji: <persis>      kontrol: <persis, beda satu variabel>
+hasil uji: <status/angka/isi>   hasil kontrol: <status/isi>
+dampak terukur: <apa yang berubah pada canary sendiri>
+vonis: terbukti / mati / belum — alasan satu baris
+artefak: <berkas + sha256>      dijalankan: <berapa kali, hasil sama?>
+```
+
+Chaining memakai paket yang sama per mata rantai: mata rantai
+berikutnya hanya boleh memakai hasil yang sudah terbukti di paket
+sebelumnya, dan scope dicek ulang tiap lompatan. Rantai yang
+mata rantainya masih lead ditulis sebagai dugaan, bukan dampak.

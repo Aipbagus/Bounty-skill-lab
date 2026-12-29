@@ -37,6 +37,8 @@ kode saja; penjelasan panjangnya di `references/`.
 | Severity ragu | petakan ke impacts in-scope venue, bukan rasa |
 | Fund-loss | direct hanya bila drain terbukti; selain itu indirect/none |
 
+| Menampilkan isian uji di laporan | references/bukti-paket.md — menampilkan isian uji |
+
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash

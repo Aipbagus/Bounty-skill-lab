@@ -32,6 +32,8 @@ kode saja; penjelasan panjangnya di `references/`.
 | Crowd besar | reward realistis turun; permukaan auth/fork jadi penentu |
 | Fee/KYC | catat sebagai gerbang operator, bukan alasan berhenti menyaring |
 
+| Butuh kueri pencarian siap pakai | references/sumber-radar.md — kueri siap pakai |
+
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash

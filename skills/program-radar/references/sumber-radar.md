@@ -78,3 +78,30 @@ Kelompokkan: **Program baru**/ **Reward naik**/ **Scope baru**/ **Berubah di por
 - Feed RSS menampung ±100 event terakhir (±2 hari pada laju saat ini): pantauan harian aman, pantauan yang bolong >2 hari bisa kehilangan event — flag `possible_gap` dari skrip adalah penandanya.
 - Angka cakupan platform (jumlah program, top reward) adalah potret tanggal baca; program bisa berubah di antara dua cek situs.
 - Item feed adalah agregasi per program per jenis perubahan ("and 15 more") — detail baris scope lengkap ada di halaman program/perubahan, bukan di RSS.
+
+
+## Kueri siap pakai
+
+Radar tidak memakai isian uji ke target; yang dipakai ulang adalah
+kueri pencariannya. Ganti `<kata>` dengan arena/kelas yang dicari,
+lalu verifikasi setiap hasil di listing resmi platformnya:
+
+```text
+site:immunefi.com/bug-bounty <kata>
+site:hackerone.com <kata> bug bounty
+site:bugcrowd.com <kata> bug bounty
+"<kata>" "bug bounty" "scope" -site:medium.com
+"<kata>" "security.txt" OR ".well-known/security.txt"
+```
+
+Delta segar dicatat dengan bentuk yang sama tiap kali supaya bisa
+dibandingkan antar-hari:
+
+```json
+{"program": "<nama>", "platform": "<platform>", "berubah": "<scope|reward|aset>",
+ "sebelum": "<ringkas>", "sesudah": "<ringkas>", "tanggal_cek": "<YYYY-MM-DD>",
+ "listing_resmi": "<url>", "permukaan_baru": "<unit yang baru bisa digali>"}
+```
+
+Hasil kueri adalah daftar calon, bukan kelayakan. Kelayakan tetap
+listing resmi + permukaan terjangkau + ekonomi fee/reward.

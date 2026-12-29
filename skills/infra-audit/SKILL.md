@@ -33,6 +33,8 @@ kode saja; penjelasan panjangnya di `references/`.
 | CI/CD | references/cicd-dos.md |
 | Edge / cache | references/edge-cache.md |
 
+| Butuh isian uji siap pakai | references/metode-uji.md — templat uji siap pakai |
+
 ## 3. Kode (dijalankan dari folder skill ini)
 
 ```bash

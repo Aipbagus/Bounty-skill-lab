@@ -142,3 +142,104 @@ counterexample wajib direproduksi (fork/PoC) sebelum vonis.
     pasangan dan diuji terhadap mutan kode (sengaja dirusak satu
     baris) untuk membuktikan rule menangkap bug, bukan vacuous.
     Artefak: mutan yang lolos = rule lemah.
+
+
+## Templat uji siap pakai
+
+Semua templat ini jalan di fork/testnet dengan akun canary sendiri,
+bukan mainnet. Polanya sama: keadaan awal dicatat, satu variabel
+diubah, kontrol pasangan dijalankan, angka sebelum/sesudah ditulis.
+Nama fungsi diganti dengan fungsi target yang masuk scope.
+
+Kontrol akses — pemanggil tanpa peran harus ditolak:
+
+```solidity
+function test_AksesTanpaPeran() public {
+    vm.prank(canaryTanpaPeran);
+    vm.expectRevert();
+    target.fungsiAdmin(); // ganti: mint/pause/setOracle/upgrade
+}
+```
+
+Replay tanda tangan — payload sah yang sama tidak boleh jalan dua kali:
+
+```solidity
+function test_Replay() public {
+    target.eksekusi(payload, tandaTangan);      // kontrol: berhasil
+    vm.expectRevert();
+    target.eksekusi(payload, tandaTangan);      // uji: byte persis sama
+}
+```
+
+Varian: pengaju diganti akun canary lain; chainId fork diganti;
+satu parameter penerima/jumlah diubah tanpa tanda tangan ulang.
+Sinyal: salah satu varian tetap dieksekusi.
+
+Pembulatan — deposit lalu tarik kembali, kerugian tidak boleh
+berpindah ke protokol:
+
+```solidity
+uint256[5] memory jumlah = [uint256(1), 2, 3, 10, 100];
+for (uint256 i = 0; i < jumlah.length; i++) {
+    uint256 sebelum = token.balanceOf(canary);
+    uint256 share = vault.deposit(jumlah[i], canary);
+    vault.redeem(share, canary, canary);
+    assertLe(token.balanceOf(canary), sebelum);
+}
+```
+
+Share inflation — urutan angkanya yang jadi bukti:
+
+```text
+1. canary A deposit 1 wei            -> catat share A
+2. A transfer langsung 10 ether      -> donasi ke vault
+3. canary B deposit 1 ether          -> catat share B
+4. B redeem semua                    -> catat token kembali
+Terbukti bila B kembali < modalnya dan A menarik > modal + donasi.
+Kontrol: vault dengan virtual shares/minimum mint, urutan sama.
+```
+
+Oracle basi — majukan waktu melewati heartbeat, harga lama tidak
+boleh tetap dipakai:
+
+```solidity
+vm.warp(block.timestamp + heartbeat + 1);
+vm.expectRevert();
+target.ambilHarga(); // atau fungsi yang memakai harga itu
+```
+
+Pause — saat berhenti, fungsi nilai harus ikut berhenti:
+
+```solidity
+target.pause(); // oleh peran sah di fork
+vm.expectRevert();
+target.withdraw(jumlahCanary);
+```
+
+Allowance — `transferFrom` mengurangi izin tepat sebesar jumlah,
+kecuali izin tak terbatas yang memang disengaja:
+
+```solidity
+token.approve(spenderCanary, 100);
+vm.prank(spenderCanary);
+token.transferFrom(canary, penerimaCanary, 30);
+assertEq(token.allowance(canary, spenderCanary), 70);
+```
+
+Reentrancy — penerima canary mencoba masuk lagi sekali, saldo akhir
+tidak boleh melebihi haknya:
+
+```solidity
+contract PenerimaCanary {
+    bool masukLagi;
+    receive() external payable {
+        if (!masukLagi) { masukLagi = true; target.withdraw(); }
+    }
+}
+```
+
+Kontrolnya: penerima biasa tanpa callback. Sinyal: total yang
+diterima penerima canary > saldo yang tercatat untuknya.
+
+Catatan tiap uji: blok fork, alamat canary, angka sebelum/sesudah,
+hasil kontrol, lalu vonis. Angka tanpa kontrol pasangan = lead.
