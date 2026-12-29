@@ -34,6 +34,10 @@ for dest in "${TARGETS[@]}"; do
       mkdir -p "$dest/$name/references"
       cp -r "$src"references/. "$dest/$name/references/"
     fi
+    if [ -d "$src/scripts" ]; then
+      mkdir -p "$dest/$name/scripts"
+      cp -r "$src"scripts/. "$dest/$name/scripts/"
+    fi
     echo "  terpasang: $name"
     count=$((count + 1))
   done

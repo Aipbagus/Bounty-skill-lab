@@ -55,3 +55,11 @@ Jumlah metode tidak dikejar. Tiap metode yang dipakai dicatat di buku hasil
 dengan artefak; KPI = temuan tervalidasi per 10 jam hunt. Metode lemah
 bukan jalur utama, tetap boleh dipakai bila permukaan cocok. Kandidat baru
 karantina sampai terbukti di hunt sungguhan.
+
+## Penempatan kode
+
+- Kode yang dijalankan tinggal di `scripts/` folder skill pemiliknya;
+  `SKILL.md` hanya alur ringkas + routing + perintah menjalankan kode itu.
+- Script hanya analisis lokal/artefak/cek (tanpa jaringan ke target);
+  keluarannya lead/inventaris, bukan vonis.
+- Tiap script wajib punya `self-test` yang jalan dengan data fiktif lokal.

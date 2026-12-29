@@ -1,7 +1,8 @@
 # bounty-skill-lab
 
 Paket skill bug bounty kami, satu arsitektur rapi: **satu skill = satu folder**,
-detailnya tinggal di `references/` skill pemiliknya. Tidak ada berkas detail
+detailnya tinggal di `references/` skill pemiliknya, dan kode yang
+dijalankan tinggal di `scripts/` skill pemiliknya. Tidak ada berkas detail
 berserakan di akar, tidak ada folder per proyek eksternal.
 
 **Pengujian berizin saja.** Hanya target dalam scope program resmi, sistem
@@ -47,7 +48,8 @@ mandiri — hapus foldernya untuk mencopot.
 ## Tata letak repo
 
 ```
-skills/<nama>/SKILL.md          # definisi skill (frontmatter + isi)
+skills/<nama>/SKILL.md          # alur ringkas + routing + kode yang dijalankan
+skills/<nama>/scripts/*.py      # kode lokal skill itu (analisis/artefak/cek)
 skills/<nama>/references/*.md   # detail pendukung skill itu saja
 RULES.md                        # aturan main
 install.sh                      # installer (--hermes | --claude | --muse)
@@ -58,6 +60,16 @@ Aturan penempatan: berkas baru masuk folder skill pemiliknya; topik baru yang
 benar-benar mandiri jadi folder skill baru; tidak ada berkas `*-detail-*` di
 akar dan tidak ada folder per sumber eksternal — pola dari sumber lain
 ditulis ulang sebagai metode kami dengan atribusi di skill pemiliknya.
+
+## Kode tiap skill (cek sendiri)
+
+```bash
+for s in skills/*/scripts/*.py; do python3 "$s" --self-test 2>/dev/null || python3 "$s" self-test; done
+```
+
+Tiap `SKILL.md` membuka dengan cek bunuh cepat → alur bernomor → tabel
+routing sinyal→langkah → blok kode → kriteria vonis. Detail panjang tidak
+di SKILL.md; ia di `references/` (termasuk `lengkap.md`).
 
 ## Status
 
