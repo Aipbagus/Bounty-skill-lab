@@ -5,14 +5,17 @@ import argparse, hashlib, pathlib, sys, tempfile
 def init(args):
     d = pathlib.Path(args.dir); (d/"evidence").mkdir(parents=True, exist_ok=True)
     files = {
-      "scope.md": f"# Scope — {args.program}\n\n## In-scope\n- \n\n## Out-of-scope\n- \n\n## Impacts in scope\n- \n\n## Exclusion / fee / KYC / aturan laporan AI\n- \n",
-      "surface.md": "# Permukaan\n\n| Unit | Jenis | Bisa diuji? | Catatan |\n|---|---|---|---|\n",
-      "checklist.md": "# Checklist metode (subset maks 40)\n\n| Metode | Status | Bukti artefak / alasan |\n|---|---|---|\n",
-      "verdict.md": "# Vonis\n\n- Terbukti / Mati / Belum:\n- Kontrol negatif:\n- Kelas fund-loss (direct/indirect/none):\n- Artefak:\n"}
+      "triage.md": f"# Triase (tahap 0) — {args.program}\n\n- Listing aktif / impacts:\n- Ekonomi fee vs reward realistis:\n- Known-issues / tracker dibaca:\n- Keterjangkauan (maks 5 request):\n- Kelas fokus (1-2) + rute lebar/dalam:\n- Layak / tidak + alasan:\n",
+      "scope.md": f"# Scope (tahap 1) — {args.program}\n\n## In-scope\n- \n\n## Out-of-scope\n- \n\n## Impacts in scope\n- \n\n## Exclusion / fee / KYC / aturan laporan AI\n- \n",
+      "surface.md": "# Recon + Mapping (tahap 2-3)\n\n| Unit | Jenis input | Batas kepercayaan | Bisa diuji? | Catatan |\n|---|---|---|---|---|\n\nCakupan: unit teruji/total = % ; metode dicoba/subset = %\n",
+      "discovery.md": "# Discovery (tahap 4)\n\n| Lead | Routing kelas | Skor | Canary yang dibutuhkan |\n|---|---|---|---|\n",
+      "checklist.md": "# Checklist metode (subset maks 40, tahap 4-6)\n\n| Metode | Status | Bukti artefak / alasan |\n|---|---|---|\n",
+      "validation.md": "# Validasi (tahap 8)\n\n- PoC dua kali hasil sama:\n- Kontrol negatif:\n- Matriks identitas:\n- Gate 8 tracker / 9 deprecation / 10 rilis shipping:\n- Kelas fund-loss (direct/indirect/none):\n- 8 pertanyaan gerbang semua ya:\n",
+      "verdict.md": "# Vonis + tutup ronde (tahap 8-9)\n\n- Terbukti / Mati / Belum:\n- Artefak + sha256:\n- Laporan/format venue:\n- Kredensial/objek uji dicabut:\n- Buku hasil dicatat:\n"}
     for name, text in files.items():
         p = d/name
         if not p.exists(): p.write_text(text)
-    print(f"workspace siap: {d} (scope.md, surface.md, checklist.md, verdict.md, evidence/)")
+    print(f"workspace siap: {d} (triage, scope, surface, discovery, checklist, validation, verdict, evidence/)")
 
 def checklist(args):
     lines = [l.strip() for l in pathlib.Path(args.methods).read_text().splitlines() if l.strip()]
@@ -31,7 +34,7 @@ def self_test():
     with tempfile.TemporaryDirectory() as td:
         d = pathlib.Path(td)/"hunt"
         init(argparse.Namespace(dir=str(d), program="Contoh"))
-        assert (d/"scope.md").exists() and (d/"evidence").is_dir()
+        assert all((d/n).exists() for n in ("triage.md","scope.md","surface.md","discovery.md","checklist.md","validation.md","verdict.md")) and (d/"evidence").is_dir()
         m = pathlib.Path(td)/"m.txt"; m.write_text("oracle stale\nakses kontrol\nrounding\n")
         checklist(argparse.Namespace(methods=str(m), maks=2, kata="oracle,akses"))
         artefak(argparse.Namespace(path=str(m)))

@@ -16,9 +16,10 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Jailbreak tanpa dampak tool/data/principal → tidak dibayar, jangan paketkan.
 - Tidak ada canary data/tool → lead saja.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
 
-1. **Scope** — fitur AI in-scope + dampak yang dibayar.
+0. **Triase+scope** — listing, dampak dibayar, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope fitur AI** — fitur AI in-scope + dampak yang dibayar.
 2. **Peta batas** — prompt, RAG, tool, memori, keluaran (references/).
 3. **Kasus canary** — pasangan uji vs kontrol, hasil diharapkan tertulis dulu.
 4. **Jalankan eval** — `ai_eval.py` menghitung pass/fail dari JSONL hasil.

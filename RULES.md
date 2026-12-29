@@ -10,11 +10,19 @@ aturan program menang.
 - Hanya aset dalam scope, akun/objek canary sendiri, fork/testnet lokal.
   Tidak menyentuh akun/data orang lain, tidak mainnet untuk ekstraksi.
 
-## 2. Urutan tidak dibalik
-Scope → permukaan → canary → subset metode maks ±40 skor permukaan → uji
-dalam → artefak bukti → cek sebelum lapor → tulis/kirim. Administrasi
-checklist tidak mendahului permukaan/canary. Metode terblokir dilewati
-beralasan tertulis; hunt tidak berhenti di metode itu.
+## 2. Alur gabungan, urutan tidak dibalik
+Triase → scope → recon → mapping → discovery → canary → uji dalam
+(+ prove/escalate/chaining) → artefak → validasi → laporan. Detail:
+`skills/hunt-methodology/references/alur-gabungan.md`.
+- Triase memilih 1–2 kelas fokus dan rute lebar vs dalam (§9); discovery
+  memakai routing jenis input→kelas dan subset metode maks ±40 skor
+  permukaan. Administrasi checklist tidak mendahului permukaan/canary.
+- Tidak ada uji dalam sebelum canary sendiri siap; tidak ada vonis
+  sebelum artefak + kontrol negatif; tidak ada laporan sebelum validasi.
+- Chaining hanya dari mata rantai terbukti dan tetap in-scope; scope
+  dicek ulang tiap lompatan rantai.
+- Macet boleh balik ke mapping/discovery target yang sama; metode
+  terblokir dilewati beralasan tertulis. Balik tahap bukan pindah bounty.
 
 ## 3. Bukti, bukan klaim
 - Membaca bukan mencoba. Metode berstatus dicoba wajib artefak:

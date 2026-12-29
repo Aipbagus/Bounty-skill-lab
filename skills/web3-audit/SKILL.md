@@ -16,9 +16,10 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Versi deprecated / sudah diperbaiki di rilis shipping → mati, jangan paketkan.
 - Tidak ada fork/canary → lead saja, jangan vonis.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
 
-1. **Scope** — kontrak + impacts in-scope dari listing resmi.
+0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope kontrak** — kontrak + impacts in-scope dari listing resmi.
 2. **Peta permukaan** — fungsi external/public, peran, aset yang bergerak.
 3. **Pindai lokal** — `web3_scan.py` menghasilkan lead berbaris, bukan temuan.
 4. **Pilih invariant** — akuntansi, akses, oracle, signature, upgrade, bridge (references/).

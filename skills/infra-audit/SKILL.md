@@ -16,9 +16,10 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Bukti hanya konfigurasi terbaca, tanpa dampak → lead.
 - Uji DoS ke produksi orang → tidak; canary/lab sendiri saja.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
 
-1. **Scope** — domain/repo/edge in-scope.
+0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope aset** — domain/repo/edge in-scope.
 2. **Inventaris aset** — DNS, workflow, cache (references/).
 3. **Cek lokal** — `infra_check.py` pada workflow/zona yang diunduh.
 4. **Canary sendiri** — repo/domain uji untuk membuktikan dampak.

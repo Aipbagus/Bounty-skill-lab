@@ -16,9 +16,10 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Biner bukan rilis shipping → cek versi dulu (Gate 10).
 - Temuan hanya di build debug → bukan temuan rilis.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
 
-1. **Scope** — aplikasi + versi shipping yang in-scope.
+0. **Triase+scope** — listing, versi shipping, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope aplikasi** — aplikasi + versi shipping yang in-scope.
 2. **Inventaris lokal** — manifest, permission, exported, dependensi.
 3. **Batas kepercayaan** — IPC, WebView, updater, penyimpanan, wallet native (references/).
 4. **Canary** — akun/data uji sendiri di device/emulator.

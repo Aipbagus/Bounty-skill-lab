@@ -18,15 +18,16 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - PoC belum dua kali hasil sama / matriks identitas bolong → belum siap tulis.
 - Delapan pertanyaan gerbang (`../../RULES.md` §12) belum semua "ya" → tahan.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur (tahap 8 Validasi + 9 Laporan alur gabungan)
 
-1. **Format venue** — field wajib, batas, severity, syarat PoC dari listing resmi.
-2. **Fakta terverifikasi** — fungsi/baris/angka persis dari artefak.
-3. **Struktur** — ringkasan, dampak, reproduksi, kontrol negatif, fund-loss, perbaikan.
-4. **Cek mesin** — `report_check.py` menolak seksi hilang/placeholder.
-5. **Baca sebagai triager** — klaim tidak melebihi PoC; validasi bertimer
+1. **Validasi dulu** — 8 pertanyaan gerbang + Gate 8/9/10 (RULES §12) sebelum kalimat pertama.
+3. **Format venue** — field wajib, batas, severity, syarat PoC dari listing resmi.
+3. **Fakta terverifikasi** — fungsi/baris/angka persis dari artefak.
+4. **Struktur** — ringkasan, dampak, reproduksi, kontrol negatif, fund-loss, perbaikan.
+5. **Cek mesin** — `report_check.py` menolak seksi hilang/placeholder.
+6. **Baca sebagai triager** — klaim tidak melebihi PoC; validasi bertimer
    30 detik reality check, 2 menit dampak, 5 menit dedup, 10 menit kualitas.
-6. **Kirim** — keputusan operator; fee/submit bukan langkah skill ini.
+7. **Kirim** — keputusan operator; fee/submit bukan langkah skill ini.
 
 ## 2. Routing — sinyal → langkah
 

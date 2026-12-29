@@ -18,19 +18,35 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Triase keterjangkauan maks 5 request/cek dulu: listing, aset hidup,
   permukaan auth/fork/private, ekonomi fee, known-issues/tracker.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur gabungan (berurutan, jangan dibalik)
 
-1. **Scope** — peta in/out, impacts, exclusion, fee/KYC, aturan laporan AI dari listing resmi.
-2. **Permukaan** — daftar unit yang benar-benar bisa diuji; yang terblokir ditulis 0%.
-3. **Canary** — akun/aset/fork sendiri siap sebelum uji dalam.
-4. **Subset metode** — maks ±40, diskor dari permukaan (bukan semua metode).
-5. **Uji dalam** — satu invariant per putaran, kontrol negatif selalu pasangan;
-   timebox recon 5 menit, parameter/invariant 45 menit, retry maks 2 kali.
-6. **Artefak** — perintah/berkas/angka + hash; membaca saja bukan dicoba.
-7. **Cek sebelum lapor** — tracker (Gate 8), deprecation (9), rilis shipping (10),
-   duplikat sendiri, PoC dua kali, matriks identitas, 8 pertanyaan gerbang
+Detail per tahap + routing + chaining: `references/alur-gabungan.md`.
+
+0. **Triase** — listing aktif, ekonomi fee/reward, known-issues/tracker
+   dibaca pertama, keterjangkauan maks 5 request; pilih 1–2 kelas fokus
+   dan rute **lebar** (sapu banyak unit) vs **dalam** (satu invariant).
+1. **Scope** — peta in/out, impacts, exclusion, fee/KYC, aturan laporan AI.
+2. **Recon** — inventaris mentah aset in-scope; 5 menit/permukaan tanpa
+   sinyal → lewati, catat.
+3. **Mapping** — unit permukaan, batas kepercayaan, jenis input, sel
+   matriks identitas, ledger cakupan (unit % + metode %).
+4. **Discovery** — routing input→kelas (ID→otorisasi, URL→SSRF, harga→
+   logika/race, dst), lead berperingkat, subset metode maks ±40.
+5. **Canary** — akun/objek/fork/data uji sendiri + pasangan kontrol siap
+   sebelum uji dalam; permukaan tak terjangkau ditulis 0%.
+6. **Uji dalam + prove/escalate** — satu invariant per putaran, kontrol
+   negatif pasangan, timebox 45 menit, retry maks 2; chaining hanya
+   dari mata rantai terbukti dan tetap in-scope.
+7. **Artefak** — perintah/berkas/angka + sha256; PoC dua kali hasil sama;
+   membaca saja bukan dicoba.
+8. **Validasi** — Gate 8 tracker, 9 deprecation, 10 rilis shipping,
+   duplikat diri, matriks identitas, fund-loss, 8 pertanyaan gerbang
    (`../../RULES.md` §12) bertimer 30d/2m/5m/10m.
-8. **Tulis/kirim** — format venue dulu; submit & fee keputusan operator.
+9. **Laporan** — format venue dulu (skill report-writing); submit, fee,
+   KYC keputusan operator.
+
+Macet → balik mapping/discovery target sama. Metode terblokir → tandai
+beralasan, lanjut metode lain. Tidak pindah bounty tanpa perintah operator.
 
 ## 2. Routing — sinyal → langkah
 
@@ -40,6 +56,8 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 | Metode kebanyakan | `scripts/hunt.py checklist` (subset ±40) |
 | Klaim terbukti | `scripts/hunt.py artefak` + kontrol negatif |
 | Target kontrak/API/app/AI/infra | skill arena pemiliknya, bukan di sini |
+| Input ID/URL/harga/token/file | routing discovery di references/alur-gabungan.md |
+| Lead terbukti, dampak kecil | prove/escalate/chaining, scope dicek ulang tiap lompatan |
 
 ## 3. Kode (dijalankan dari folder skill ini)
 
@@ -62,6 +80,7 @@ cabut kredensial/token/objek uji yang dibuat dan catat pencabutannya.
 
 ## 5. Detail
 
+- `references/alur-gabungan.md`
 - `references/katalog.md`
 - `references/lengkap.md`
 - `references/metode-inti.md`

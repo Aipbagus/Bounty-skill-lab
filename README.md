@@ -12,7 +12,7 @@ sendiri, atau lab lokal. Aturan main lengkap di [RULES.md](RULES.md).
 
 | Skill | Pakai saat |
 |---|---|
-| `hunt-methodology` | Awal sesi / tersesat di target — alur hunt Fase 0–8 |
+| `hunt-methodology` | Awal sesi / tersesat di target — alur gabungan 10 tahap |
 | `web3-audit` | Target smart contract / program on-chain |
 | `web-api-audit` | Target web / API |
 | `app-audit` | Target aplikasi mobile / desktop / Electron |
@@ -26,14 +26,22 @@ canary sendiri, kontrol negatif, PoC dua kali + matriks identitas, hygiene
 operasional, timebox, 8 pertanyaan gerbang, pencabutan kredensial akhir
 ronde, gerbang tracker/deprecation/rilis, submit keputusan operator.
 
-## Urutan hunt (mengikat)
+## Alur gabungan (mengikat)
 
-**Scope → permukaan → canary → subset metode (maks ±40) → uji dalam →
-artefak bukti → cek sebelum lapor → tulis/kirim.**
+**Triase → scope → recon → mapping → discovery → canary → uji dalam
+(+ prove/escalate/chaining) → artefak → validasi → laporan.**
+
+Depan mengejar sinyal (triase 5 request, recon/mapping/discovery dengan
+routing input→kelas, rute lebar vs dalam, timebox); belakang tidak
+dilonggarkan (canary sendiri, artefak ber-hash, PoC dua kali, kontrol
+negatif, Gate 8/9/10, kelas fund-loss, 8 pertanyaan gerbang). Detail
+per tahap, routing, chaining, dan aturan balik tahap:
+`skills/hunt-methodology/references/alur-gabungan.md`.
 
 Metode adalah acuan, bukan batas: sesudah subset dicoba tetap gali sampai
 celah terkecil. Metode terblokir dilewati beralasan, bukan titik berhenti.
 Vonis nol hanya untuk metode yang benar-benar dicoba dengan artefak.
+Tutup ronde: cabut kredensial/objek uji, catat buku hasil.
 
 ## Install
 
@@ -77,6 +85,6 @@ di SKILL.md; ia di `references/` (termasuk `lengkap.md`).
 ## Status
 
 Repo privat uji coba arsitektur. Isi disalin dari paket hunt kami yang
-berjalan (metodologi Fase 0–8 + arena web3/web-api/aplikasi/AI/infra +
+berjalan (metodologi alur gabungan + arena web3/web-api/aplikasi/AI/infra +
 laporan + radar) dan ditata ulang ke struktur di atas; belum menggantikan
 repo skill/lab lama sampai terbukti enak dipakai.

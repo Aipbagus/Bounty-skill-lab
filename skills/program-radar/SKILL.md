@@ -18,11 +18,11 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 
 ## 1. Alur (berurutan, jangan dibalik)
 
-1. **Kumpul** — program aktif dari listing resmi platformnya.
+1. **Kumpul (triase awal)** — program aktif dari listing resmi platformnya.
 2. **Saring** — scope, impacts, fee/KYC, crowd, delta segar.
 3. **Skor** — `radar.py` mengurutkan dari JSON lokal.
 4. **Pilih satu** — fokus dalam; jangan loncat program tanpa perintah operator.
-5. **Serahkan ke hunt-methodology** langkah Scope.
+5. **Serahkan ke hunt-methodology** tahap 0 Triase (bukan langsung gali).
 
 ## 2. Routing — sinyal → langkah
 

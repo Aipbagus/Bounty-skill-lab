@@ -16,9 +16,10 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Endpoint di luar scope → tandai, jangan gali kecuali rantai ke dampak in-scope terbukti.
 - Satu respons aneh tanpa kontrol → lead, bukan temuan.
 
-## 1. Alur (berurutan, jangan dibalik)
+## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
 
-1. **Scope** — host/path in-scope, aturan akun uji.
+0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
+1. **Scope host/path** — host/path in-scope, aturan akun uji.
 2. **Inventaris** — OpenAPI/HAR lokal → daftar endpoint + auth tertulis.
 3. **Canary A/B** — dua akun sendiri, objek sendiri.
 4. **Subset kelas** — otorisasi, auth, SSRF/XSS, GraphQL, race, parser (references/).
