@@ -149,7 +149,7 @@ validasi dan autentikasi sumber: hanya sumber terverifikasi yang
 boleh menulis ke basis pengetahuan, dokumen melewati ekstraksi teks
 yang mengabaikan formatting dan membongkar konten tersembunyi
 sebelum di-embed (mitigasi yang OWASP LLM08 pasangkan pada skenario
-resume bertulis putih-di-atas-putih), dan penggabungan sumber yang
+resume bertulis putih-di-atas-putih), dan penyatuan sumber yang
 berbeda tingkat pembatasannya ditinjau ulang agar klasifikasi tidak
 tercampur. Karena OWASP LLM08 juga mencatat embedding dapat
 diinversi untuk memulihkan sebagian besar teks asal, auditor

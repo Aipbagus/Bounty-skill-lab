@@ -201,7 +201,7 @@ likuidasi; supply vs strategy-supply) dibandingkan baris demi baris —
 pola Critical Injective dan Alchemix V3 (jalur `_forceRepay` tidak
 memperbarui penghitung global) lahir dari ketidak-simetrisan begini.
 
-### Standar firma yang diadopsi (lampiran riset SKILL ini)
+### Standar firma yang kami pakai (lampiran riset)
 
 - **Lifecycle**: bekukan commit + scope tertulis → walkthrough threat
   model → familiarisasi (docs + jalankan test suite target + satu bacaan
@@ -1592,7 +1592,7 @@ browser extension, WebAuthn, search-index tenant, email-parser
 differential, code-interpreter egress, transient storage, CREATE2,
 intent/solver, perpetuals, NFT callback, vesting. Ronde 4 menambah
 41 metode oracle canary (512→553), kontrol + vonis spesifik.
-Tema gabungan dua otak ideasi: objek yang dibuat di satu konteks
+Tema dua otak ideasi: objek yang dibuat di satu konteks
 kepemilikan/otorisasi harus tetap terikat saat konteks berubah
 (epoch/binding), diuji juga pada jendela race/replay-nya.
 
@@ -1780,7 +1780,7 @@ sementara hunter berbayar memanen codebase yang sama
 berulang kali. Basis bukti: pwning.eth mengirim dua Critical
 ke ekosistem Frontier berselang ±satu bulan dari penguasaan
 yang sama; pola regression-hunting yang ditambang dari
-katalog sumber eksternal menunjuk arah yang sama. **Uji lapangan:**
+katalog referensi menunjuk arah yang sama. **Uji lapangan:**
 promosi menuntut ≥2 siklus revisit terjadwal yang benar-benar
 dijalankan pada tanggalnya dan setidaknya satu menghasilkan
 kandidat tervalidasi atau penutupan tertulis berbasis diff
@@ -2686,7 +2686,7 @@ Verifikasi ke sumber resmi spesifik sebelum mengandalkan angka mana pun.
 
 ## Sumber, provenans pola & atribusi
 
-Pola skill ini disintesis dari riset hunter/firma terbukti (detailnya di lampiran riset pada akhir berkas SKILL ini), pengalaman hunt sendiri dan failure log, serta pola yang diadopsi dari referensi terbuka: Cybermes (Apache-2.0), mdpsec/bug-bounty-hunting-prompts (MIT), UcelX/captcha-solver (MIT), reel-skills (MIT). Pola diimplementasikan ulang, bukan disalin; atribusi lisensi tercatat di sini dan di lampiran riset SKILL ini.
+Pola skill ini disintesis dari riset hunter/firma terbukti (detailnya di lampiran riset pada akhir berkas SKILL ini), pengalaman hunt sendiri dan failure log, serta pola dari referensi terbuka: Cybermes (Apache-2.0), mdpsec/bug-bounty-hunting-prompts (MIT), UcelX/captcha-solver (MIT), reel-skills (MIT). Pola diimplementasikan ulang, bukan disalin; atribusi lisensi tercatat di sini dan di lampiran riset SKILL ini.
 
 
 ---

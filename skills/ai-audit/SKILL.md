@@ -6,17 +6,17 @@ description: >-
 
 # Audit AI — canary terukur, dampak dulu baru kelas
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Uji hanya fitur AI yang memang masuk scope, pakai data canary sendiri.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Scope tidak mengizinkan uji AI → jangan uji prompt.
 - Jailbreak tanpa dampak tool/data/principal → tidak dibayar, jangan paketkan.
 - Tidak ada canary data/tool → lead saja.
 
-## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
+## 1. Alur kita (ikut urutan ini)
 
 0. **Triase+scope** — listing, dampak dibayar, kelas fokus (hunt-methodology tahap 0–1).
 1. **Scope fitur AI** — fitur AI in-scope + dampak yang dibayar.
@@ -26,7 +26,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 5. **Rantai dampak** — fail harus menyentuh tool/data/principal nyata.
 6. **Artefak + gerbang + tulis.**
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

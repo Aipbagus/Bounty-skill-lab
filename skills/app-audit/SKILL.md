@@ -6,17 +6,17 @@ description: >-
 
 # Audit Aplikasi — inventaris paket, lalu batas kepercayaan
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Pakai aplikasi dan akun uji milik sendiri, di device atau emulator sendiri.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Tidak ada device/emulator + akun uji → permukaan runtime 0%.
 - Biner bukan rilis shipping → cek versi dulu (Gate 10).
 - Temuan hanya di build debug → bukan temuan rilis.
 
-## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
+## 1. Alur kita (ikut urutan ini)
 
 0. **Triase+scope** — listing, versi shipping, kelas fokus (hunt-methodology tahap 0–1).
 1. **Scope aplikasi** — aplikasi + versi shipping yang in-scope.
@@ -26,7 +26,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 5. **Uji berpasangan** + artefak (log/screenshot teredaksi).
 6. **Cek gerbang lalu tulis.**
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

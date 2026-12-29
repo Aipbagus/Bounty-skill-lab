@@ -102,7 +102,7 @@ sementara bukan hasil final; fase final menilai ulang dari nol.
 - Mengabaikan syarat administratif sampai deadline.
 - Mengulang pendekatan yang sudah terbukti kalah tanpa diagnosis baru.
 
-## Pola adopsi lintas sumber (ringkas)
+## Catatan pola lintas sumber (ringkas)
 
 Pola-pola dari proyek yang dicek & dikatalogkan di repo ini — daftar fitur
 sebelum membangun, trajectory sebagai artefak, review berlapis banyak lensa,

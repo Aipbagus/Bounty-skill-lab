@@ -1,18 +1,18 @@
 # bounty-skill-lab
 
-Paket skill bug bounty kami, satu arsitektur rapi: **satu skill = satu folder**,
-detailnya tinggal di `references/` skill pemiliknya, dan kode yang
-dijalankan tinggal di `scripts/` skill pemiliknya. Tidak ada berkas detail
-berserakan di akar, tidak ada folder per proyek eksternal.
+Ini skill bug bounty kami. Susunannya sederhana: **satu skill, satu folder**.
+Penjelasan panjang tinggal di `references/` folder itu, kode yang
+dijalankan tinggal di `scripts/` folder itu. Tidak ada file detail
+berserakan di luar.
 
-**Pengujian berizin saja.** Hanya target dalam scope program resmi, sistem
-sendiri, atau lab lokal. Aturan main lengkap di [RULES.md](RULES.md).
+Hanya uji target yang masuk scope program resmi, sistem sendiri, atau
+lab lokal. Aturan mainnya di [RULES.md](RULES.md).
 
 ## Isi
 
 | Skill | Pakai saat |
 |---|---|
-| `hunt-methodology` | Awal sesi / tersesat di target — alur gabungan 10 tahap |
+| `hunt-methodology` | Awal sesi / tersesat di target — alur kita 10 tahap |
 | `web3-audit` | Target smart contract / program on-chain |
 | `web-api-audit` | Target web / API |
 | `app-audit` | Target aplikasi mobile / desktop / Electron |
@@ -26,17 +26,16 @@ canary sendiri, kontrol negatif, PoC dua kali + matriks identitas, hygiene
 operasional, timebox, 8 pertanyaan gerbang, pencabutan kredensial akhir
 ronde, gerbang tracker/deprecation/rilis, submit keputusan operator.
 
-## Alur gabungan (mengikat)
+## Alur kita
 
 **Triase → scope → recon → mapping → discovery → canary → uji dalam
 (+ prove/escalate/chaining) → artefak → validasi → laporan.**
 
-Depan mengejar sinyal (triase 5 request, recon/mapping/discovery dengan
-routing input→kelas, rute lebar vs dalam, timebox); belakang tidak
-dilonggarkan (canary sendiri, artefak ber-hash, PoC dua kali, kontrol
-negatif, Gate 8/9/10, kelas fund-loss, 8 pertanyaan gerbang). Detail
-per tahap, routing, chaining, dan aturan balik tahap:
-`skills/hunt-methodology/references/alur-gabungan.md`.
+Bagian depan untuk cepat menemukan sinyal: triase 5 request, recon,
+mapping, discovery. Bagian belakang tidak boleh longgar: canary sendiri,
+artefak ber-hash, PoC dua kali, kontrol negatif, Gate 8/9/10, kelas
+fund-loss, 8 pertanyaan gerbang. Detail tiap tahap ada di:
+`skills/hunt-methodology/references/alur-kita.md`.
 
 Metode adalah acuan, bukan batas: sesudah subset dicoba tetap gali sampai
 celah terkecil. Metode terblokir dilewati beralasan, bukan titik berhenti.
@@ -78,13 +77,13 @@ ditulis ulang sebagai metode kami dengan atribusi di skill pemiliknya.
 for s in skills/*/scripts/*.py; do python3 "$s" --self-test 2>/dev/null || python3 "$s" self-test; done
 ```
 
-Tiap `SKILL.md` membuka dengan cek bunuh cepat → alur bernomor → tabel
-routing sinyal→langkah → blok kode → kriteria vonis. Detail panjang tidak
-di SKILL.md; ia di `references/` (termasuk `lengkap.md`).
+Tiap `SKILL.md` urutannya sama: kapan harus berhenti → alur bernomor →
+kalau ketemu ini kerjakan itu → perintah kode → kriteria vonis.
+Penjelasan panjang tidak di SKILL.md, tapi di `references/`.
 
 ## Status
 
-Repo privat uji coba arsitektur. Isi disalin dari paket hunt kami yang
-berjalan (metodologi alur gabungan + arena web3/web-api/aplikasi/AI/infra +
-laporan + radar) dan ditata ulang ke struktur di atas; belum menggantikan
-repo skill/lab lama sampai terbukti enak dipakai.
+Repo privat kami. Isinya metodologi kami sendiri plus arena
+web3/web-api/aplikasi/AI/infra, laporan, dan radar, ditata dengan
+susunan di atas. Belum menggantikan repo skill/lab lama sampai terbukti
+enak dipakai di hunt sungguhan.

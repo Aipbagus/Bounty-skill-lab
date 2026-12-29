@@ -6,17 +6,17 @@ description: >-
 
 # Audit Web/API — inventaris endpoint, lalu otorisasi
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Hanya host dan path yang masuk scope, pakai akun canary sendiri.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Tidak ada akun canary A/B → permukaan auth 0%, jangan klaim bersih.
 - Endpoint di luar scope → tandai, jangan gali kecuali rantai ke dampak in-scope terbukti.
 - Satu respons aneh tanpa kontrol → lead, bukan temuan.
 
-## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
+## 1. Alur kita (ikut urutan ini)
 
 0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
 1. **Scope host/path** — host/path in-scope, aturan akun uji.
@@ -27,7 +27,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 6. **Artefak** — request/response teredaksi + hash.
 7. **Cek gerbang lalu tulis.**
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

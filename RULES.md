@@ -1,7 +1,7 @@
-# RULES.md — Aturan Main
+# Aturan Main Kami
 
-Berlaku untuk setiap hunt dengan paket ini. Bila aturan program lebih ketat,
-aturan program menang.
+Aturan ini berlaku di setiap hunt. Kalau aturan program lebih ketat,
+ikuti aturan program.
 
 ## 1. Scope dulu, berizin saja
 - Peta in-scope vs out-of-scope resmi (aset, impacts, exclusion, fee/KYC,
@@ -10,10 +10,10 @@ aturan program menang.
 - Hanya aset dalam scope, akun/objek canary sendiri, fork/testnet lokal.
   Tidak menyentuh akun/data orang lain, tidak mainnet untuk ekstraksi.
 
-## 2. Alur gabungan, urutan tidak dibalik
+## 2. Alur kita — jangan dibalik urutannya
 Triase → scope → recon → mapping → discovery → canary → uji dalam
 (+ prove/escalate/chaining) → artefak → validasi → laporan. Detail:
-`skills/hunt-methodology/references/alur-gabungan.md`.
+`skills/hunt-methodology/references/alur-kita.md`.
 - Triase memilih 1–2 kelas fokus dan rute lebar vs dalam (§9); discovery
   memakai routing jenis input→kelas dan subset metode maks ±40 skor
   permukaan. Administrasi checklist tidak mendahului permukaan/canary.
@@ -80,7 +80,7 @@ known-issues/tracker dibaca pertama). Hasil triase menentukan rute:
 permukaan tidak terjangkau dicatat 0% dan tidak diklaim bersih; jangan
 buang jam menggali permukaan yang sejak awal tidak bisa dibuktikan.
 
-## 10. Hygiene pengujian operasional
+## 10. Cara menguji yang tidak merugikan orang
 - Hormati rate limit program; pakai header identifikasi bila program
   memintanya; patuhi larangan otomasi program.
 - Aliran uang hanya akun canary sendiri, nominal minimal; bila uji
@@ -90,7 +90,7 @@ buang jam menggali permukaan yang sejak awal tidak bisa dibuktikan.
   sendiri atau uji tanpa mutasi. Retry kegagalan yang sama maks 2 kali,
   lalu catat terblokir dan lanjut metode lain (bukan pindah bounty).
 
-## 11. Timebox — jangan lubang kelinci
+## 11. Batas waktu — jangan terjebak satu lubang
 - Recon satu permukaan: 5 menit tanpa sinyal → lewati, catat.
 - Satu parameter/invariant: 45 menit tanpa kemajuan terukur → parkir
   beralasan, lanjut antrean berikutnya di target yang sama.

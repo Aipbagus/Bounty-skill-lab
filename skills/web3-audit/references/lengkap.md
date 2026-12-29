@@ -116,7 +116,7 @@ completeness, timestamp ≠ 0, konsumen hilir); bekukan harga basi /
 gerakkan spot pool dangkal dalam modal wajar lalu jalankan aksi yang
 dihargai darinya; likuidasi bandingkan fee diterima likuidator vs
 yang dipotong dari kolateral peminjam — selisih sering dibayar saldo
-gabungan; hitung bersih sesudah biaya/modal, nyatakan yang rugi.
+bersama; hitung bersih sesudah biaya/modal, nyatakan yang rugi.
 Tool: Foundry fork manipulasi oracle/pool, `cast` round data.
 Sinyal: liquidation fees 583 laporan, oracle staleness 497; Fei 2021
 ($800 rb) flash loan lintas fungsi menggerakkan harga+posisi.

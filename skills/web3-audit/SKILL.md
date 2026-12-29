@@ -6,17 +6,17 @@ description: >-
 
 # Audit Web3 — kontrak dulu, lead kemudian, fork membuktikan
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Hanya kontrak yang masuk scope. Pembuktian di fork lokal, bukan mainnet.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Source tidak cocok dengan deployed (alamat/bytecode) → berhenti, itu bukan target.
 - Versi deprecated / sudah diperbaiki di rilis shipping → mati, jangan paketkan.
 - Tidak ada fork/canary → lead saja, jangan vonis.
 
-## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
+## 1. Alur kita (ikut urutan ini)
 
 0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
 1. **Scope kontrak** — kontrak + impacts in-scope dari listing resmi.
@@ -27,7 +27,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 6. **Cek gerbang** — tracker, deprecation, rilis shipping, duplikat.
 7. **Tulis** — fund-loss direct/indirect/none sesuai yang PoC buktikan.
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

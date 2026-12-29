@@ -6,11 +6,11 @@ description: >-
 
 # Menulis Laporan — format venue dulu, baru kalimat
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Laporan ditulis sesudah buktinya beres, bukan sebelumnya.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Venue melarang teks AI → operator menulis final sendiri; skill ini memberi format+fakta+PoC.
 - Kontrol negatif belum bersih → belum boleh klaim terbukti/reward.
@@ -18,7 +18,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - PoC belum dua kali hasil sama / matriks identitas bolong → belum siap tulis.
 - Delapan pertanyaan gerbang (`../../RULES.md` §12) belum semua "ya" → tahan.
 
-## 1. Alur (tahap 8 Validasi + 9 Laporan alur gabungan)
+## 1. Alur kita — tahap 8 Validasi, tahap 9 Laporan
 
 1. **Validasi dulu** — 8 pertanyaan gerbang + Gate 8/9/10 (RULES §12) sebelum kalimat pertama.
 3. **Format venue** — field wajib, batas, severity, syarat PoC dari listing resmi.
@@ -29,7 +29,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
    30 detik reality check, 2 menit dampak, 5 menit dedup, 10 menit kualitas.
 7. **Kirim** — keputusan operator; fee/submit bukan langkah skill ini.
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

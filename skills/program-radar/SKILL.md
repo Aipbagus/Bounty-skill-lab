@@ -6,11 +6,11 @@ description: >-
 
 # Radar Program — saring dulu, gali yang layak
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Radar ini untuk memilih program, bukan untuk langsung menggali.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Program tidak aktif di listing resmi → buang dari daftar.
 - Fee > reward realistis → lewati (fee tidak menghalangi hunt, tapi masuk hitungan).
@@ -24,7 +24,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 4. **Pilih satu** — fokus dalam; jangan loncat program tanpa perintah operator.
 5. **Serahkan ke hunt-methodology** tahap 0 Triase (bukan langsung gali).
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

@@ -6,17 +6,17 @@ description: >-
 
 # Audit Infra — aset, CI/CD, edge; bukti di canary sendiri
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Hanya aset yang disebut di scope program. Bukti dibuat di canary sendiri.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Aset bukan milik program (scope) → berhenti.
 - Bukti hanya konfigurasi terbaca, tanpa dampak → lead.
 - Uji DoS ke produksi orang → tidak; canary/lab sendiri saja.
 
-## 1. Alur (tahap alur gabungan hunt-methodology, jangan dibalik)
+## 1. Alur kita (ikut urutan ini)
 
 0. **Triase+scope** — listing, known-issues, kelas fokus (hunt-methodology tahap 0–1).
 1. **Scope aset** — domain/repo/edge in-scope.
@@ -25,7 +25,7 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 4. **Canary sendiri** — repo/domain uji untuk membuktikan dampak.
 5. **Artefak + gerbang + tulis.**
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|

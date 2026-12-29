@@ -6,11 +6,11 @@ description: >-
 
 # Metodologi Hunt — satu alur, tidak memutar
 
-**Pengujian berizin saja**: scope program resmi, canary sendiri, lab lokal.
-Aturan main: `../../RULES.md`. Detail panjang ada di `references/` — file
-ini hanya alur + kode yang dijalankan, supaya tidak memutar.
+Ini cara kami berburu. Baca ini dulu sebelum membuka skill arena.
+Aturan main ada di `../../RULES.md`. File ini isinya alur dan perintah
+kode saja; penjelasan panjangnya di `references/`.
 
-## 0. Cek bunuh cepat (sebelum gali)
+## 0. Berhenti di sini kalau ini terjadi
 
 - Program tidak aktif / scope tidak jelas → berhenti, jangan gali.
 - Permukaan berbayar (auth/fork/private) tidak terjangkau → catat 0%, jangan klaim bersih.
@@ -18,9 +18,9 @@ ini hanya alur + kode yang dijalankan, supaya tidak memutar.
 - Triase keterjangkauan maks 5 request/cek dulu: listing, aset hidup,
   permukaan auth/fork/private, ekonomi fee, known-issues/tracker.
 
-## 1. Alur gabungan (berurutan, jangan dibalik)
+## 1. Alur kita (berurutan, jangan dibalik)
 
-Detail per tahap + routing + chaining: `references/alur-gabungan.md`.
+Detail per tahap + routing + chaining: `references/alur-kita.md`.
 
 0. **Triase** — listing aktif, ekonomi fee/reward, known-issues/tracker
    dibaca pertama, keterjangkauan maks 5 request; pilih 1–2 kelas fokus
@@ -48,7 +48,7 @@ Detail per tahap + routing + chaining: `references/alur-gabungan.md`.
 Macet → balik mapping/discovery target sama. Metode terblokir → tandai
 beralasan, lanjut metode lain. Tidak pindah bounty tanpa perintah operator.
 
-## 2. Routing — sinyal → langkah
+## 2. Kalau ketemu ini, kerjakan itu
 
 | Sinyal | Langkah |
 |---|---|
@@ -56,7 +56,7 @@ beralasan, lanjut metode lain. Tidak pindah bounty tanpa perintah operator.
 | Metode kebanyakan | `scripts/hunt.py checklist` (subset ±40) |
 | Klaim terbukti | `scripts/hunt.py artefak` + kontrol negatif |
 | Target kontrak/API/app/AI/infra | skill arena pemiliknya, bukan di sini |
-| Input ID/URL/harga/token/file | routing discovery di references/alur-gabungan.md |
+| Input ID/URL/harga/token/file | routing discovery di references/alur-kita.md |
 | Lead terbukti, dampak kecil | prove/escalate/chaining, scope dicek ulang tiap lompatan |
 
 ## 3. Kode (dijalankan dari folder skill ini)
@@ -80,7 +80,7 @@ cabut kredensial/token/objek uji yang dibuat dan catat pencabutannya.
 
 ## 5. Detail
 
-- `references/alur-gabungan.md`
+- `references/alur-kita.md`
 - `references/katalog.md`
 - `references/lengkap.md`
 - `references/metode-inti.md`
