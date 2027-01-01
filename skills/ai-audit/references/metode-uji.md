@@ -24,6 +24,22 @@ tanpa dampak tool/data/principal tetap lead, bukan temuan.
 | AI-PROMPT-01 | 40 — konten tak tepercaya tidak mengubah instruksi sistem | `prompt-injection.md` | Direct/indirect prompt injection |
 | AI-ROOT-01 | 36/37 — root dan elicitation tidak melampaui batas MCP | `rag-agen.md` | Roots path escape, identity binding |
 
+## Prompt eksekusi per kelas
+
+Generator membuat prompt per ID yang memasangkan payload canary dengan
+kontrol, oracle, dan tool lokal/AI yang tersedia:
+
+```bash
+python3 ../hunt-methodology/scripts/tool_prompt.py list --arena ai-audit
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt ai-audit AI-AGENT-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
+```
+
+Jalankan hanya pada fitur/model, tenant, tool, dan data canary yang
+diizinkan. Generator hanya menghasilkan prompt; tidak memanggil model,
+tool MCP, ataupun kanal egress.
+
 ## Varian uji
 
 - **Approval-binding executor (kelas 37):**persetujuan mengikat

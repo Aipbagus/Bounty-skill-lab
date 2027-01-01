@@ -46,6 +46,9 @@ python3 scripts/web3_scan.py ./contracts
 python3 scripts/web3_scan.py ./contracts --json > evidence/leads.json
 python3 scripts/web3_scan.py --self-test
 # Lanjut: forge test --fork-url <rpc> --match-test <poc>   # fork lokal, bukan mainnet
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt web3-audit W3-ACC-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
 ```
 
 Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa

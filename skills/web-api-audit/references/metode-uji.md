@@ -42,6 +42,25 @@ dijalankan sebagai URL/path nyata sampai diganti aset canary milik sendiri.
 | WA-RACE-01 | 15 — batas sekali-pakai ditegakkan atomik | `kelas-logika-injeksi.md` | Gelombang terbatas pada kupon canary |
 | WA-WEBSOCK-01 | 16 — koneksi persisten memakai origin/identitas yang sah | `api-graphql-race-ssrf.md` | Origin dan pesan canary |
 
+## Prompt eksekusi per kelas
+
+Payload, kontrol, dan oracle tiap ID di bawah dibuat menjadi prompt
+operasional memakai generator bersama. Jalankan dari folder skill ini
+setelah `scope.md` dan `canary.md` terisi; generator tidak mengirim
+request. Prompt mengarahkan agent memilih tool yang tersedia dan
+diizinkan, lalu berhenti bila izin atau batas uji tidak jelas.
+
+```bash
+python3 ../hunt-methodology/scripts/tool_prompt.py list --arena web-api-audit
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt web-api-audit WA-AUTH-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
+```
+
+ID yang sama dengan invariant serupa memakai satu prompt terarah, tetapi
+varian endpoint/objek, payload dan kontrol tetap diambil dari referensi
+kelas terkait. Tidak ada uji lintas-identitas tanpa izin eksplisit.
+
 Urutan eksekusi: baselining → uji satu varian → kontrol tanpa varian →
 pengulangan kecil untuk stabilitas → tangkap artefak teredaksi. Variasi
 paralel/race dibatasi pada objek canary dan gelombang kecil sebagaimana

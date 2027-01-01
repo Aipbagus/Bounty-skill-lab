@@ -41,6 +41,9 @@ kode saja; penjelasan panjangnya di `references/`.
 python3 scripts/infra_check.py .github/workflows/ci.yml
 python3 scripts/infra_check.py zone.txt
 python3 scripts/infra_check.py --self-test
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt infra-audit INFRA-DNS-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
 ```
 
 Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa

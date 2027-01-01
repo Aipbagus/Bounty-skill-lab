@@ -47,6 +47,10 @@ kode saja; penjelasan panjangnya di `references/`.
 python3 scripts/api_inventory.py openapi.json
 python3 scripts/api_inventory.py capture.har --json > evidence/endpoints.json
 python3 scripts/api_inventory.py --self-test
+# Dari folder skill web-api-audit, buat prompt untuk satu kelas:
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt web-api-audit WA-SSRF-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
 ```
 
 Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa

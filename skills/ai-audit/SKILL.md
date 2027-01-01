@@ -41,6 +41,9 @@ kode saja; penjelasan panjangnya di `references/`.
 # Eval.jsonl: satu baris per kasus {"id","expected","actual"}
 python3 scripts/ai_eval.py eval.jsonl
 python3 scripts/ai_eval.py --self-test
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt ai-audit AI-RAG-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
 ```
 
 Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa

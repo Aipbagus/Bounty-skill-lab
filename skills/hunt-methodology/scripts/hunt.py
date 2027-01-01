@@ -9,7 +9,43 @@ def init(args):
     (d / "evidence").mkdir(parents=True, exist_ok=True)
     files = {
         "triage.md": f"# Triase (tahap 0) — {args.program}\n\n- Listing aktif / impacts:\n- Ekonomi fee vs reward realistis:\n- Known-issues / tracker dibaca:\n- Keterjangkauan (maks 5 request):\n- Kelas fokus (1-2) + rute lebar/dalam:\n- Layak / tidak + alasan:\n",
-        "scope.md": f"# Scope (tahap 1) — {args.program}\n\n## In-scope\n- \n\n## Out-of-scope\n- \n\n## Impacts in scope\n- \n\n## Exclusion / fee / KYC / aturan laporan AI\n- \n",
+        "scope.md": f"""# Scope (tahap 1) — {args.program}
+
+## In-scope
+-
+
+## Out-of-scope
+-
+
+## Impacts in scope
+-
+
+## Test types, request limits, and automation rules
+-
+
+## Exclusion / fee / KYC / aturan laporan AI
+-
+""",
+        "canary.md": f"""# Canary (tahap 5) — {args.program}
+
+## Asset/build/fixture milik sendiri
+-
+
+## Account/object/data canary
+-
+
+## Test types and maximum actions explicitly allowed
+-
+
+## Control negative and expected oracle
+-
+
+## Prohibited actions and stop conditions
+-
+
+## Cleanup / revocation plan
+-
+""",
         "surface.md": "# Recon + Mapping (tahap 2-3)\n\n| Unit | Jenis input | Batas kepercayaan | Bisa diuji? | Catatan |\n|---|---|---|---|---|\n\nCakupan: unit teruji/total = % ; metode dicoba/subset = %\n",
         "discovery.md": "# Discovery (tahap 4)\n\n| Lead | Routing kelas | Skor | Canary yang dibutuhkan |\n|---|---|---|---|\n",
         "checklist.md": "# Checklist metode (subset maks 40, tahap 4-6)\n\n| Metode | Status | Bukti artefak / alasan |\n|---|---|---|\n",
@@ -21,7 +57,7 @@ def init(args):
         if not p.exists():
             p.write_text(text)
     print(
-        f"workspace siap: {d} (triage, scope, surface, discovery, checklist, validation, verdict, evidence/)"
+        f"workspace siap: {d} (triage, scope, canary, surface, discovery, checklist, validation, verdict, evidence/)"
     )
 
 
@@ -63,6 +99,7 @@ def self_test():
                 for n in (
                     "triage.md",
                     "scope.md",
+                    "canary.md",
                     "surface.md",
                     "discovery.md",
                     "checklist.md",

@@ -80,13 +80,22 @@ beralasan, lanjut metode lain. Tidak pindah bounty tanpa perintah operator.
 
 ```bash
 python3 scripts/hunt.py init hunt/<program> --program <program>
+# Isi scope.md dan canary.md sebelum membuat prompt eksekusi
 python3 scripts/hunt.py checklist metode.txt --maks 40 --kata oracle,akses,rounding
 python3 scripts/hunt.py artefak evidence/poc-output.txt
 python3 scripts/hunt.py self-test
+python3 scripts/tool_prompt.py list --arena all
+python3 scripts/tool_prompt.py prompt web-api-audit WA-SSRF-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
 ```
 
-Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa
-target): keluarannya lead/inventaris/cek, bukan vonis dan bukan serangan.
+`tool_prompt.py` menghasilkan prompt per ID kelas dari tabel routing arena.
+Prompt hanya dibuat setelah catatan scope dan canary tersedia; prompt itu
+tidak mengeksekusi payload. Tool yang dipilih tetap harus diverifikasi,
+diizinkan program, dan dibatasi ke canary. Kode lain di `scripts/` hanya
+analisis lokal/artefak (tanpa jaringan, tanpa target): keluarannya
+lead/inventaris/cek, bukan vonis dan bukan serangan.
 
 ## 4. Vonis
 

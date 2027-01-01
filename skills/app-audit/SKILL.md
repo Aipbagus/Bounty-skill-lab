@@ -42,6 +42,9 @@ kode saja; penjelasan panjangnya di `references/`.
 python3 scripts/app_inventory.py ./app-src
 python3 scripts/app_inventory.py ./app-src --json > evidence/inventory.json
 python3 scripts/app_inventory.py --self-test
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt app-audit APP-IPC-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
 ```
 
 Kode di `scripts/` hanya analisis lokal/artefak (tanpa jaringan, tanpa

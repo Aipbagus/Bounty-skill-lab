@@ -25,6 +25,22 @@ dampak terukur dan kontrol negatif bersih.
 | INFRA-CICD-01 | 28 — workflow/cache tidak menjalankan konteks atau rahasia yang tidak sah | `cicd-dos.md` | PR context, cache cross-ref, OIDC subject |
 | INFRA-DOS-01 | 29 — satu input kecil tidak menghabiskan/menahan resource bersama | `cicd-dos.md` | Amplifikasi, parser, timeout, resource cap |
 
+## Prompt eksekusi per kelas
+
+Generator mengikat ID kelas ke payload, kontrol, oracle, dan tool
+terbatas yang tepat. Jalankan dari folder skill ini:
+
+```bash
+python3 ../hunt-methodology/scripts/tool_prompt.py list --arena infra-audit
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt infra-audit INFRA-DNS-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
+```
+
+Prompt tidak mengeksekusi perintah. Tool aktif hanya dipakai setelah
+scope, kepemilikan canary, batas request, dan aturan otomasi diverifikasi;
+DoS dan parser desync hanya pada fixture lokal.
+
 ## Varian uji
 
 - **Cache input tak terkunci & Host-ignoring key (kelas 25):**

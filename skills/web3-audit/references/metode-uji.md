@@ -29,6 +29,22 @@ pengukuran saldo/akses/sekuensiality sebelum dan sesudah.
 | W3-TOKEN-01 | 9 — transfer fee/rebasing/paused token tidak melanggar asumsi | `token-liveness.md` | Fee-on-transfer, rebasing, hook |
 | W3-LIVE-01 | 10 — dana tidak terkunci atau keluaran tidak menunggu kondisi tak sah | `token-liveness.md` | Freeze, withdrawal, liveness |
 
+## Prompt eksekusi per invariant
+
+Untuk menghasilkan prompt uji yang mengikat kelas, fork lokal, canary,
+kontrol negatif dan oracle:
+
+```bash
+python3 ../hunt-methodology/scripts/tool_prompt.py list --arena web3-audit
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt web3-audit W3-ACC-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
+```
+
+Prompt menggunakan contoh kode/payload dan assertion pada paket kelas
+di bawah. Jalankan kode hanya pada fork/testnet fixture; jangan pernah
+mengirim transaksi ke mainnet. Generator tidak menjalankan tool.
+
 ## Varian uji
 
 - **Partial-fill residual (1/9):**wrapper menarik penuh, router isi

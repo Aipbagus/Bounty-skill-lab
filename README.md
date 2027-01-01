@@ -17,6 +17,7 @@ Repository ini dirancang dengan prinsip **scope-first**: otorisasi dan batas tar
 - **Payload dan invarian siap pakai** pada referensi metode setiap skill.
 - **Gerbang validasi** untuk scope, prior art, versi, rilis, kontrol negatif, dan kualitas bukti.
 - **Script inventarisasi dan pemeriksaan lokal** untuk menghasilkan artefak yang dapat direproduksi.
+- **Prompt eksekusi per kelas/invarian** yang menghubungkan paket uji ke tool arena, kontrol, oracle, scope, dan canary.
 - **Installer lintas agent** untuk Hermes, Claude Code, dan Muse.
 - **Sinkronisasi instalasi yang aman** dengan manifest hash untuk mempertahankan perubahan lokal dan file milik pengguna.
 
@@ -91,6 +92,27 @@ Lokasi instalasi default:
 | Muse | `~/workspace/custom-skills/` |
 
 Setelah instalasi, mulai session baru atau muat ulang konfigurasi agent agar skill terbaca.
+
+## Prompt Eksekusi per Kelas
+
+Daftar ID kelas/invarian dan buat prompt operasional yang mengambil
+payload, kontrol, oracle, serta referensi dari arena terkait:
+
+```bash
+python3 skills/hunt-methodology/scripts/tool_prompt.py list --arena all
+
+python3 skills/hunt-methodology/scripts/hunt.py init hunt/<program> --program <program>
+# Isi scope.md dan canary.md; hapus placeholder sebelum membuat prompt
+python3 skills/hunt-methodology/scripts/tool_prompt.py prompt web-api-audit WA-SSRF-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
+```
+
+Prompt generator hanya mencetak instruksi—tidak menjalankan request atau
+payload. Catatan scope dan canary wajib tersedia; tool aktif tetap harus
+diizinkan program dan diarahkan hanya ke aset canary. Bila scope, izin,
+atau tool tidak jelas/tersedia, pengujian harus dihentikan dan dicatat
+sebagai terblokir.
 
 ### Sinkronisasi dan pencopotan
 

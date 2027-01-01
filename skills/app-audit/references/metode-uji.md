@@ -25,6 +25,22 @@ satu kontrol, satu oracle state, dan satu batas dampak.
 | APP-UPD-01 | 34 — updater hanya menerima artefak channel/publisher yang sah | `updater-webview.md` | Signature, downgrade, channel binding |
 | APP-WEB-01 | 35 — renderer WebView tidak mengeksekusi/menjembatani asal asing | `updater-webview.md` | Context bridge, origin, CSP, sandbox |
 
+## Prompt eksekusi per kelas
+
+Generator prompt menghubungkan ID kelas ke kasus, tool lokal, kontrol,
+dan oracle pada referensi terkait:
+
+```bash
+python3 ../hunt-methodology/scripts/tool_prompt.py list --arena app-audit
+python3 ../hunt-methodology/scripts/tool_prompt.py prompt app-audit APP-IPC-01 \
+  --scope-record hunt/<program>/scope.md \
+  --canary-record hunt/<program>/canary.md
+```
+
+Perintah dinamis dijalankan hanya terhadap build dan device/emulator milik
+sendiri. Generator hanya mencetak prompt; ia tidak menjalankan ADB, Frida,
+atau payload.
+
 ## Toolchain & lab
 
 Repo ini tidak memasang atau menjamin ketersediaan tool eksternal.
