@@ -41,6 +41,8 @@ dijalankan sebagai URL/path nyata sampai diganti aset canary milik sendiri.
 | WA-MASS-01 | 12 — field server-sensitive tidak diterima klien | `kelas-bola-mass.md` | Role/profile canary |
 | WA-RACE-01 | 15 — batas sekali-pakai ditegakkan atomik | `kelas-logika-injeksi.md` | Gelombang terbatas pada kupon canary |
 | WA-WEBSOCK-01 | 16 — koneksi persisten memakai origin/identitas yang sah | `api-graphql-race-ssrf.md` | Origin dan pesan canary |
+| WA-CRYPTO-01 | 23 — token, signature, kunci, dan transport terikat algoritma/konteks yang benar | `kelas-kripto-proto.md` | Analisis offline token canary, pengikatan signature, konfigurasi TLS |
+| WA-PROTO-01 | 39 — input objek tak tepercaya tidak memodifikasi prototype atau keputusan gadget | `kelas-kripto-proto.md` | Merge/set lokal dengan properti penanda, kontrol objek bersih |
 
 ## Prompt eksekusi per kelas
 
@@ -159,6 +161,8 @@ terbukti pada canary sendiri — jangan lanjut ke data orang lain.
 | WA-MASS-01 | 12 — field server-sensitive tidak boleh diterima klien | profil canary ditambah `"role":"canary-admin"` | profil tanpa field itu | field/peran istimewa berubah dan terbaca kembali |
 | WA-RACE-01 | 15 — batas sekali-pakai ditegakkan atomik | dua redeem kupon canary bersamaan, maks 5 pasang | satu redeem normal | kupon dipakai dua kali atau saldo berubah ganda |
 | WA-WEBSOCK-01 | 16 — koneksi persisten memakai origin dan identitas canary yang sah | Origin canary + token canary sendiri | Origin asli | koneksi diterima dan pesan canary terbaca |
+| WA-CRYPTO-01 | 23 — material kriptografi dan token mematuhi algoritma/konteks yang diharapkan | analisis offline header/klaim token uji; konfigurasi TLS endpoint canary sendiri | token valid yang diterbitkan fixture dan sertifikat sah | verifier menerima token fixture saja; endpoint canary menolak konteks yang salah; rahasia tidak dicetak |
+| WA-PROTO-01 | 39 — kunci input tidak mencemari objek lain atau mengubah gadget | fixture lokal menggabungkan `{"__proto__":{"canaryMarker":"CANARY-7f3a"}}` ke objek sekali pakai | `{"canaryField":"CANARY-7f3a"}` pada objek bersih | objek baru tidak mewarisi `canaryMarker`, prototype global tetap bersih; polusi tanpa dampak bukan temuan |
 
 **WA-GQL-01 — GraphQL hanya mengembalikan field yang diizinkan.**
 Mulai dari yang paling ringan:

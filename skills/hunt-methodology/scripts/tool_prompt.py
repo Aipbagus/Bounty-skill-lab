@@ -185,14 +185,27 @@ def self_test():
     all_cases = list_cases("all")
     expected = {
         ("web-api-audit", "WA-AUTH-01"),
+        ("web-api-audit", "WA-CRYPTO-01"),
+        ("web-api-audit", "WA-PROTO-01"),
         ("web3-audit", "W3-ACC-01"),
         ("app-audit", "APP-IPC-01"),
         ("ai-audit", "AI-RAG-01"),
         ("infra-audit", "INFRA-DNS-01"),
     }
     assert expected <= all_cases.keys()
-    assert len(all_cases) >= 40, len(all_cases)
+    assert len(all_cases) == 50, len(all_cases)
     assert ("web-api-audit", "ID") not in all_cases
+    covered_classes = set()
+    for case in all_cases.values():
+        for invariant in case["invariants"]:
+            match = re.match(r"\s*(\d+)(?:-(\d+))?\s*[—-]", invariant)
+            if match:
+                start = int(match.group(1))
+                end = int(match.group(2) or start)
+                covered_classes.update(range(start, end + 1))
+    assert covered_classes == set(range(1, 41)), sorted(
+        set(range(1, 41)) - covered_classes
+    )
     with tempfile.TemporaryDirectory() as temp_dir:
         temp = pathlib.Path(temp_dir)
         scope = temp / "scope.md"

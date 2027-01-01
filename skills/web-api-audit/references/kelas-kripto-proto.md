@@ -1,6 +1,6 @@
 # Detail Kelas 23 & 39, Varian Oracle, Catatan Hunt, Ronde 2 & 7
 
-> Paket uji berada pada [WA-SQLI-01, WA-NOSQL-01](metode-uji.md#routing-paket-ke-kelas) untuk verifikasi sink saja.
+> Paket uji kelas ini: [WA-CRYPTO-01 dan WA-PROTO-01](metode-uji.md#routing-paket-ke-kelas). Gunakan harness lokal atau aset canary yang secara eksplisit masuk scope.
 
 Kelemahan kriptografi, prototype pollution, varian penggalian oracle canary , catatan hunt, penggalian ronde 2 (honeypot/kontrol negatif/account-flow/transisi BOLA) dan ronde 7.
 
@@ -23,6 +23,10 @@ Kelemahan kriptografi, prototype pollution, varian penggalian oracle canary , ca
   tanda tangan: uji panjang fleksibel, perbandingan, dan algoritma
   yang diterima. 4) Buktikan satu pemalsuan/prediksi pada akun uji
   sendiri sebagai penutup klaim.
+- **Batas uji aman:**analisis entropy dan manipulasi token dilakukan
+  pada fixture lokal atau token canary yang diterbitkan untuk akun
+  sendiri. Jangan menebak token, memakai kunci yang ditemukan untuk
+  akses, atau mengirim token palsu ke akun/layanan pengguna lain.
 - **Tool:**skrip Python (analisis sampel), ZAP; dekoder base64/hex
   manual.
 - **Pola terbukti (korpus):**Dari halaman kripto wiki (828 teknik): kunci hard-coded 66, malleability & replay tanda tangan 60, RNG 51, versi TLS & suite sandi 47. Bentuk Web/API yang terbukti: verifier JWT yang memercayai header alg dari token itu sendiri; kunci publik RSA yang diturunkan dari dua token tertangkap lalu dipakai sebagai secret HMAC untuk memalsukan token admin; generator non-kriptografis untuk token sesi/OTP — tunjukkan prediksi konkret, bukan sekadar fungsi lemahnya.
@@ -60,6 +64,10 @@ append-only agar rujukan lama tidak rusak.)*
   4) Berburu gadget: kode yang membaca properti terpolusi untuk
   keputusan sensitif (flag, path, template, opsi child_process).
   5) Buktikan efek gadget, bukan hanya polusinya.
+- **Batas uji aman:**payload properti penanda hanya dijalankan dalam
+  proses fixture atau objek canary sekali pakai. Jangan menanam properti
+  ke `Object.prototype` proses bersama, dan jangan menguji gadget yang
+  menjalankan perintah atau menyentuh berkas/akun nyata.
 - **Tool:**konsol browser/devtools untuk sisi klien; skrip Node/
   Python untuk payload sisi server; inventaris versi library dari
   bundle/manifes (jQuery lama adalah tersangka pertama).

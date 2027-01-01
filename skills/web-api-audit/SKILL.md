@@ -39,7 +39,7 @@ kode saja; penjelasan panjangnya di `references/`.
 | Federasi / recovery | references/kelas-federasi-recovery.md |
 | Parser / injeksi | references/kelas-parser-graphql.md + kelas-logika-injeksi.md |
 
-| Butuh paket uji siap pakai | references/metode-uji.md — paket WA-AUTH/EDGE/XSS/FILE/GQL/CACHE |
+| Butuh paket uji siap pakai | references/metode-uji.md — paket WA-AUTH/EDGE/XSS/FILE/GQL/CACHE/CRYPTO/PROTO |
 
 ## 3. Kode (dijalankan dari folder skill ini)
 
