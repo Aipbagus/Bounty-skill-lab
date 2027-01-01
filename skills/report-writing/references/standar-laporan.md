@@ -157,3 +157,92 @@ Sebelum operator memutuskan submit, tiap kandidat disertai odds tertulis: probab
 
 ### Rute kirim & limit platform (Tutup ronde)
 Sebelum laporan dikirim lewat email, verifikasi rute alamatnya hidup (MX ter-resolve dan domain sesuai program resmi) — laporan ke alamat mati adalah temuan hilang. Limit platform dihormati sebagai gerbang keras, misalnya PVR membatasi 25 laporan per 24 jam per reporter dan 5 per repo; antrean submit disusun mengikuti limit itu, bukan melawannya.
+
+## Report structures the firms publish
+
+
+### Trail of Bits — comprehensive report template (from trailofbits/publications, e.g. Aave v4, VeChain, Telcoin reports)
+1. Project Summary (timeline, team, engineer-weeks, scope statement)
+2. Executive Summary (engagement overview, coverage, recommendations up front)
+3. Project Goals / Project Targets / Project Coverage (what was in scope, what was actually covered, automated testing summary)
+4. **Summary of Invariants + Summary of Failed Invariants** (dedicated section: global system invariants, then per-function functional invariants — e.g. Aave v4 lists Spoke.Supply / Withdraw / Borrow / Repay functional invariants separately)
+5. **Codebase Maturity Evaluation** (rated against ToB's code-maturity categories)
+6. Summary of Findings (severity table)
+7. Detailed Findings
+8. Appendices: A. Vulnerability Categories (their severity taxonomy definitions), B. Code Maturity Categories, C. Code Quality Recommendations, D. engagement-specific technical appendices (e.g. "Invariant-based Fuzzing with Trident", "Mutation Testing", custom Slither detector scripts, "Recommendations to Expand the Fuzz Testing Suite"), E/F. Fix Review Results + Fix Review Status Categories.
+
+### OpenZeppelin — report contents (audit blog post + service pages)
+- Executive summary; all issues categorized Critical/High/Medium/Low/Informational (Low + Informational deliberately include code-quality/robustness suggestions, not just vulns); per finding: description, **context & rationale (exploitability)**, step-by-step remediation recommendation; optional methodology summary; final version updated with verified fix status per issue.
+
+### Zellic — report template (Zellic/publications)
+1. Executive Summary (1.1 About the project, 1.2 Methodology pointer, 1.3 Results + **Breakdown of Finding Impacts table**)
+2. Introduction (2.1 About, 2.2 Methodology, 2.3 Scope — files + commit)
+3. Detailed Findings — each with header block: **Target · Category · Severity · Likelihood · Impact**, then Description, Impact, Recommendations
+4. Discussion (observations that aren't findings)
+5. **Threat Model** — per-module section (see §4)
+6. Audit Results (resolution status per finding after client response)
+
+### Spearbit — report structure + writing rules (portfolio README via DeepWiki; D&S Report Style Guide, hackmd.io/@spearbit)
+- Structure: Executive Summary → Scope Definition (contracts + commit hashes) → Methodology → Findings (severity-rated) → Recommendations. Reports are written collaboratively in Markdown (HackMD) and converted to PDF; files named `{Protocol}-Spearbit-Security-Review-{Month}-{Year}.pdf`.
+- Style rules (directly reusable): sort findings highest→lowest severity; within a severity, most unique/specific first; **group the same issue occurring codebase-wide into one finding**; write descriptions so an outsider with no project context can understand the issue from the description alone; use **permalinks to exact commit hashes** for code references; prefer text/code over screenshots; minimize code excerpts to the relevant lines. Example finding format: Title / **Severity** / **Context** (permalinked lines) / description / **Spearbit:** resolution comment after client response.
+
+### ChainSecurity — report template (chainsecurity.com/reports)
+Executive Summary → Audit Overview (Methodology in 4 phases; Scope pinned to initial + final commit hashes, compiler and EVM versions) → terminology (likelihood/impact/severity per OWASP) → findings with exploits → system risk classification (points-weighted aggregate).
+
+### Sigma Prime — report (methodology page)
+Private PDF first; per finding: severity, impact statement, affected code, remediation guidance; final report re-issued with per-finding remediation status; public version published to github.com/sigp/public-audits only with client consent.
+
+### Cyfrin/CodeHawks — finding format (codehawks.cyfrin.io submissions)
+Title → Summary → Context (file + line links) → Vulnerability Details → Impact → Tools Used → Recommendations → judging thread (community judgement %, then Lead Judge verdict with tags and reasoning, incl. cross-references to prerequisite findings).
+
+---
+
+## What a winning finding writeup looks like (P — actual paid reports)
+
+
+Anatomy of Immunefi Critical report #52923 (Plume Attackathon, Aug 2025, paid Critical):
+1. **Brief/Intro** — one paragraph: the bug, the mechanism, the exact consequence.
+2. **Vulnerability Details** — the problematic flow as numbered steps through named
+   functions (wrapper pulls full amount → router partially fills → wrapper ignores
+   `spentAmount` → no refund, no allowance cleanup).
+3. **Hard numbers from the PoC in the body** — "a swap that spends only 1 wei of WETH
+   out of 1 ETH leaves 0.999999999999999999 WETH trapped" plus the residual allowance —
+   impact is *measured*, not asserted.
+4. **Impact Details** mapped to the program's published impact list ("Permanent freezing
+   of funds").
+5. **Suggested Mitigation as code** (read `spentAmount`, refund `amount − spent`, zero
+   the allowance).
+6. **PoC**: a Foundry test file with an exact run command
+   (`forge test -vv --match-path test/PartialFillTrappedResidual.t.sol`) and its log
+   output pasted in. [reports.immunefi.com, report #52923]
+
+Why reports win max payouts:
+- **Quantify the ceiling, not just the mechanism.** The Hydration Critical (Jun 2025)
+  estimated "up to a $22M loss for the protocol and LPs" — and was paid the program
+  maximum $500k; the team evaluated and acknowledged severity within 2 hours.
+  [Hydration/Intergalactic post-mortem, dotpal.io]
+- **Reproducibility is the trust signal.** Sky's post-mortem for report #82775 (Jun 2026,
+  $100k Critical) stresses the team reproduced the finding *end-to-end using the
+  whitehat's own PoC* — a real `vote()` against the deployed contract on a local fork,
+  fed through the real tally code — and thanks the whitehat for "a clear, fully
+  reproducible report." [Sky Forum post-mortem, Sep 2026]
+- **Cantina's judge-facing quality signals** (what separates full credit from downgrade
+  or invalidation): root cause clearly located in in-scope code (symptom-only = partial
+  credit, possible invalidation); Impact × Likelihood **both** argued with evidence;
+  attack path step-by-step under realistic conditions; remediation that respects the
+  protocol's design philosophy (a fix against the design caps you at Informational);
+  severity claimed that matches the matrix (over-claiming invites recalculation).
+  [zmettalz/bug-validator criteria-cantina.md, built from Cantina's official severity docs]
+- **PoC is not optional at the top end:** Cantina — High/Medium without a coded PoC are
+  INVALID for researchers with reputation <80, and a PoC that doesn't compile or doesn't
+  demonstrate the impact is invalid for everyone; AI-generated findings without manual
+  validation are invalid + ban risk. [Same Cantina criteria summary]
+- **Sherlock severity framing:** state the loss against the thresholds (>0.01% and >$10;
+  replayable small loss = 100% loss) and do not argue likelihood — it is excluded by the
+  criteria. [Sherlock Criteria for Issue Validity]
+- Persistence is part of the writeup game on bounties: the Raydium cp-swap Critical
+  (one-sided deposit mints LP, draining the pool) was found **685 days** after the bounty
+  went live and paid $505,000 — old, "already audited" code still pays if you actually
+  run the numbers. [Immunefi research blog, 2026 Solana hacks retrospective]
+
+---

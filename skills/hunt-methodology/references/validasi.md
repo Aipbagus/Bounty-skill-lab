@@ -612,3 +612,33 @@ Biayanya satu perintah `sha256sum` per paket; kelas error "paket
 basi" menjadi terdeteksi mekanis, bukan karena ada yang ingat
 memeriksa. (Pola dari AgntX-Hunter/BP5, pass 2 —
 pola saja.)
+
+## How findings are graded internally before a client/judge sees them
+
+
+- **Impact × Likelihood, argued separately — never a gut-feel single score.**
+  - **Zellic — report §2.2 (Zellic/publications)**: each finding gets Category, Severity, Likelihood, Impact as separate fields (e.g. "Category: Coding Mistakes · Severity: Critical · Likelihood: High · Impact: Critical"). Explicitly *no formula*: "a highly severe issue's impact may be attenuated by a low likelihood." Findings are ordered by *importance*, not strictly by impact — soft factors (client threat model, business needs) can promote an Informational above a Low.
+  - **ChainSecurity — published reports**: severity derived from likelihood × impact per the **OWASP Risk Rating Methodology**; four ratings C/H/M/L. Their classic reports add a **system risk classification**: points per finding (C=30, H=10, M=4, L=1) summed into an overall system risk level.
+  - **Cantina — Judging Processes + severity classifications (docs.cantina.security/standards/judging)**: severity from an Impact×Likelihood matrix (High impact + Low likelihood = Medium, not High). Both dimensions must be justified with evidence; a finding that argues only impact gets recalculated/downgraded by the judge. Severity caps: rounding errors / minor fee discrepancies are **at most Low even if infinitely repeatable**; findings requiring admin action are capped at Low.
+  - **Sigma Prime — methodology page, "Severity classification"**: Critical = direct severe failure, immediate risk to funds/integrity; High = significant break of a *stated security property* under realistic conditions; Medium = meaningful weakness needing specific conditions or interaction with other issues; Low = hardening; Informational = quality/docs. "Related findings are linked so the report reflects combined risk, not just isolated issues" (chain your findings when grading).
+- **The validity bar is a working PoC / reproduction.**
+  - **Sigma Prime — methodology + audit pages**: reproductions for non-obvious findings are a deliverable of the manual-review phase; PoC exploits "where feasible and relevant, especially for complex or higher-risk issues."
+  - **Cantina — docs.cantina.security/standards/judging + participation docs**: mandatory coded PoC for High/Medium in competitions (waived only for reputation ≥80, who may substitute a detailed step-by-step walkthrough). An incorrect PoC, one that doesn't demonstrate the claimed impact, or one resting on unrealistic assumptions → downgrade or invalidation.
+  - **Cyfrin/CodeHawks — "Findings Validity" (docs.cyfrin.io/codehawks/findings-validity)**: vague claims are auto-rejected (e.g., asserting "potential reentrancy" without demonstrating the vulnerability). To rescue a vague claim, the auditor must supply a PoC proving significant system damage or DoS. Commonly rejected categories: gas optimizations, zero-address checks, admin input mistakes, UX/design preferences, EIP non-compliance with no external integration, view-function errors not causing fund loss, slippage without definite loss shown. **>85% invalid submissions = disqualification** from the contest — validity rate is itself graded.
+  - **OpenZeppelin — audit blog post**: every report finding ships with context & rationale ("why it matters and how it could be exploited") plus step-by-step remediation — a finding that can't explain its exploit path doesn't ship.
+- **Independent second review before delivery (the QA layer).**
+  - **OpenZeppelin**: ≥2 auditors per codebase; lead-authored audit plan; internal tooling dashboard results catalogued and reviewed.
+  - **Sigma Prime**: paired engineers (lead + independent finding reviewer); reporting phase adds senior-engineer review **and director-level oversight** before the PDF goes out.
+  - **Trail of Bits**: weekly status updates force early internal confirmation — only *confirmed* vulnerabilities are described to the client each week.
+  - **Sigma Prime — rolling-review page (sigmaprime.io/services/rolling-commit-review)**: candidate issues are discussed informally first, then *promoted* to confirmed findings once evidence is actionable; each is classified valid / invalid / design-accepted / duplicate / needs-more-evidence, with developer feedback gathered before final classification.
+
+---
+
+## Implications to encode in the pro skill (distilled)
+
+
+1. **Precision checklist first** on any value-moving math: hand-rolled overflow/shift helpers, rounding direction *per path and composed across paths*, accumulator/index updates on *every* sibling path (repay vs force-repay vs liquidation), cached-state reset on empty/zero transitions, checkpoint segmentation on all branches.
+2. **Divergence hunting as a named method** for L2/infra: enumerate every implementation of the same spec (EL, derive, prover host, verifier contract, off-chain services), diff their *parameters and edge semantics* (intervals, precompile tables, fee sources, EndOfSource), and verify deployed config on-chain before claiming impact.
+3. **Ingest-path resource audit**: any unauthenticated input decoded/decompressed/allocated before a cheap authenticity check is a Critical candidate — and a known duplicate magnet; file fast or find the second-order variant.
+4. **Trust-chain access control**: trace permissions transitively through forwarders, keepers, relayers and callbacks; the payable bug is rarely in the admin function itself.
+5. **Report engineering**: end-to-end executable PoC on the production code path, severity argued against the platform's feasibility/downgrade rules, evidence captured before scope artifacts change, and an explicit duplicate check against the disclosed index before filing.
