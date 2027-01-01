@@ -67,7 +67,7 @@ catatan verifikasi lewat ekspor/log, revalidasi cache privat sesudah
 pencabutan (304 sesudah cabut = temuan), kesepakatan parser sebelum
 efek samping, SPF/DKIM/DMARC domain sendiri, bucket/presigned +
 artefak ekspor sesudah cabut, cache CI + catatan verifikasi artefak,
-amplifikasi DoS terukur terbatas pada aset sendiri. Lab .
+amplifikasi DoS terukur terbatas pada aset sendiri.
 
 
 ## Edge/cache/updater

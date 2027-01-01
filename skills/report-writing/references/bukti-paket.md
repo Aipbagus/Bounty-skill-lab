@@ -17,14 +17,13 @@ Bundel bukti wajib berisi versi build/fixture, id scope, pasangan
 serangan+kontrol satu-variabel, invarian harapan, asersi aktual,
 state pra/pasca, dan trace terkorelasi; bundel tanpa kontrol
 berpasangan tidak boleh jadi temuan, dan validator menolak bundel
-kurang dengan menyebut field-nya. Naik dampak lewat rantai hanya
+dengan menyebut field-nya. Naik dampak lewat rantai hanya
 dengan prasyarat jujur dan state akhir canary terbukti; kelas dana
-tidak digelembungkan melebihi rantai yang dibangun. Lab
-.
+tidak digelembungkan melebihi rantai yang dibangun.
 
 Ronde 3 triase/negosiasi: judul dampak+prasyarat, rebuttal duplikat
 beda material, kuantifikasi dampak, eskalasi prasyarat realistis,
-jangkar tabel+preseden, follow-up bernilai+SLA. Lab .
+jangkar tabel+preseden, follow-up bernilai+SLA.
 
 ## Verification loop dan gerbang klaim selesai
 Verification loop: cek yang didefinisikan proyek dijalankan dengan

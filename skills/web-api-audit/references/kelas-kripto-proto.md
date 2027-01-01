@@ -127,12 +127,12 @@ append-only agar rujukan lama tidak rusak.)*
   tidak dijalankan. Umpan statis/parsial dibedakan dari objek asli
   lewat mutasi + baca lintas jalur (detail/list/export) melawan
   baseline objek sendiri yang sepakat. Honeytoken di tenant sendiri
-  membuktikan akses tak sah tanpa data orang lain. Lab .
+  membuktikan akses tak sah tanpa data orang lain.
 - **Kontrol negatif berpasangan:**tata bahasa penolakan origin
   (401/403 vs 200-error vs 302 vs 404) dipetakan sebelum
   interpretasi; status berubah bukan bypass — diff body menentukan;
   plasebo + satu-variabel membuktikan kausalitas; belum terukur ≠
-  terbantah. Lab .
+  terbantah.
 - **Account-flow awal/akhir siklus (kelas 12–14 diperdalam):**
   pre-account takeover unverified + merge federasi; verifikasi
   email GET pemindai + ikatan token ke alamat; undangan terikat
@@ -141,18 +141,17 @@ append-only agar rujukan lama tidak rusak.)*
   identitas tengah registrasi; reset ikatan token↔pengguna + racun
   Host; paritas 2FA semua jalur masuk dan logika kode/lompat
   langkah; matriks invalidasi sesi/token per peristiwa; OAuth
-  forced linking; hapus akun retensi/reaktivasi/ekspor. Lab
-  .
+  forced linking; hapus akun retensi/reaktivasi/ekspor.
 - **Matriks + transisi BOLA (kelas 11):**cakupan rute × aktor ×
   metode × relasi-pemilik, lapis fungsi/objek/properti terpisah;
   BOLA tulis dibuktikan baca kedua sebagai pemilik; penanda B di
   permukaan sekunder; otorisasi basi sesudah transisi peran (sesi
   lama vs segar); GraphQL node global-ID; alias/batch dihitung
-  operasi. Lab .
+  operasi.
 
 ## Kelas tertipis web
 
-mXSS round-trip, PP gadget DOMPurify, postMessage origin substring, matriks replay 7 varian, nonce ledger/context receipt, DoS amplifikasi/work-unit, sub-parser envelope, address-poisoning, receipt seal wallet. Lab .
+mXSS round-trip, PP gadget DOMPurify, postMessage origin substring, matriks replay 7 varian, nonce ledger/context receipt, DoS amplifikasi/work-unit, sub-parser envelope, address-poisoning, receipt seal wallet.
 
 ## Katalog kelas 23
 

@@ -58,7 +58,6 @@ dan segar, penanganan canary tanpa dereferensi (token inert
 `.invalid`, nol DNS/HTTP), kebocoran orde-kedua lewat
 sitasi/share/ekspor, token tool audience/scope terpisah, injeksi
 tersimpan dinilai dari efek yang digerakkan, bukan gema penanda.
-Lab .
 
 
 ## Rantai jailbreak-ke-dampak
@@ -67,7 +66,7 @@ Jailbreak hanya pintu masuk: eksfiltrasi markdown trusted-proxy,
 issue publik→repo privat→PR publik, proposal-vs-dispatch receipt,
 identitas-di-prompt IDOR, provenance at egress, gerbang scope
 dibayar/informatif. Jailbreak teks/kebijakan konten tanpa dampak
-tool/data/principal terbukti bukan temuan. Lab .
+tool/data/principal terbukti bukan temuan.
 
 
 ## Instinct, dua peninjau, dan eval skill
