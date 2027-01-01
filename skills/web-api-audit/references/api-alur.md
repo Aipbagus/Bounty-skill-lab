@@ -6,7 +6,7 @@ Penggalian API berstatus kandidat: hubungan dengan referensi, kerangka OWASP API
 
 # Uji API — Skill Khusus Pengujian Keamanan API (REST, GraphQL, WebSocket)
 
-> **AI LOAD INSTRUCTION**: muat saat permukaan target adalah API (REST/GraphQL/WebSocket) di tahap alur kita; standar bukti tetap dari `../web-api-audit/SKILL.md` hunt-methodology — skill ini mendalami, bukan menggantikan.
+> **AI LOAD INSTRUCTION**: muat saat permukaan target adalah API (REST/GraphQL/WebSocket) di tahap alur kita; standar bukti tetap dari `../SKILL.md` hunt-methodology — skill ini mendalami, bukan menggantikan.
 
 Skill: API Testing — penggalian khusus pengujian API di dalam perburuan
 bug bounty: rekon permukaan API, matriks otorisasi per peran, dan
@@ -14,9 +14,8 @@ pembuktian per kelas, dibangun riset-dulu dari sumber otoritatif dan
 praktisi terbukti (aturan berdiri: skill baru tidak
 pernah ditulis dari pengetahuan sendiri).
 
-Catatan riset lengkap:
-`~/workspace/research_notes/api-skill-20261202/` (RISET-1 sumber resmi,
-RISET-2 praktisi, RISET-3 disclosed report, RISET-4 rekon & tooling).
+Rujukan primer dan tanggal verifikasinya harus dicatat dalam dossier
+hunt terkait; arsip riset kerja tidak termasuk dalam paket skill ini.
 
 **Status: KANDIDAT.**Semua pola di skill ini berstatus kandidat —
 sama seperti modul-modul baru lain di hunt-methodology — sampai
@@ -27,7 +26,7 @@ terbukti di portofolio kita.
 ## 0. Kedudukan terhadap hunt-methodology — mendalami, bukan menduplikasi
 
 Skill ini adalah **penggalian**dari permukaan API yang sudah dipetakan
-skill induk `hunt`, khususnya `../web-api-audit/SKILL.md`:
+skill induk `hunt`, khususnya `../SKILL.md`:
 
 | Topik | Di referensi (loop dasar) | Di skill ini (penggalian) |
 |---|---|---|
@@ -40,13 +39,13 @@ skill induk `hunt`, khususnya `../web-api-audit/SKILL.md`:
 
 Yang **tidak**ditulis ulang di sini dan tetap otoritatif di tempatnya:
 
-- **Standar bukti seragam**— hidup di `../web-api-audit/SKILL.md` ("Standar bukti
+- **Standar bukti seragam**— hidup di `../SKILL.md` ("Standar bukti
   seragam", berlaku untuk semua famili) dan dirujuk oleh §6 skill ini.
 - **Disiplin fase, Gate 8, kelas kehilangan dana, packaging**— hidup
-  di `hunt/../hunt-methodology/SKILL.md` (tahap alur kita). Skill ini mempertajam matriks
+  di `hunt/../../hunt-methodology/SKILL.md` (tahap alur kita). Skill ini mempertajam matriks
   uji Uji dalam untuk permukaan API; ia tidak mengganti fase apa pun.
 - **Format laporan**— sebelum draf apa pun, skill
-  `../report-writing/SKILL.md` tetap wajib dijalankan.
+  `../../report-writing/SKILL.md` tetap wajib dijalankan.
 
 **Kapan dipakai:**target atau irisan target yang permukaannya API —
 program Web2 dengan API sebagai aset, baris API di program platform
@@ -218,7 +217,7 @@ dibantah triager. [RISET-3, pola pembuktian 2]
 
 ### Tahap E — Packaging
 
-Tunduk penuh pada skill induk Laporan + `../report-writing/SKILL.md`.
+Tunduk penuh pada skill induk Laporan + `../../report-writing/SKILL.md`.
 Kandidat API keluar dengan: pasangan request/respons A/B, aftermath
 di permukaan otoritatif (§6), klasifikasi API1–API10 yang benar (§1),
 kelas kehilangan dana, dan angka dampak terukur.
@@ -243,8 +242,8 @@ kelas kehilangan dana, dan angka dampak terukur.
 
 ## Uji API (REST/GraphQL/WebSocket, tahap alur kita)
 
-Mendalami famili 1,2,3,8,13,16; bukti/fase/Gate 8/packaging/
-`../report-writing/SKILL.md` tetap di tempatnya. **OWASP API Top 10 2023:**API1 BOLA
+Mendalami famili 1,2,3,8,13,16; bukti/fase/Gate 8/8X/9/10 dan packaging
+`../../report-writing/SKILL.md` tetap di tempatnya. **OWASP API Top 10 2023:**API1 BOLA
 §4.1 · API2 Broken Auth §4.4 · API3 BOPLA §4.3+4.5 · API4 Resource
 §4.9 · API5 BFLA §4.2 · API6 Business Flow §4.9 · API7 SSRF §4.11 ·
 API8 Misconfiguration §4.4+4.6 · API9 Inventory alur+§4.8 · API10
@@ -253,7 +252,7 @@ alasan tak diuji. **BOLA≠BFLA**(objek vs fungsi); **BOPLA dua arah**
 (baca+tulis berlebih satu keluarga); urutan Top 10 awareness, bukan
 frekuensi.
 
-**Alur:****A Rekon pasif**— dokumentasi dulu (parameter, method,
+**Alur: A. Rekon pasif**— dokumentasi dulu (parameter, method,
 rate limit, auth = data rekon), press all buttons akun uji lalu manual,
 mining spec (`/api`, `/swagger/index.html`, `/openapi.json`,
 `/swagger.json`, `/v3/api-docs`, strip base path, spec mentah≠UI),

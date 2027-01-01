@@ -1,5 +1,7 @@
 # Detail Kelas 13–14 — Federasi/Token & Recovery/Sesi/Transisi
 
+> Paket siap pakai: [WA-AUTH-01](metode-uji.md#routing-paket-ke-kelas)
+
 Katalog kelas 13–14 lengkap dengan jalur uji per tahap dan pola pertahanan.
 
 ---

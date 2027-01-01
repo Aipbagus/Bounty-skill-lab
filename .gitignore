@@ -18,3 +18,5 @@ findings/
 recon/
 riwayat/
 *.log
+__pycache__/
+*.py[cod]

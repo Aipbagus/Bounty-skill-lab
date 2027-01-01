@@ -8,7 +8,7 @@ time-box, catat, pindah.
 **Aturan berdiri — tiga lensa, loop persistensi, maksimasi celah
 :**setiap audit atas satu program
 dijalankan dengan seluruh tumpukan skill (skill ini, Katalog Bug
-lengkap, EchoTrace, modul adversarial, dan `../report-writing/SKILL.md`
+lengkap, EchoTrace, modul adversarial, dan `../../report-writing/SKILL.md`
 di hilir) dan **tiga pola pikir sekaligus atas program yang sama**:
 (1) **Hunter**— apa yang terbukti dan terbayar di venue ini:
 dampak terukur, kelas katalog, dinding dedup; (2) **Auditor**—
@@ -69,7 +69,7 @@ bergantung pada ingatan pembaca. Ringkasannya masuk dossier.
   tenant salah / peran salah × metode) — **IDOR/BOLA pertama**; lalu
   SSRF pada fetch-URL, logika & race pada alur uang/kuota, auth/OAuth/
   sesi, XSS, injeksi, file handling.
-- **Referensi Web2 (`../web-api-audit/SKILL.md` di paket `hunt` ini)**: checklist uji
+- **Referensi Web2 (`../../web-api-audit/SKILL.md` di paket `hunt` ini)**: checklist uji
   per famili untuk permukaan Web2 — BOLA/IDOR (kelas utama), mass
   assignment, JWT, OAuth/OIDC, SAML, reset sandi, sesi, GraphQL, race,
   logika bisnis, request smuggling, SSRF — masing-masing dengan loop
@@ -84,7 +84,7 @@ bergantung pada ingatan pembaca. Ringkasannya masuk dossier.
   async & finansial di famili logika bisnis, varian HTTP/2 di famili
   smuggling, dan modul kondisional terpicu arsitektur (SSTI, prototype
   pollution, injeksi NoSQL, konektor AI).
-- **Aplikasi (`../app-audit/SKILL.md` di folder skill ini)**: metodologi jalur
+- **Aplikasi (`../../app-audit/SKILL.md` di folder skill ini)**: metodologi jalur
   aplikasi  —
   intake artefak & provenance (SHA-256, tanda tangan, sumber resmi),
   peta permukaan per platform dengan prioritas Android + Electron di
@@ -444,9 +444,8 @@ sendiri: setiap hasilnya masuk Gerbang Validasi Validasi yang sama, dan
 **"ternyata bisa dipanggil" bukan temuan**— ia cakupan, catatan spek,
 atau lead, sampai invariant patah dengan angka terukur. Semua probing
 berjalan di fork lokal/fixture pada pin (standar Validasi), tidak pernah
-di jaringan publik. Pola di modul ini berstatus pola (Radar);
-sumber dan catatan risetnya:
-`~/workspace/research_notes/adversarial-layer-20261130/`.
+di jaringan publik. Pola di modul ini berstatus pola (Radar); verifikasi
+sumber primer dan tanggalnya harus dicatat dalam dossier hunt.
 
 1. **Ledger permukaan per jalur-masuk.**Di pin, susun ledger dari
    artefak build: ABI dan method identifiers (`forge inspect`),
@@ -638,7 +637,7 @@ Sumber, peringkat nilai-bukti: (1) advisori/tracker/PR fix resmi
 proyek (Gate 8 tetap otoritatif); (2) disclosure venue + putusan
 duplikat jurinya; (3) laporan firma audit + status remediasi;
 (4) laporan disclosed aggregator (bugbounty.wiki — korpus yang sama
-dengan gerbang ../report-writing/SKILL.md, tetapi ekstraksinya
+dengan gerbang ../../report-writing/SKILL.md, tetapi ekstraksinya
 *mekanisme*, bukan format); (5) fork/gist publik — belum
 terverifikasi menurut definisinya, dan PoC pihak ketiga **tidak
 pernah dijalankan tanpa inspeksi dulu**(aturan check-first berlaku
@@ -728,12 +727,12 @@ jadi referensi-saja; promosi ke pola terbukti tetap lewat Radar.
 ### Oracle canary per arena (Uji dalam) — satu alur
 
 Semua tambahan metode — pola firma audit, spesialisasi subbidang,
-workflow tool praktisi, oracle canary — masuk alur tahap alur kita yang
-sama dan, di lab, berkas kanonis arenanya (`methods/web3.py`,
-`webapi.py`, `infra.py`, `aplikasi.py`, `fitur_ai.py`,
-`laporan.py`; inti bersama `core.py`). Tidak ada berkas/seksi
-penggalian baru per ronde; tema baru ditambahkan sebagai subbagian
-di seksi ini dan metode baru ke berkas arena lab-nya.
+workflow tool praktisi, oracle canary — masuk ke alur tahap yang sama
+dan dokumentasi arena terkait di `skills/<arena>/references/`.
+Paket ini tidak menyertakan modul `methods/*.py`, `core.py`, atau
+runner eksekusi generik; jangan menganggap perintah runner di catatan
+lama sebagai perintah yang tersedia. Metode baru ditambahkan pada
+referensi kelas dan `metode-uji.md` arenanya.
 
 #### Varian tipis per arena
 
@@ -742,10 +741,10 @@ varian spesifik yang dilewatkan checklist generik, masing-masing
 dengan oracle biner atas canary sendiri, kontrol negatif, dan
 batas otorisasi yang sama (akun/data/kontrak canary sendiri,
 target yang dibuka untuk pengujian, berhenti pada bukti minimum).
-Di lab, metode ini dieksekusi atas bukti `kunci=nilai`
-(`runner.py run <ID>` tanpa input mencetak protokol + contoh
-bukti); vonis mesinnya adalah oracle, bukan temuan — kelas
-kehilangan dana tetap dinilai sebatas yang dibuktikan.
+Metode ini dicatat dengan bukti `kunci=nilai` pada worksheet canary
+arenanya; tidak ada runner generik dalam paket ini. Oracle adalah
+ukuran hasil, bukan vonis otomatis — kelas kehilangan dana tetap
+dinilai sebatas yang dibuktikan.
 
 - **Web/API :**ORM leaking — traversal relasi +
   operator sebagai oracle kolom tersembunyi (token reset/hash),

@@ -33,7 +33,7 @@ kode saja; penjelasan panjangnya di `references/`.
 | Keluaran berbahaya | references/keluaran.md |
 | RAG / agen / tool | references/rag-agen.md |
 
-| Butuh isian uji siap pakai | references/metode-uji.md — templat uji siap pakai |
+| Butuh paket uji siap pakai | references/metode-uji.md — paket AI-RAG/AGENT/OUT/PROMPT/ROOT |
 
 ## 3. Kode (dijalankan dari folder skill ini)
 

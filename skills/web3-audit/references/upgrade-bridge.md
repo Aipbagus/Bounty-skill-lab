@@ -1,6 +1,8 @@
 # Web3 detail — Upgrade/governance & bridge (kelas 7–8)
 
-Detail kelas 7–8 dari `../web3-audit/SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat target upgradeable/governance atau memverifikasi pesan lintas domain.
+> Paket: [W3-UPGRADE-01, W3-BRIDGE-01](metode-uji.md#routing-paket-ke-kelas)
+
+Detail kelas 7–8 dari `../SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat target upgradeable/governance atau memverifikasi pesan lintas domain.
 
 ### 7. Upgrade, inisialisasi & governance
 - **Permukaan:**governance/admin/upgrade.

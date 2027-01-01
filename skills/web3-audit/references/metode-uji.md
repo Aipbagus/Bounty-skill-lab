@@ -1,5 +1,34 @@
 # Metode Uji — web3-audit
 
+## Format paket uji
+
+Semua paket berjalan pada fork/testnet fixture dan akun canary sendiri.
+Suatu invariant diuji dengan satu mutasi state, satu kontrol, dan satu
+pengukuran saldo/akses/sekuensiality sebelum dan sesudah.
+
+| Kolom | Arti |
+|---|---|
+| `invariant` | akuntansi, akses, state, token, replay, atau bridge yang wajib |
+| `payload` | parameter/call/fixture/snapshot yang mengubah satu variabel |
+| `kontrol` | call normal atau mutasi yang seharusnya ditolak |
+| `oracle` | balance, role, nonce, revert, state, atau output canary |
+| `batas` | fork/testnet, token/canary sendiri, tanpa mainnet |
+
+## Routing paket ke kelas
+
+| ID | Kelas/invariant | Metode dan referensi | Paket |
+|---|---|---|---|
+| W3-ACC-01 | 1 — saldo/share/payout tidak berpindah ke pihak yang tidak berhak | `akuntansi-akses.md` | Accounting, rounding, share inflation |
+| W3-ACCESS-01 | 2 — role/allowlist/recipient hanya mengizinkan pemanggil sah | `akuntansi-akses.md` | Admin, caller, account binding |
+| W3-ORACLE-01 | 3 — oracle tidak diisi, dibaca, atau dipakai melampaui staleness/deviation | `oracle-state.md` | Stale, decimal, liquidation |
+| W3-STATE-01 | 4 — lifecycle/init/state hanya menerima transisi yang sah | `oracle-state.md` | Init, replay state, liveness |
+| W3-CALL-01 | 5 — call eksternal tidak mengubah urutan state atau trusted target | `interaksi-signature.md` | Reentrancy, CPI, callback |
+| W3-SIGN-01 | 6 — signature terikat signer, domain, nonce, chain, dan tujuan | `interaksi-signature.md` | Replay, Permit, EIP-712 |
+| W3-UPGRADE-01 | 7 — upgrade/init/governance menegakkan slot, proposer, dan authority | `upgrade-bridge.md` | Storage, governance, initializer |
+| W3-BRIDGE-01 | 8 — pesan lintas chain terikat chain, nonce, dan penerima yang benar | `upgrade-bridge.md` | Replay/verification/duplicate bridge |
+| W3-TOKEN-01 | 9 — transfer fee/rebasing/paused token tidak melanggar asumsi | `token-liveness.md` | Fee-on-transfer, rebasing, hook |
+| W3-LIVE-01 | 10 — dana tidak terkunci atau keluaran tidak menunggu kondisi tak sah | `token-liveness.md` | Freeze, withdrawal, liveness |
+
 ## Varian uji
 
 - **Partial-fill residual (1/9):**wrapper menarik penuh, router isi
@@ -40,7 +69,8 @@ token bridged diuji drift desimalnya, normalisasi pembulatan
 eksplisit. AMM/vault: akuntansi internal, ukur token yang
 benar-benar diterima, share math tidak bergantung balanceOf mentah
 sehingga donasi tidak menggeser harga share; swap wajib slippage
-dan deadline, oracle TWAP, admin dua langkah. Lab ...
+dan deadline, oracle TWAP, serta admin dua langkah. Uji dijalankan
+pada fork/testnet fixture dengan akun canary sendiri.
 
 
 ## Share inflation, domain, witness
@@ -151,7 +181,8 @@ bukan mainnet. Polanya sama: keadaan awal dicatat, satu variabel
 diubah, kontrol pasangan dijalankan, angka sebelum/sesudah ditulis.
 Nama fungsi diganti dengan fungsi target yang masuk scope.
 
-Kontrol akses — pemanggil tanpa peran harus ditolak:
+**W3-ACCESS-01 — pemanggil tanpa peran harus ditolak.**
+Kontrol akses:
 
 ```solidity
 function test_AksesTanpaPeran() public {
@@ -161,7 +192,8 @@ function test_AksesTanpaPeran() public {
 }
 ```
 
-Replay tanda tangan — payload sah yang sama tidak boleh jalan dua kali:
+**W3-SIGN-01 — replay tanda tangan dan nonce harus ditolak.**
+Payload sah yang sama tidak boleh jalan dua kali:
 
 ```solidity
 function test_Replay() public {
@@ -175,7 +207,8 @@ Varian: pengaju diganti akun canary lain; chainId fork diganti;
 satu parameter penerima/jumlah diubah tanpa tanda tangan ulang.
 Sinyal: salah satu varian tetap dieksekusi.
 
-Pembulatan — deposit lalu tarik kembali, kerugian tidak boleh
+**W3-ACC-01 — rounding dan withdraw tidak memindahkan kerugian ke protokol.**
+Deposit lalu tarik kembali, kerugian tidak boleh
 berpindah ke protokol:
 
 ```solidity
@@ -184,7 +217,8 @@ for (uint256 i = 0; i < jumlah.length; i++) {
     uint256 sebelum = token.balanceOf(canary);
     uint256 share = vault.deposit(jumlah[i], canary);
     vault.redeem(share, canary, canary);
-    assertLe(token.balanceOf(canary), sebelum);
+    uint256 sesudah = token.balanceOf(canary);
+    assertLe(sebelum - sesudah, 1);
 }
 ```
 
@@ -225,6 +259,97 @@ vm.prank(spenderCanary);
 token.transferFrom(canary, penerimaCanary, 30);
 assertEq(token.allowance(canary, spenderCanary), 70);
 ```
+
+**W3-ORACLE-01 — harga basi atau penyimpangan oracle ditolak.**
+
+```solidity
+uint256 harga = target.ambilHarga();
+vm.warp(block.timestamp + heartbeat + 1);
+vm.expectRevert();
+target.ambilHarga();
+```
+
+Kontrol: warp hanya ke dalam heartbeat dan varian harga normal.
+Sinyal: stale/heartbeat/price deviation tetap dipakai di kedua jalur.
+Jalankan hanya pada fork/testnet fixture.
+
+**W3-STATE-01 — lifecycle hanya menerima transisi yang sah.**
+
+```solidity
+vm.expectRevert();
+target.lanjutkanDariSelesaiKeAktif(); // ganti dengan method target
+target.pause();
+vm.expectRevert();
+target.withdraw(jumlahCanary);
+```
+
+Kontrol: urutan awal → aktif → selesai yang sah. Sinyal: transisi mundur,
+lompat, atau aksi nilai tetap jalan saat pause.
+
+**W3-CALL-01 — callback/call eksternal tidak mengubah urutan state.**
+
+```solidity
+vm.prank(pemanggilCanary);
+vm.expectRevert();
+target.withdrawDiDalamCallback(); // varian reentrancy/CPI canary
+assertEq(token.balanceOf(target), saldoBefore);
+```
+
+Kontrol: pemanggil normal yang tidak masuk callback. Sinyal: saldo kedua
+kedua dapat ditarik atau state berubah sesudah callback.
+
+**W3-UPGRADE-01 — upgrade mempertahankan slot dan otoritas.**
+
+```text
+1. rekam storage layout lama
+2. pasang implementasi baru canary
+3. bandingkan slot owner/admin/config/paused
+4. coba panggil initializer kedua kali
+```
+
+Kontrol: upgrade oleh role sah dengan layout identik. Sinyal: slot
+bergeser makna atau initializer mengganti state. Jalankan fixture fork
+tanpa mengambil mainnet.
+
+**W3-BRIDGE-01 — pesan lintas chain tidak dapat diputar atau dilintaskan.**
+
+```text
+sourceChain=CANARY-1
+targetChain=CANARY-2
+nonce=7
+receiver=<alamat-canary>
+payload=CANARY-7f3a
+```
+
+Kontrol: satu nonce diproses satu kali. Uji: kirim byte/paylod persis
+sama ke target kedua. Sinyal: efek kedua lolos atau pesan chain lain
+diterima. Gunakan relayer/token/bridge fixture canary.
+
+**W3-TOKEN-01 — asumsi token fee/rebase/hook tetap setia.**
+
+```solidity
+uint256 sebelum = target.totalAssets();
+target.depositTokenFeeCanary(jumlah);
+target.withdraw(jumlah, canary, canary);
+assertEq(target.totalAssets(), sebelum);
+```
+
+Kontrol: token standar tanpa fee/rebase/hook. Sinyal: selisih mint/share
+atau rebase mengubah posisi canary di luar perhitungan.
+
+**W3-LIVE-01 — dana hanya tertahan oleh kondisi yang sah.**
+
+```solidity
+target.deposit(jumlahCanary);
+vm.expectRevert();
+target.withdrawSaatCooldownAktif(jumlahCanary);
+vm.warp(block.timestamp + cooldown);
+uint256 hasil = target.withdraw(jumlahCanary);
+assertGt(hasil, 0);
+```
+
+Kontrol: kondisi cooldown tanpa dana canary dan withdrawal normal.
+Sinyal: dana terkunci permanen atau waktu/cooldown dilompati.
 
 Reentrancy — penerima canary mencoba masuk lagi sekali, saldo akhir
 tidak boleh melebihi haknya:

@@ -1,5 +1,30 @@
 # Metode Uji — infra-audit
 
+## Format paket uji
+
+Setiap paket uji dibatasi pada domain/repo/cluster/objek canary milik
+sendiri. Hasil tool atau konfigurasi saja adalah lead; terbukti hanya bila
+dampak terukur dan kontrol negatif bersih.
+
+| Kolom | Arti |
+|---|---|
+| `invariant` | aturan edge, cache, DNS, CI/CD, atau resource yang wajib |
+| `payload` | header, record, workflow, atau fixture canary minimal |
+| `kontrol` | request/build/resource bersih pada jalur yang sama |
+| `oracle` | state, cache, log, admission, atau artefak canary yang berubah |
+| `batas` | host/repo/cluster sendiri, scope tertulis, dan permintaan minimal |
+
+## Routing paket ke kelas
+
+| ID | Kelas/invariant | Metode dan referensi | Paket |
+|---|---|---|---|
+| INFRA-PARSER-01 | 24 — lapisan parser/edge membuat keputusan konsisten | `edge-cache.md` | Smuggling, HTTP/3, QPACK, desync |
+| INFRA-CACHE-01 | 25 — cache terikat pada pemohon/header/vhost yang berpengaruh | `edge-cache.md` | Poisoning, self-poison, cache key |
+| INFRA-ASSET-01 | 26 — aset/secret tidak mengekspos data lintas runner atau tenant | `aset-dns.md` | Secret, config, bukti ekspor canary |
+| INFRA-DNS-01 | 27 — DNS hanya menunjuk aset yang terklain dan dikendalikan | `aset-dns.md` | Dangling CNAME/A, wildcard, cookie parent |
+| INFRA-CICD-01 | 28 — workflow/cache tidak menjalankan konteks atau rahasia yang tidak sah | `cicd-dos.md` | PR context, cache cross-ref, OIDC subject |
+| INFRA-DOS-01 | 29 — satu input kecil tidak menghabiskan/menahan resource bersama | `cicd-dos.md` | Amplifikasi, parser, timeout, resource cap |
+
 ## Varian uji
 
 - **Cache input tak terkunci & Host-ignoring key (kelas 25):**
@@ -55,15 +80,12 @@ tuple, FFI parser fuzz/cursor concordance. Lab ,
 
 ## Traffic, scope, dan audit log
 
-Audit per modul: impor traffic HAR/Burp teredaksi ->
-template endpoint + petunjuk parameter, antrean draf terkunci host
-(header kredensial hanya boleh dihapus, operator yang mengirim)
-..; tambang secrets/endpoint JS keluaran teredaksi, fase
-scan aktif cek scope ulang, konfigurasi berlapis + workspace
-dedupe/atomik/join aman ..; approval fingerprint persis +
-engagement allow/deny/max_risk, audit append-only tanpa rahasia,
-rencana uji confirm/refute berbukti ..; kirim cloud
-approval hash teks persis .
+Analisis traffic HAR/Burp yang sudah disunting untuk membuat inventaris
+endpoint dan petunjuk parameter. Jangan menyimpan kredensial pada antrean
+permintaan atau log; operator meninjau host dan mengirim permintaan secara
+manual setelah scope dicek ulang. Deduplikasi workspace dan rencana
+confirm/refute harus menyimpan artefak tanpa rahasia. Aksi cloud hanya
+dijalankan setelah approval operator atas teks perintah yang persis.
 
 
 ## Konfigurasi agen dan supply-chain skill
@@ -73,7 +95,8 @@ adalah artefak supply-chain yang ditinjau dan di-pin sebelum
 dipasang, tidak pernah dari unggahan ulang tak resmi. Peta
 trifecta mematikan per alur agen (data privat + konten tak
 tepercaya + kanal keluar dalam satu runtime) dan putus satu
-kakinya. Lab ...
+kakinya. Buat peta dari fixture lokal; jangan menghubungkan data
+privat nyata ke kanal egress saat uji.
 
 
 ## CI cache lintas ref
@@ -107,8 +130,9 @@ Hasil mentah = lead; vonis dari verifikasi kepemilikan/scope, bukan output tool.
   rate policy. Kontrol: port tertutup diam, host canary dikenal.
 - **dnsx **resolusi massal, dangling record, wildcard.
   Kontrol: nama mustahil NXDOMAIN, wildcard sama untuk label acak.
-- Jalankan lewat `runner.py tool-rencana <tool> kunci=nilai` sesudah
-  scope tertulis; hasil mentah = lead, bukan temuan.
+- Tidak ada runner tool dalam paket ini. Jalankan tool secara manual
+  hanya setelah scope dan aturan otomasi program diperiksa; output
+  mentah tetap lead, bukan temuan.
 
 
 ## Templat uji siap pakai
@@ -117,7 +141,8 @@ Bukti dibuat di repo/domain canary sendiri. Penanda unik tiap
 putaran, misalnya `CANARY-7f3a`. Konfigurasi yang terbaca saja
 adalah lead; terbukti perlu dampak terukur di canary + kontrol.
 
-Injeksi konteks workflow — judul/isi dari luar tidak boleh jadi
+**INFRA-CICD-01 — konteks workflow tidak menjadi perintah shell.**
+Judul/isi dari luar tidak boleh jadi
 perintah. Di repo canary sendiri, buat workflow yang meniru pola
 target, lalu buka PR berjudul penanda:
 
@@ -137,7 +162,8 @@ Sinyal: penanda tercetak sebagai hasil perintah, bukan sebagai
 teks judul. Kontrol: judul teks biasa tercetak apa adanya.
 Jangan pernah membuka PR uji seperti ini ke repo orang lain.
 
-`pull_request_target` — periksa pasangan berbahaya ini di berkas
+**INFRA-CICD-01 — `pull_request_target` tidak menggabungkan checkout PR dengan rahasia.**
+Periksa pasangan berbahaya ini di berkas
 workflow target (baca saja):
 
 ```bash
@@ -148,7 +174,8 @@ grep -n "actions/checkout" -A3 .github/workflows/*.yml
 Sinyal lead: trigger itu + checkout kode kepala PR + rahasia
 tersedia. Buktinya tetap di repo canary yang meniru polanya.
 
-DNS menggantung — nama canary yang menunjuk layanan yang sudah
+**INFRA-DNS-01 — DNS canary tidak menunjuk layanan yang belum dikendalikan.**
+Nama canary yang menunjuk layanan yang sudah
 tidak diklaim:
 
 ```bash
@@ -161,7 +188,8 @@ menunjuk layanan pihak ketiga yang bisa diklaim ulang. Jangan
 mengklaim aset program; catat dan laporkan, klaim hanya atas
 domain canary sendiri untuk membuktikan mekanismenya.
 
-Cache — header penanda tidak boleh tersimpan untuk pengunjung lain:
+**INFRA-CACHE-01 — header penanda tidak tersimpan lintas pemohon.**
+Header penanda tidak boleh tersimpan untuk pengunjung lain:
 
 ```bash
 curl -s -H "X-Canary: CANARY-7f3a" "https://<host>/halaman?cb=CANARY-7f3a"
@@ -172,8 +200,10 @@ Sinyal: respons kedua membawa penanda padahal tidak mengirimnya.
 Kontrol: parameter `cb` unik lain bersih. Hanya halaman canary/
 publik yang memang in-scope, jumlah permintaan kecil.
 
-OIDC — klaim subjek token CI harus terikat repo+ref yang benar.
-Di repo canary, cetak klaim (bukan tokennya):
+**INFRA-CICD-01 — klaim OIDC terikat repo/ref dan audience yang benar.**
+Klaim subjek token CI harus terikat repo+ref yang benar.
+Di repo canary, minta token OIDC bertujuan canary lalu tampilkan
+hanya klaim yang relevan dengan nama, tanpa mencetak token atau secret:
 
 ```yaml
 permissions:
@@ -181,6 +211,53 @@ permissions:
 steps:
   - run: echo "subjek harus repo+ref canary ini saja"
 ```
+
+**INFRA-PARSER-01 — lapisan edge dan backend membentuk keputusan yang sama.**
+Gunakan proxy/backend canary lokal dan satu permintaan per varian:
+
+```text
+Header tunggal:
+X-Canary: CANARY-7f3a
+
+Header duplikat:
+X-Canary: CANARY-7f3a
+X-Canary: CANARY-SALAH
+
+Kata kunci:
+Transfer-Encoding: chunked
+Transfer-Encoding:
+```
+
+Kontrol: header tunggal kanonis menghasilkan keputusan sama pada
+edge dan backend. Sinyal: edge mengizinkan nilainya sedangkan backend
+mengambil nilai lain yang mengubah state canary. Berhenti sesudah satu
+pasangan; jangan desync antrean pihak lain.
+
+**INFRA-ASSET-01 — konfigurasi dan artefak canary tidak membocorkan lintas tenant.**
+Di repo/host/secret fixture milik sendiri, sisipkan penanda inert:
+
+```text
+CANARY_SECRET_7f3a=CANARY-7f3a
+CANARY_EXPORT=owner-canary/ref-canary
+```
+
+Kontrol: build/tenant canary kedua tidak menerima penanda. Sinyal:
+secret, log, atau artefak canary muncul pada tenant/runner lain.
+Jangan menambah, membaca, atau mengekspor secret target nyata.
+
+**INFRA-DOS-01 — satu input canary tidak menghabiskan resource bersama.**
+Gunakan fixture lokal dengan timeout dan ukuran yang sudah dibatasi:
+
+```text
+input-regex: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!" untuk pola "(a+)+$"
+payload-size: 64 bytes
+complexity: satu array/one-off loop
+timeout: 2 detik
+```
+
+Kontrol: teks normal dengan ukuran sama selesai di bawah timeout.
+Sinyal: proses canary menembus timeout atau lonjakan CPU/memori
+terukur. Jangan banjir endpoint atau ulangi ketika dampak non-canary.
 
 Sinyal: peran cloud menerima subjek dari repo/ref lain. Buktikan
 dengan repo canary kedua milik sendiri, bukan repo program.

@@ -1,6 +1,6 @@
 # Detail Famili 1–7 — Otorisasi & Identitas
 
-Checklist famili referensi Web2: BOLA, mass assignment, JWT, OAuth/OIDC, SAML, reset, sesi. Dibuka dari `../web-api-audit/SKILL.md` saat menguji famili tersebut; di bawah ini asal pola, playbook lima bagian, dan standar bukti seragam versi penuh (ringkasannya di berkas utama).
+Checklist famili referensi Web2: BOLA, mass assignment, JWT, OAuth/OIDC, SAML, reset, sesi. Dibuka dari `../SKILL.md` saat menguji famili tersebut; di bawah ini asal pola, playbook lima bagian, dan standar bukti seragam versi penuh (ringkasannya di berkas utama).
 
 ---
 
@@ -12,11 +12,9 @@ kita; tidak ada kode atau file dari paket itu yang diambil atau
 dijalankan.
 
 Perluasan (famili 13–18, perluasan famili 10–11, dan modul
-kondisional di akhir): disusun dari analisis API berbayar atas gap
-referensi ini, diverifikasi silang ke OWASP WSTG (CC-BY-SA-4.0) dan logika
-deteksi PayloadsAllTheThings — pola saja, ditulis ulang dalam format
-kita; tidak ada teks atau payload yang disalin. Catatan riset:
-`~/workspace/research_notes/web2-app-ideation-20261130/`.
+kondisional di akhir): disusun dari analisis gap referensi dan diverifikasi
+silang ke OWASP WSTG (CC-BY-SA-4.0) serta logika deteksi umum; pola
+ditulis ulang dalam format kita.
 
 Referensi ini dipakai di **Uji dalam**untuk target Web2: jalur web HackerOne,
 aset web di program mana pun, dan permukaan web pendamping target Web3.

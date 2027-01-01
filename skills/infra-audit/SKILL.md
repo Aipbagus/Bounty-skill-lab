@@ -33,7 +33,7 @@ kode saja; penjelasan panjangnya di `references/`.
 | CI/CD | references/cicd-dos.md |
 | Edge / cache | references/edge-cache.md |
 
-| Butuh isian uji siap pakai | references/metode-uji.md — templat uji siap pakai |
+| Butuh paket uji siap pakai | references/metode-uji.md — paket INFRA-PARSER/CACHE/ASSET/DNS/CICD/DOS |
 
 ## 3. Kode (dijalankan dari folder skill ini)
 

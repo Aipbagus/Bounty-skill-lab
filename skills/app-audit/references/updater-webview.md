@@ -1,6 +1,8 @@
 # Detail Aplikasi — Updater/Installer & WebView (kelas 34–35)
 
-Cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap, dan pola pertahanan sudut auditor untuk kelas 34 (updater & installer) dan 35 (kepercayaan WebView & konten tertanam). Inti kelas ada di `../app-audit/SKILL.md`.
+> Paket: [APP-UPD-01, APP-WEB-01](metode-uji.md#routing-paket-ke-kelas)
+
+Cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap, dan pola pertahanan sudut auditor untuk kelas 34 (updater & installer) dan 35 (kepercayaan WebView & konten tertanam). Inti kelas ada di `../SKILL.md`.
 
 ## 34. Updater & installer
 

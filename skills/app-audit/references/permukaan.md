@@ -2,15 +2,15 @@
 
 Metodologi + katalog kelas aplikasi di **Uji dalam**: Android/iOS,
 Electron, desktop native, ekstensi browser, wallet. Sisi klien di
-sini; API backend di `../web-api-audit/SKILL.md` via inventaris backend/paritas
+sini; API backend di `../../web-api-audit/SKILL.md` via inventaris backend/paritas
 dan famili 13/16 referensi Web2.
 
 Research-first, pola ditulis ulang (tanpa menyalin teks/payload/
 kode) dari OWASP MASTG (CC-BY-SA-4.0), skill `mastg`
 ChiChou/grapefruit (MIT), Doyensec Electron Checklist, dan
 kerangka wallet CertiK, dilengkapi rancangan alur analisis API
-berbayar. Riset:
-`~/workspace/research_notes/web2-app-ideation-20261130/`.
+berbayar. Klaim dan prosedur harus diverifikasi terhadap dokumentasi
+primer sebelum dipakai pada target.
 
 Prioritas di Linux: **Android dan Electron dulu**. iOS/desktop
 native dipetakan, tetapi review artefak di Linux bukan konfirmasi
@@ -19,7 +19,7 @@ laporan, median $1.500, top $14k; memory corruption 25.250, median
 $4.000, top $250k. Playbook lima bagian: loop inti, permukaan,
 cek cepat, sering terlewat, routing (pola Cybermes, Apache-2.0).
 Semua pola **pola**
-sampai gerbang promosi Radar `../hunt-methodology/SKILL.md` terpenuhi.
+sampai gerbang promosi Radar `../../hunt-methodology/SKILL.md` terpenuhi.
 
 
 ## Standar bukti
@@ -47,7 +47,7 @@ sampai gerbang promosi Radar `../hunt-methodology/SKILL.md` terpenuhi.
   melarangnya — sebagian program melarang modifikasi biner, baca di
   Scope. Aplikasi tanpa program bounty: tanpa izin tertulis,
   riset pasif publik saja (kasus Tangent).
-- **Impacts in Scope dan Gate 8/9/10 berlaku:**tanpa baris impact
+- **Impacts in Scope dan Gate 8/8X/9/10 berlaku:**tanpa baris impact
   yang membayar = lead; tracker/deprecation/versi beredar dicek
   sebelum paket disusun.
 
@@ -63,7 +63,7 @@ perilaku di perangkat — catat formatnya agar tahap 5
 mengumpulkannya sejak awal). Wallet: hanya key/dana uji yang bisa
 dibuang, tidak pernah key berisi dana nyata, tidak pernah materi
 pemulihan dalam bukti. *Routing:* scope terkunci → intake; web
-pendamping → `../web-api-audit/SKILL.md`.
+pendamping → `../../web-api-audit/SKILL.md`.
 
 **2. Intake & provenance.**Catat platform, versi/build, ID
 paket/bundle, sumber perolehan (tautan resmi program/store/rilis
@@ -94,7 +94,8 @@ berhenti.
   tangan. Di Linux `plistlib`/`llvm-objdump`; bukti runtime butuh
   iPhone nyata (Mac+Xcode untuk simulator), statis-only dilabeli
   begitu.
-- **Electron:****XSS biasa berdampak RCE**— periksa jembatannya
+- **Electron: XSS dapat berdampak pada proses native**— periksa jembatan
+  preload/IPC, konfigurasi renderer, asal konten, dan validasi pemanggil.
   dulu (Doyensec): inventaris `contextBridge`/kanal IPC dan titik
   validasi pengirim/frame/argumen; konten remote & integrasi
   (`openExternal`, protokol kustom, unduhan, akses file);
@@ -128,7 +129,7 @@ berhenti.
   Tool: DevTools ekstensi, tool platform, Anvil + key buang.
 
 *Routing:* terpetakan → register; backend terlihat → inventaris
-backend + `../web-api-audit/SKILL.md`.
+backend + `../../web-api-audit/SKILL.md`.
 
 **4. Register komponen statis**— register, bukan daftar temuan.
 Satu baris per komponen: lokasi → **input → pemanggil → penegak
@@ -171,14 +172,14 @@ server. Tiga rangkai tersering membayar: token aplikasi diterima
 web tanpa cek audience; operasi disembunyikan UI web diterima API
 klien aplikasi; otorisasi ditegakkan di klien sehingga request
 mentah lolos dari konteks mana pun. *Routing:* delta paritas →
-famili Web2 1/13; API murni → `../web-api-audit/SKILL.md`.
+famili Web2 1/13; API murni → `../../web-api-audit/SKILL.md`.
 
 **7. Kualifikasi & serah-terima.**Kandidat keluar dengan enam hal:
 prinsipal terdampak, aset dilindungi, kontrol yang gagal (+ di
 komponen mana seharusnya), konsekuensi teramati, tingkat bukti,
-status pembersihan. Lalu gerbang Validasi (Gate 8/9/10; kelas
+status pembersihan. Lalu gerbang Validasi (Gate 8/8X/9/10; kelas
 kehilangan dana — biasanya tidak langsung/tidak ada, apa adanya),
-format Laporan via `../report-writing/SKILL.md`, kirim oleh operator sendiri Tutup ronde.
+format Laporan via `../../report-writing/SKILL.md`, kirim oleh operator sendiri Tutup ronde.
 Statis-saja ditahan sebagai lead + catatan konfirmasi pemilik apa
 yang menaikkannya. **Akuntansi ber-ID (MASTG v2):**kontrol (MASVS)
 → kelemahan (MASWE/kelas 30–35) → tes (MASTG); cakupan dari ID tes

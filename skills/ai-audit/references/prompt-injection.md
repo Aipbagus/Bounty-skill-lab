@@ -1,5 +1,7 @@
 # Prompt injection — instruksi tanam mengambil alih aplikasi AI
 
+> Paket: [AI-PROMPT-01](metode-uji.md#routing-paket-ke-kelas)
+
 ### 40. Prompt injection — instruksi tanam mengambil alih aplikasi AI
 
 - **Bentuk umum:**teks yang dikendalikan penyerang — diketik

@@ -34,7 +34,7 @@ kode saja; penjelasan panjangnya di `references/`.
 | Updater / WebView | references/updater-webview.md |
 | Wallet native | references/wallet-native.md |
 
-| Butuh isian uji siap pakai | references/metode-uji.md — templat uji siap pakai |
+| Butuh paket uji siap pakai | references/metode-uji.md — paket APP-IPC/STOR/WALLET/NATIVE/UPD/WEB |
 
 ## 3. Kode (dijalankan dari folder skill ini)
 

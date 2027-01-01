@@ -3,11 +3,11 @@
 
 ---
 
-<!-- sumber: skills/hunt/references/metode-inti.md -->
+<!-- Referensi metodologi inti untuk repo skill ini. -->
 # Metode Inti — Cara Kerja Bounty Hunter (Berlaku di Platform Mana Pun)
 
-Inti yang tidak terikat platform, disuling dari skill make.fun
-(`skills/competitions/make_fun_entries/../hunt-methodology/SKILL.md`) dan dari playbook bug bounty hunter ternama
+Inti yang tidak terikat platform, disuling dari metodologi repo ini
+(`../SKILL.md`) dan praktik umum bug bounty
 (HackerOne, Bugcrowd, Intigriti, Immunefi, kontes audit, VRP Google/Meta).
 Playbook tiap platform tinggal mengganti mekanik pengiriman & penilaiannya;
 metode di bawah ini tetap sama.
@@ -104,12 +104,10 @@ sementara bukan hasil final; fase final menilai ulang dari nol.
 
 ## Catatan pola
 
-Pola-pola dari proyek yang dicek & dikatalogkan di repo ini — daftar fitur
-sebelum membangun, trajectory sebagai artefak, review berlapis banyak lensa,
-status working/blocked/idle per pekerjaan, graf konsep EXTRACTED vs INFERRED,
-loop snapshot–aksi–verifikasi, mini-ontologi metrik sebelum memodelkan, dan
-urutan ide → backtest → cek risiko → deploy — dirinci di `../hunt-methodology/SKILL.md`
-(playbook make.fun) dan dikatalogkan di `knowledge/sumber-eksternal.md`.
+Praktik lintas proyek yang relevan untuk audit: tetapkan daftar fitur
+sebelum pengujian, simpan trajectory sebagai artefak, lakukan review dari
+beberapa lensa, catat status working/blocked/idle, pisahkan fakta yang
+diamati dari inferensi, dan gunakan loop snapshot–aksi–verifikasi.
 
 ## METODE INTI PRO — deviasi-spek (mesin utama Web3 & kontes)
 

@@ -2,7 +2,7 @@
 
 ## Laporan — Standar laporan (format firma)
 
-**Gerbang riset format (wajib sebelum draf pertama, untuk SEMUA jenis laporan — Web3, Web2, aplikasi, dan lainnya):**jalankan skill `../report-writing/SKILL.md` —
+**Gerbang riset format (wajib sebelum draf pertama, untuk SEMUA jenis laporan — Web3, Web2, aplikasi, dan lainnya):**jalankan skill `../SKILL.md` —
 riset dulu alur pelaporan venue itu sendiri (field form, urutannya,
 template resmi, panduan isi program), lalu cari laporan disclosed
 serupa yang TERBUKTI DITERIMA (disclosed + paid) di bugbounty.wiki
@@ -35,11 +35,11 @@ triager memercayai bagian yang terbukti → **Rekomendasi**: perbaikan
 gaya-diff yang sesuai filosofi desain protokol (fix yang melawan desain
 menurunkan nilai temuan). Isi rekomendasi diambil dari bidang
 **"Pola pertahanan (sudut auditor)"**kelas terkait di Katalog Bug
-(`~/workspace/references/katalog.md + berkas arena`): kontrol pencegahan konkret kelas itu,
+(`skills/hunt-methodology/references/katalog.md` + berkas arena): kontrol pencegahan konkret kelas itu,
 ditulis sebagai pernyataan auditor — kontrol mana yang dibuktikan
 ada dan mana yang tidak ada di target — bukan tempelan generik
 halaman CWE yang tidak menyentuh kode target (ciri spam/AI yang
-dicatat skill `../report-writing/SKILL.md`). Metadata laporan juga mencatat: CWE persis,
+dicatat skill `../SKILL.md`). Metadata laporan juga mencatat: CWE persis,
 privilese yang dibutuhkan dalam satu baris, dan status cek duplikat
 (sudah/belum + di mana dicek).
 

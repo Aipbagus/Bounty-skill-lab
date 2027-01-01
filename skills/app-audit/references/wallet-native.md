@@ -1,6 +1,8 @@
 # Detail Aplikasi — Intent Wallet & Memory Safety (kelas 32–33)
 
-Cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap, dan pola pertahanan sudut auditor untuk kelas 32 (integritas intent wallet) dan 33 (memory safety native). Inti kelas ada di `../app-audit/SKILL.md`.
+> Paket: [APP-WALLET-01, APP-NATIVE-01](metode-uji.md#routing-paket-ke-kelas)
+
+Cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap, dan pola pertahanan sudut auditor untuk kelas 32 (integritas intent wallet) dan 33 (memory safety native). Inti kelas ada di `../SKILL.md`.
 
 ## 32. Integritas intent wallet
 

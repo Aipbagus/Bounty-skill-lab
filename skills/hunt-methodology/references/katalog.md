@@ -1,11 +1,11 @@
 # Katalog Kelas Bug — indeks
 
-Kelas per arena hidup di berkas arenanya: ../web3-audit/SKILL.md, ../web-api-audit/SKILL.md, ../infra-audit/SKILL.md, ../app-audit/SKILL.md, ../ai-audit/SKILL.md, ../report-writing/SKILL.md.
+Kelas per arena hidup di berkas arenanya: ../../web3-audit/SKILL.md, ../../web-api-audit/SKILL.md, ../../infra-audit/SKILL.md, ../../app-audit/SKILL.md, ../../ai-audit/SKILL.md, ../../report-writing/SKILL.md.
 
 
 ---
 
-<!-- sumber: skills/hunt/ (references/katalog.md + berkas arena)README.md -->
+<!-- Indeks kelas repo ini; rincian uji berada pada referensi arena. -->
 # Katalog Bug — Acuan Utama Hunt per Kategori, Permukaan, dan Kelas
 
 Katalog ini memetakan bug yang biasa ditemukan di program bug bounty
@@ -20,7 +20,8 @@ Dibangun 4 Des 2026 dari tiga sumber: (1) korpus **bugbounty.wiki**
 dan bounty tertinggi per kelas — angka per 4 Des 2026), (2) ideasi
 API berbayar (GPT-6.2-Sol) untuk taksonomi dan anatomi laporan, dan
 (3) pengalaman hunt kami sendiri (hunt-methodology + referensi Web2 dan
-Aplikasi). Catatan riset: `~/workspace/research_notes/katalog-bug-20261204/`.
+Aplikasi). Angka dan klaim korpus perlu diverifikasi ulang terhadap sumber
+primer sebelum dipakai sebagai dasar keputusan.
 
 ## Cara memakai katalog ini (aturan pakai)
 
@@ -63,7 +64,7 @@ Aplikasi). Catatan riset: `~/workspace/research_notes/katalog-bug-20261204/`.
 Setiap entri kelas di berkas 01–05 memuat, selain bentuk umum,
 severity, dan bukti minimum: **alur uji**(langkah kerja per kelas),
 **tool**(dari toolchain yang benar-benar terpasang — lihat daftar
-di ../hunt-methodology/SKILL.md `hunt`), dan **contoh nyata**dari laporan
+di ../SKILL.md `hunt`), dan **contoh nyata**dari laporan
 disclosed bugbounty.wiki (halaman kelas dibaca 4 Des 2026;
 pengembangan katalog pada tanggal yang sama menambah kelas 39
 prototype pollution sebagai entri tersendiri, memisah 21A
@@ -130,20 +131,19 @@ Finance ±$630 rb, Redacted Cartel $560 rb, 88mph $42 rb).
 
 | Berkas | Isi |
 |---|---|
-| `01-web3-kontrak.md` | Web3: kontrak/program inti (EVM + Solana), komposisi protokol & oracle, governance/upgrade, bridge, layanan off-chain protokol |
-| `02-../web-api-audit/SKILL.md` | Web & API: identitas/federasi/sesi, API & backend (REST/GraphQL/RPC/WebSocket/webhook/worker), frontend & batas kepercayaan browser |
-| `03-edge-domain-../infra-audit/SKILL.md` | Edge/proxy/cache, domain/DNS/cloud & aset eksternal, CI/CD & rantai pasok |
-| `04-../app-audit/SKILL.md` | Aplikasi: Android/iOS, desktop native & Electron, ekstensi browser, wallet & klien signing |
-| `05-fitur-../ai-audit/SKILL.md` | Fitur AI/LLM: otorisasi retrieval & tindakan agen, isolasi tenant, kebocoran data |
-| `06-format-../report-writing/SKILL.md` | Anatomi laporan yang kuat, penyesuaian per venue, template Bahasa Indonesia + Inggris, 5 penyebab downgrade/penutupan |
+| [`../../web3-audit/SKILL.md`](../../web3-audit/SKILL.md) | Web3: kontrak/program inti (EVM + Solana), komposisi protokol & oracle, governance/upgrade, bridge, layanan off-chain protokol |
+| [`../../web-api-audit/SKILL.md`](../../web-api-audit/SKILL.md) | Web & API: identitas/federasi/sesi, API & backend (REST/GraphQL/RPC/WebSocket/webhook/worker), frontend & batas kepercayaan browser |
+| [`../../infra-audit/SKILL.md`](../../infra-audit/SKILL.md) | Edge/proxy/cache, domain/DNS/cloud & aset eksternal, CI/CD & rantai pasok |
+| [`../../app-audit/SKILL.md`](../../app-audit/SKILL.md) | Aplikasi: Android/iOS, desktop native & Electron, ekstensi browser, wallet & klien signing |
+| [`../../ai-audit/SKILL.md`](../../ai-audit/SKILL.md) | Fitur AI/LLM: otorisasi retrieval & tindakan agen, isolasi tenant, kebocoran data |
+| [`../../report-writing/SKILL.md`](../../report-writing/SKILL.md) | Anatomi laporan yang kuat, penyesuaian per venue, template Bahasa Indonesia + Inggris, 5 penyebab downgrade/penutupan |
 
-Pasangan di repo ini: metode hunt lengkap ada di `skills/hunt/`
-(skill utama + `../web-api-audit/SKILL.md` 18 famili + `../app-audit/SKILL.md`); riset
-format per venue ada di skill `../report-writing/SKILL.md`
-(`skills/hunt/ (../report-writing/SKILL.md)`); radar program di skill
-`../program-radar/SKILL.md` (`skills/hunt/ (../program-radar/SKILL.md)`). Katalog ini adalah
+Pasangan di repo ini: metode hunt lengkap ada di
+`../SKILL.md` (skill utama + 18 famili Web/API + detail aplikasi);
+riset format per venue ada di `../../report-writing/SKILL.md`;
+radar program ada di `../../program-radar/SKILL.md`. Katalog ini adalah
 **indeks kelasnya**— checklist uji per famili tetap di referensi,
-katalog menunjuk ke sana. Skill `hunt` merujuk katalog ini
+katalog menunjuk ke sana. Skill `hunt-methodology` merujuk katalog ini
 secara eksplisit sebagai indeks kelas resmi di **Scope**
 (penyusunan daftar hipotesis: pilih 5–8 kelas, catat nomor kelas +
 status per hipotesis) dan **Uji dalam**(pemilihan hipotesis, putaran
@@ -237,4 +237,4 @@ dampak itu:
   kelasnya, apa yang dicoba hunter, dan laporan aslinya. Jadikan
   bahan belajar ahli sebelum menguji kelas itu di target baru — pola yang
   terbukti, bukan untuk menyalin laporan orang (lihat aturan
-  anti-plagiarisme di skill `../report-writing/SKILL.md`).
+  anti-plagiarisme di skill `../../report-writing/SKILL.md`).

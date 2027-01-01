@@ -33,7 +33,7 @@ yang ditolak — setelan bawaannya). [RISET-4 §6]
 ## 6. Standar bukti — dirujuk, tidak ditulis ulang
 
 Standar yang mengikat adalah **"Standar bukti seragam" di
-`~/workspace/custom-skills/hunt/../web-api-audit/SKILL.md`**(impacts-in-scope dicek sebelum kandidat
+`../SKILL.md`**(impacts-in-scope dicek sebelum kandidat
 dinilai; hanya akun sendiri + data canary; disiplin manual bila
 program melarang otomasi; Gate 8; bukti aftermath untuk temuan
 berbasis mutasi; tiga keluaran wajib per kandidat: tingkat validasi,

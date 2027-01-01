@@ -1,6 +1,8 @@
 # Web3 detail — Interaksi eksternal & signature (kelas 5–6)
 
-Detail kelas 5–6 dari `../web3-audit/SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat ada callback/hook/CPI/multicall atau otorisasi bertanda tangan/permit.
+> Paket: [W3-CALL-01, W3-SIGN-01](metode-uji.md#routing-paket-ke-kelas)
+
+Detail kelas 5–6 dari `../SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat ada callback/hook/CPI/multicall atau otorisasi bertanda tangan/permit.
 
 ### 5. Interaksi eksternal, reentrancy & CPI trust
 - **Permukaan:**kontrak/program.

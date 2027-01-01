@@ -1,6 +1,8 @@
 # Web3 detail — Oracle & siklus hidup state (kelas 3–4)
 
-Detail kelas 3–4 dari `../web3-audit/SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat target membaca harga/likuidasi atau punya mesin state/klaim/settlement.
+> Paket: [W3-ORACLE-01, W3-STATE-01](metode-uji.md#routing-paket-ke-kelas)
+
+Detail kelas 3–4 dari `../SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat target membaca harga/likuidasi atau punya mesin state/klaim/settlement.
 
 ### 3. Oracle, pricing & likuidasi
 - **Permukaan:**komposisi protokol.

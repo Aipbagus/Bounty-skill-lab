@@ -1,6 +1,6 @@
 # Arena Web3
 
-Metode uji kontrak hidup di Uji dalam `../hunt-methodology/SKILL.md` paket ini; berkas ini
+Metode uji kontrak hidup di Uji dalam `../../hunt-methodology/SKILL.md` paket ini; berkas ini
 katalog kelas web3-nya. Detail tiap kelas — contoh, korpus, cara
 seharusnya, jalur uji lengkap, pertahanan — di berkas detail di
 akhir; buka kelas yang disentuh target sebelum mengujinya.
@@ -34,7 +34,7 @@ telusuri aliran nilai ke batas terukur. Wiki sama: *"Start with the
 invariant… list every function that can change one side. The bug is
 almost always a path that changes the real balance or the stored
 value without the matching update."* Modul Uji Adversarial dan
-gerbang Validasi (Gate 8/8X/9) tetap berlaku penuh.
+gerbang Validasi (Gate 8/8X/9/10) tetap berlaku penuh.
 
 **Tool dasar:**Foundry (`forge test` fork lokal, `cast` state),
 Slither (lead, bukan bukti), Echidna/Medusa (fuzz invarian stateful

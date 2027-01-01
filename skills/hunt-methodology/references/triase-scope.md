@@ -178,8 +178,8 @@ dilanggar, dan bukti apa yang akan membuktikan/membantahnya.
 
 **Indeks kelas resmi — Katalog Bug (wajib dirujuk saat menyusun daftar
 hipotesis):**daftar hipotesis dossier dibangun dari model target
-dengan memilih kelas-kelas yang relevan dari **Katalog Bug**(repo
-`references/katalog.md + berkas arena`, lokal `~/workspace/references/katalog.md + berkas arena`; dibangun
+dengan memilih kelas-kelas yang relevan dari **Katalog Bug**
+(`katalog.md` + berkas arena; dibangun
 dari korpus bugbounty.wiki + ideasi API berbayar, dan ditetapkan
 operator sebagai acuan utama pemilihan kelas). Katalog tersusun
 kategori (Web / Web3 / Aplikasi) → permukaan (kontrak, API, edge/

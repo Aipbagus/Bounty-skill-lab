@@ -1,5 +1,7 @@
 # Detail Kelas 11–12 — BOLA/IDOR & Otorisasi Fungsi/Properti
 
+> Paket siap pakai: [WA-AUTH-01](metode-uji.md#routing-paket-ke-kelas)
+
 Katalog kelas: statistik wiki (dibaca 4 Des 2026), bentuk, severity, bukti minimum, alur uji, tool, contoh nyata, pola korpus, cara kerja seharusnya, pola berhasil, jalur uji per tahap, dan pola pertahanan sudut auditor.
 
 ---
@@ -9,7 +11,7 @@ Katalog kelas: statistik wiki (dibaca 4 Des 2026), bentuk, severity, bukti minim
 Permukaan terbesar kedua di korpus disclosed: broken access control
 adalah kelas terbanyak kedua di wiki (10.012 laporan, top $500k) dan
 IDOR disebut bugbounty.fyi sebagai kelas berbayar paling umum.
-Checklist 18 famili ada di `../web-api-audit/SKILL.md` dan detail famili —
+Checklist 18 famili ada di `../SKILL.md` dan detail famili —
 berkas ini memuat katalog kelas 11–12; setiap kelas menunjuk
 familinya dan memuat
 **alur uji**, **tool**(toolchain terpasang kami), dan **contoh
@@ -20,7 +22,7 @@ menangkap dan memutar ulang request; `curl` + skrip Python untuk
 otomasi uji; katana + gau (penemuan endpoint/URL historis); httpx
 (probing); nuclei + template (lead CVE/miskonfigurasi — bukan bukti);
 ffuf + SecLists (fuzzing parameter/konten); Dalfox (XSS); sqlmap
-(`python3 ~/workspace/tools/sqlmap`) untuk konfirmasi SQLi. Burp
+(`sqlmap`, bila tersedia secara lokal) untuk konfirmasi SQLi. Burp
 Suite tidak dipasang — ZAP menutup peran proxy-nya.
 
 ## Permukaan

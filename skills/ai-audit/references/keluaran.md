@@ -1,9 +1,11 @@
 # Arena AI — detail keluaran model (kelas 38)
 
+> Paket: [AI-OUT-01](metode-uji.md#routing-paket-ke-kelas)
+
 Detail kelas 38 (kebocoran lewat keluaran & jembatan ke kelas
 klasik): cara kerja seharusnya, pola berhasil yang dicari, jalur
 uji per sink keluaran, dan pola pertahanan sudut auditor. Bentuk
-umum, severity, bukti minimum, dan alur uji inti ada di `../ai-audit/SKILL.md`.
+umum, severity, bukti minimum, dan alur uji inti ada di `../SKILL.md`.
 
 ## Cara kerja seharusnya
 

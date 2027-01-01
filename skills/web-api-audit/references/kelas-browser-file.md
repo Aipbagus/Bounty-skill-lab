@@ -1,5 +1,7 @@
 # Detail Kelas 19–20 — Batas Kepercayaan Browser & Path Traversal/File
 
+> Paket siap pakai: [WA-REDIRECT-01, WA-CORS-01, WA-PATH-01](metode-uji.md#routing-paket-ke-kelas)
+
 Katalog kelas 19–20 lengkap (CORS/CSRF/postMessage/clickjacking/open redirect/CSPT; traversal/upload/zip-slip) dengan jalur uji dan pola pertahanan.
 
 ---

@@ -17,7 +17,7 @@ Aturan main: `../../../RULES.md`.
 | 5 | Canary | lead teratas | akun/objek/fork/data uji sendiri siap, pasangan kontrol | — |
 | 6 | Uji dalam + prove/escalate | invariant + canary | penyimpangan terukur atau mati beralasan; rantai hanya dari mata rantai terbukti | 45 mnt, retry maks 2 |
 | 7 | Artefak | hasil uji | perintah/berkas/angka + sha256, PoC dua kali hasil sama | — |
-| 8 | Validasi | artefak | 8 pertanyaan gerbang, Gate 8/9/10, dedup, fund-loss, matriks identitas | 30d/2m/5m/10m |
+| 8 | Validasi | artefak | 8 pertanyaan gerbang, Gate 8/8X/9/10, dedup, fund-loss, matriks identitas | 30 detik/2m/5m/10m |
 | 9 | Laporan | temuan tervalidasi | format venue, cek mesin lulus, keputusan submit/fee/KYC operator | — |
 
 Tutup ronde (bukan tahap hunt): cabut kredensial/token/objek uji yang
@@ -146,15 +146,15 @@ Jangan memuat semua paket sekaligus; muat sesuai fase dan permukaan.
 
 | Kebutuhan | Paket | Kapan |
 |---|---|---|
-| Discovery program baru / perubahan scope | `../program-radar/SKILL.md` | Triase, radar harian |
-| Target web3/kontrak | `../web3-audit/SKILL.md` + Uji dalam skill ini | tahap alur kita |
-| Target fitur AI/LLM | `../ai-audit/SKILL.md` | tahap alur kita |
-| Edge/domain/infra | `../infra-audit/SKILL.md` | tahap alur kita |
-| Program berjalan di Remedy | `../report-writing/SKILL.md` (bagian Remedy) | Triase sampai paket siap |
-| Permukaan target API (REST/GraphQL/WebSocket) | `../web-api-audit/SKILL.md` (bagian API) | tahap alur kita, mendalami web-api-audit |
-| Target web/API umum | `../web-api-audit/SKILL.md` | Uji dalam per famili |
-| Target aplikasi (mobile/desktop/ekstensi/wallet) | `../app-audit/SKILL.md` | tahap alur kita per platform |
-| Sebelum draf laporan ditulis | `../report-writing/SKILL.md` | Awal Laporan, selalu |
+| Discovery program baru / perubahan scope | `../../program-radar/SKILL.md` | Triase, radar harian |
+| Target web3/kontrak | `../../web3-audit/SKILL.md` + Uji dalam skill ini | tahap alur kita |
+| Target fitur AI/LLM | `../../ai-audit/SKILL.md` | tahap alur kita |
+| Edge/domain/infra | `../../infra-audit/SKILL.md` | tahap alur kita |
+| Program berjalan di Remedy | `../../report-writing/SKILL.md` (bagian Remedy) | Triase sampai paket siap |
+| Permukaan target API (REST/GraphQL/WebSocket) | `../../web-api-audit/SKILL.md` (bagian API) | tahap alur kita, mendalami web-api-audit |
+| Target web/API umum | `../../web-api-audit/SKILL.md` | Uji dalam per famili |
+| Target aplikasi (mobile/desktop/ekstensi/wallet) | `../../app-audit/SKILL.md` | tahap alur kita per platform |
+| Sebelum draf laporan ditulis | `../../report-writing/SKILL.md` | Awal Laporan, selalu |
 | Temuan kelas X ditemukan | Rangkai ke kelas tetangga (Validasi) lalu gerbang Validasi | Setiap kandidat |
 
 Pola desain bagian ini (frontmatter pemicu, load instruction,

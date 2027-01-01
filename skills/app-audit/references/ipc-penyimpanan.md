@@ -1,6 +1,8 @@
 # Detail Aplikasi — IPC/Deep Link & Penyimpanan/Transport (kelas 30–31)
 
-Cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap, dan pola pertahanan sudut auditor untuk kelas 30 (IPC, deep link & privileged bridge) dan 31 (penyimpanan lokal, log & transport). Inti kelas — bentuk umum, severity, bukti minimum, alur uji, tool, contoh nyata — ada di `../app-audit/SKILL.md`.
+> Paket: [APP-IPC-01, APP-STOR-01](metode-uji.md#routing-paket-ke-kelas)
+
+Cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap, dan pola pertahanan sudut auditor untuk kelas 30 (IPC, deep link & privileged bridge) dan 31 (penyimpanan lokal, log & transport). Inti kelas — bentuk umum, severity, bukti minimum, alur uji, tool, contoh nyata — ada di `../SKILL.md`.
 
 ## 30. IPC, deep link & privileged bridge
 

@@ -1,7 +1,22 @@
 ---
 name: hunt-methodology
 description: >-
-  Master bug bounty hunting workflow — arena scoring, fresh-delta targeting, Google-dork program discovery, dossier, expert learning, recon, deep testing (Web3 smart contract audit, Web2/API, app, AI/LLM), chaining, validation gate, firm-standard reporting. Platforms: Immunefi, Bugcrowd, HackerOne, Cantina, Sherlock, Code4rena, CodeHawks, Remedy, HackenProof, vendor VRP. Classes: accounting, access control, oracle/liquidation, reentrancy, signature replay, upgrade/governance, bridge, BOLA/IDOR, mass assignment, JWT/OAuth/SAML, SSRF, XSS, race condition, GraphQL, cache poisoning, request smuggling, subdomain takeover, CI/CD. Gates: tracker dedup (Gate 8), deprecation (Gate 9), current shipping release (Gate 10), fund-loss class, Impacts in Scope, pay-to-submit fee. Use for ANY bounty task: pilih program, hunt, audit kontrak, validasi temuan, PoC fork, laporan. Pemicu Indonesia: bug bounty, berburu bounty, audit kontrak, temuan, validasi, gerbang, laporan bounty, program baru, delta segar, fee submit.
+  Master bug bounty workflow: arena scoring, fresh-delta targeting,
+  program discovery, recon, deep testing (Web3, Web/API, app, AI/LLM),
+  chaining, validation gates, and reporting.
+  Platforms: Immunefi, Bugcrowd, HackerOne, Cantina, Sherlock, Code4rena,
+  CodeHawks, Remedy, HackenProof, and vendor VRPs.
+  Classes: accounting, access control, oracle/liquidation, reentrancy,
+  signature replay, upgrade/governance, bridge, BOLA/IDOR, mass assignment,
+  JWT/OAuth/SAML, SSRF, XSS, race condition, GraphQL, cache poisoning,
+  request smuggling, subdomain takeover, and CI/CD.
+  Gates: tracker dedup (8), public prior-art (8X), deprecation (9),
+  current shipping release (10), fund-loss class, impacts in scope,
+  and pay-to-submit fee.
+  Use for bounty program selection, hunting, contract audits, finding
+  validation, fork PoCs, and reports. Indonesian triggers: bug bounty,
+  berburu bounty, audit kontrak, temuan, validasi, gerbang, laporan bounty,
+  program baru, delta segar, fee submit.
 ---
 
 # Metodologi Hunt — satu alur, tidak memutar
@@ -39,9 +54,9 @@ Detail per tahap + routing + chaining: `references/alur-kita.md`.
    dari mata rantai terbukti dan tetap in-scope.
 7. **Artefak**— perintah/berkas/angka + sha256; PoC dua kali hasil sama;
    membaca saja bukan dicoba.
-8. **Validasi**— Gate 8 tracker, 9 deprecation, 10 rilis shipping,
+8. **Validasi**— Gate 8 tracker, 8X prior-art, 9 deprecation, 10 rilis shipping,
    duplikat diri, matriks identitas, fund-loss, 8 pertanyaan gerbang
-   (`../../RULES.md` §12) bertimer 30d/2m/5m/10m.
+   (`../../RULES.md` §11) bertimer 30 detik/2 menit/5 menit/10 menit.
 9. **Laporan**— format venue dulu (skill report-writing); submit, fee,
    KYC keputusan operator.
 

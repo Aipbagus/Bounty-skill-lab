@@ -1,5 +1,7 @@
 # Detail Kelas 17–18 — SSRF & XSS/DOM XSS
 
+> Paket siap pakai: [WA-XSS-01 dan WA-SSRF-01](metode-uji.md#routing-paket-ke-kelas)
+
 Katalog kelas 17–18 lengkap dengan jalur uji per tahap dan pola pertahanan sudut auditor.
 
 ---

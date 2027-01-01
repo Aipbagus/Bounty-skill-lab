@@ -123,7 +123,7 @@ operator.
 
 ## Toolchain
 
-Inventaris alat hidup di `~/workspace/tools/TOOLCHAIN-STATUS.md` dan REQUIREMENTS repo — skill ini hanya menunjuk, tidak menyalin daftar yang cepat basi. Cek status alat di sana sebelum hunt; alat belum terpasang mengikuti aturan cek-sebelum-install.
+Inventaris alat hidup di dokumentasi instalasi tool yang relevan — skill ini hanya menunjuk, tidak menyalin daftar yang cepat basi. Cek status alat di sana sebelum hunt; alat belum terpasang mengikuti aturan cek-sebelum-install.
 
 
 ## Anti-pattern (riset hunter + firma + pengalaman sendiri)

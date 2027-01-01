@@ -61,8 +61,12 @@ Recon dan uji dalam dicatat sebagai ledger unit × batas × kelas kelemahan, tia
 ### Checklist metode per program (mengikat, semua fase)
 Setiap hunt wajib punya checklist metode berupa **subset relevan
 terpilih skor permukaan, maks ±40 metode**, dipilih dari peta scope
-(lab: `runner.py checklist <program> <arena> [--maks 40]
-[--kata oracle,vault]`, tersimpan `riwayat/checklist/`). Sisanya
+Untuk membuat daftar dari file metode lokal, jalankan
+`python3 scripts/hunt.py checklist <methods.txt> --maks 40
+--kata oracle,vault` dari folder `hunt-methodology`; simpan hasilnya
+di workspace hunt, bukan di paket skill. Skrip ini hanya memberi
+peringkat kata kunci, bukan memilih atau memvalidasi kelas secara
+otomatis. Sisanya
 berstatus **tidak dipilih**dengan alasan satu baris — bukan vonis
 bersih/tidak berdampak, dan tetap bisa dipakai bila permukaan
 target cocok; metode lemah/tidak terpilih bukan jalur utama.

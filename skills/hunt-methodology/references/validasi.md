@@ -50,11 +50,7 @@ belum bergerak: jangan hunt ulang buta — pindah target atau lebarkan
 recon sebelum snapshot berikutnya. Untuk program continuous/retainer,
 diff ini berjalan berkala; untuk target sekali-hunt, jalankan sebelum
 sesi kedua. Diff-nya perbandingan mekanis dua snapshot, bukan
-penilaian model — model hanya memutuskan tindak lanjutnya. (Pola
-digabung dari skill `regression-hunting` di
-elementalsouls/Claude-BugHunter, ditulis ulang sebagai teks —
-pola, gerbang promosi Radar berlaku; lihat entri
-katalognya.)
+penilaian model — reviewer hanya memutuskan tindak lanjutnya.
 
 ### Revisit codebase yang sama sebagai strategi utama
 

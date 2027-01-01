@@ -1,6 +1,8 @@
 # Web3 detail — Akuntansi & kontrol akses (kelas 1–2)
 
-Detail kelas 1–2 dari `../web3-audit/SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat target menyentuh vault/share/reward atau otoritas/akun Solana.
+> Paket: [W3-ACC-01, W3-ACCESS-01](metode-uji.md#routing-paket-ke-kelas)
+
+Detail kelas 1–2 dari `../SKILL.md`: contoh nyata, pola korpus, cara kerja seharusnya, jalur uji lengkap, dan pola pertahanan. Buka saat target menyentuh vault/share/reward atau otoritas/akun Solana.
 
 ### 1. Accounting & invarians ekonomi
 - **Permukaan:**kontrak inti.

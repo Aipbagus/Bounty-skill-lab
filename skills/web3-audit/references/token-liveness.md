@@ -1,6 +1,8 @@
 # Web3 detail — Token & liveness (kelas 9–10)
 
-Detail kelas 9–10 dari `../web3-audit/SKILL.md`. Buka saat integrasi token tidak standar atau operasi inti bisa macet. Varian uji , ronde 2/7, dan catatan hunt ada di `../web3-audit/SKILL.md`.
+> Paket: [W3-TOKEN-01, W3-LIVE-01](metode-uji.md#routing-paket-ke-kelas)
+
+Detail kelas 9–10 dari `../SKILL.md`. Buka saat integrasi token tidak standar atau operasi inti bisa macet. Paket uji berada di `metode-uji.md`; alur hunt ada di `../../hunt-methodology/SKILL.md`.
 
 ### 9. Asumsi token & adaptor
 - **Permukaan:**integrasi.
@@ -67,7 +69,7 @@ Detail kelas 9–10 dari `../web3-audit/SKILL.md`. Buka saat integrasi token tid
 - **Jalur — Ketergantungan tunggal & saldo yang dipaksakan:**Seharusnya: Operasi inti tidak bergantung pada satu keeper/oracle/antrean tanpa jalur pemulihan atau batas waktu, dan logika tidak mengasumsikan saldo kontrak hanya berubah lewat fungsi resmi. Pola yang sering terjadi: Ether yang dipaksa masuk lewat selfdestruct atau alamat pra-hitung merusak asumsi kesetaraan saldo (saldo Ether tak terduga, SWC-132 di SWC Registry); selfdestruct yang tidak terlindungi juga merupakan entri akses tersendiri (SWC-106). Variasi uji: Di fork: paksa Ether masuk ke kontrak target lewat selfdestruct kontrak pendana dan lewat pengiriman ke alamat CREATE2 sebelum deployment, lalu jalankan operasi yang membaca saldo (distribusi proporsional, pemeriksaan ambang, penarikan sisa) dan amati penyimpangannya; hentikan keeper/oracle di test lokal dan ukur berapa lama operasi inti tetap bisa maju lewat jalur alternatif; kontrolnya adalah urutan yang sama tanpa injeksi saldo.
 - **Pola pertahanan (sudut auditor):**Pertahanan utama kelas ini adalah merancang agar satu kegagalan eksternal tidak pernah membekukan dana semua orang: SWC Registry (SWC-113) menetapkan pola pull over push — setiap pembayaran diisolasi menjadi transaksi yang diprakarsai penerimanya sendiri, bukan digabung dalam satu transaksi atau loop, dengan asumsi setiap external call dapat gagal dan kegagalannya ditangani; SWC-128 melarang loop atas array yang ukurannya tidak dikenal atau terus tumbuh, dan bila tak terhindarkan pemrosesan direncanakan tersebar lintas beberapa blok/transaksi agar tidak menabrak block gas limit. Dua pagar lain menutup sumber freeze yang kurang obvious: SWC-106 mengarahkan agar selfdestruct dihapus kecuali benar-benar diperlukan, dan bila diperlukan dilindungi skema multisig; SWC-132 melarang pemeriksaan kesetaraan ketat atas saldo Ether, karena Ether dapat dipaksa masuk lewat selfdestruct tanpa memicu fallback sehingga asumsi saldo eksak dapat berubah menjadi DoS permanen. Lapisan pendukungnya adalah jalur keluar darurat yang tetap hidup ketika jalur utama macet — penarikan individual yang tidak bergantung pada keberhasilan pihak lain — plus event dan pemantauan (per Trail of Bits) untuk mendeteksi antrean proses yang berhenti bergerak. Dalam laporan, auditor membuktikan di target: apakah distribusi memakai push dalam loop, apakah ada loop atas himpunan yang dapat ditumbuhkan pengguna, apakah selfdestruct dapat dipanggil tanpa persetujuan banyak pihak, dan apakah logika bergantung pada kesetaraan saldo — lalu merekomendasikan konversi ke pola pull dan pemecahan pemrosesan massal sebagai perbaikan liveness.
 
-Varian uji , penggalian ronde 2  dan ronde 7 , serta catatan hunt (kelas 1/2/4, Gate 8/8X/9, dana terdampak berlapis) ada di `../web3-audit/SKILL.md`.
+Paket uji tambahan ada di `metode-uji.md`; aturan Gate 8/8X/9/10 berlaku sesuai `../../../RULES.md`.
 
 ### 9. Asumsi token & adaptor
 Fee-on-transfer tak dihitung; rebasing; return value tak ditangani;

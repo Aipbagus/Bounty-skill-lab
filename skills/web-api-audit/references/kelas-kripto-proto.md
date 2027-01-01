@@ -1,5 +1,7 @@
 # Detail Kelas 23 & 39, Varian Oracle, Catatan Hunt, Ronde 2 & 7
 
+> Paket uji berada pada [WA-SQLI-01, WA-NOSQL-01](metode-uji.md#routing-paket-ke-kelas) untuk verifikasi sink saja.
+
 Kelemahan kriptografi, prototype pollution, varian penggalian oracle canary , catatan hunt, penggalian ronde 2 (honeypot/kontrol negatif/account-flow/transisi BOLA) dan ronde 7.
 
 ---

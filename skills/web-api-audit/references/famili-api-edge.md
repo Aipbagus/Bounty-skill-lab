@@ -346,7 +346,7 @@ halaman penanda jinak milik kita, dan tanpa menyentuh data pengguna
 asli.
 
 **Sering terlewat:**bucket artefak rilis yang bisa ditulisi (rantai
-kepercayaan update — pasangan modul supply-chain di `../hunt-methodology/SKILL.md` skill hunt);
+kepercayaan update — pasangan modul supply-chain di `../../hunt-methodology/SKILL.md` skill hunt);
 source map produksi yang memuat endpoint internal; subdomain staging
 yang mewarisi kepercayaan SSO domain utama.
 
@@ -406,7 +406,7 @@ error); tanpa sinyal, modul ini tidak menghabiskan time-box.
   ini: UcelX/captcha-solver (MIT) — lapisan integrasi saja, tanpa
   backend/kunci; penyelesaian live butuh provider milik sendiri.
 - **Konektor AI & aksi terdelegasi:**untuk fitur AI di dalam aplikasi
-  web, modul LLM di `../hunt-methodology/SKILL.md` skill hunt yang memimpin; tambahan di sini adalah
+  web, modul LLM di `../../hunt-methodology/SKILL.md` skill hunt yang memimpin; tambahan di sini adalah
   batas konektornya: izin dokumen/repositori yang ditarik atas nama
   pengguna, dan persetujuan manusia sebelum aksi berdampak — data atau
   kewenangan yang menyeberangi batas tenant adalah temuan, pengaruh
@@ -421,7 +421,7 @@ di seluruh permukaan yang sudah dipetakan bernilai jauh di atas
 instans pertamanya — tetapi setiap instans tetap dibuktikan dengan
 standar bukti di atas, bukan diasumsikan.
 
-Rangkaian lintas permukaan: temuan dari jalur aplikasi (../app-audit/SKILL.md)
+Rangkaian lintas permukaan: temuan dari jalur aplikasi (../../app-audit/SKILL.md)
 — endpoint yang hanya terlihat di aplikasi, token yang berlaku lintas
 klien, hasil job yang hidup lebih lama dari status keanggotaan —
 kembali ke famili 13 dan 16 di berkas ini; sebaliknya

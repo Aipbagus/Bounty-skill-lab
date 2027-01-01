@@ -5,7 +5,7 @@ Discovery saja; listing platform target tetap otoritas scope.
 
 ---
 
-<!-- sumber: skills/hunt/ (../program-radar/SKILL.md)../hunt-methodology/SKILL.md -->
+<!-- Radar adalah tahap triase, bukan pengganti validasi scope resmi. -->
 
 # Bugbounty.fyi — Radar Program & Perubahan Bug Bounty + Pembelajaran
 
@@ -34,13 +34,15 @@ Sumber diperiksa langsung (homepage, /changes, /changes.rss, /platforms, /faq, /
 
 bugbounty.fyi adalah **lapisan penemuan + tripwire, BUKAN otoritas**. Mengikuti aturan tetap: listing platform tujuan sendiri (scope, tabel reward, rules di Immunefi/Remedy/HackerOne/dst.) adalah satu-satunya otoritas. Situs ini sendiri menyatakan hal yang sama ("The program's own policy ... is the binding text"). Setiap item radar yang mau ditindaklanjuti wajib diverifikasi di listing resminya sebelum dossier/pipeline apa pun dimulai; jangan pernah mengutip angka fyi sebagai tabel reward final (pelajaran BOB/UFarm: headline menipu — verifikasi mekanisme reward selalu di sumber).
 
-## Pantauan harian (watcher)
+## Pantauan perubahan program
 
-- Skrip: `~/workspace/goals/immunefi-bug-bounty-hunting-chain/hidden_files/bugbounty-fyi-watch/fetch_changes.py` (stdlib Python saja; folder watch ini milik goal rantai hunting Immunefi). State: `state.json` di folder yang sama (`last_seen_id` = watermark GUID event).
-  - `python3 fetch_changes.py` → JSON item dengan id > watermark + flag `possible_gap` (true bila item tertua di feed sudah melewati watermark+1: sebagian event mungkin terlewat dari jendela feed ±100 item — laporkan celahnya apa adanya, jangan mengarang).
-  - `python3 fetch_changes.py --commit` → majukan watermark sesudah laporan terkirim (atau sesudah diputuskan tidak ada yang layak lapor).
-  - `--seed` hanya untuk setup awal.
-- Alur tiap run: fetch (peek) → terapkan filter relevansi di bawah → jika ada yang lolos, kirim SATU digest berbahasa Indonesia ke chat utama → commit. Jika tidak ada yang lolos: commit diam-diam, tanpa pesan. Jika fetch gagal dua kali: satu baris pemberitahuan kegagalan.
+Repo ini tidak menyertakan watcher feed atau penyimpanan watermark.
+Periksa feed/listing resmi secara manual, catat waktu pemeriksaan dan
+watermark yang benar-benar diberikan sumber, lalu bandingkan event yang
+terlihat sejak pemeriksaan terakhir. Bila jendela feed mungkin melewatkan
+event, catat sebagai celah; jangan mengarang perubahan atau menganggap
+tidak ada perubahan. `scripts/radar.py` hanya memberi skor pada JSON lokal
+dan tidak mengambil feed maupun mengirim digest.
 
 ### Filter relevansi (yang WAJIB dilaporkan)
 
@@ -71,7 +73,7 @@ Kelompokkan: **Program baru**/ **Reward naik**/ **Scope baru**/ **Berubah di por
 - Pintu dari beranda fyi: Newest reports (yang baru disclosed + payoutnya), Highest paid, Bug classes (XSS/IDOR/SSRF/dst. dengan semua laporan di belakangnya), Learning paths (jalur terurut pemula web → smart contract), Start here.
 - Pakai sebagai bahan Phase 1B (belajar dari laporan nyata yang terbayar: request, payload, rantai dampak) sebelum membangun pendekatan target baru — pola yang terbukti, bukan untuk menyalin scope/aturan (otoritas tetap listing program).
 - Kutip sebagai materi belajar, sebut tanggal akses; jangan jadikan angka wiki sebagai fakta program terkini.
-- Untuk mencocokkan FORMAT laporan sebelum menulis draf submit, pakai skill pendamping `../report-writing/SKILL.md` (tangga pencarian target → platform → kelas bug + FORMAT-CARD.md) — skill ini (radar) menanggung sisi radar/perubahannya, skill itu menanggung sisi format laporannya.
+- Untuk mencocokkan FORMAT laporan sebelum menulis draf submit, pakai skill pendamping `../../report-writing/SKILL.md` (tangga pencarian target → platform → kelas bug + FORMAT-CARD.md) — skill ini (radar) menanggung sisi radar/perubahannya, skill itu menanggung sisi format laporannya.
 
 ## Batas & kejujuran data
 

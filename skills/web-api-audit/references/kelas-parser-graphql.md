@@ -1,5 +1,7 @@
 # Detail Kelas 21–22 — Deserialisasi/XXE & GraphQL
 
+> Paket siap pakai: [WA-XXE-01, WA-GQL-01](metode-uji.md#routing-paket-ke-kelas)
+
 Katalog kelas 21A/21B dan 22 lengkap dengan jalur uji per tahap dan pola pertahanan sudut auditor.
 
 ---

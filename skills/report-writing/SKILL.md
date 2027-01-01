@@ -14,14 +14,14 @@ kode saja; penjelasan panjangnya di `references/`.
 
 - Venue melarang teks AI → operator menulis final sendiri; skill ini memberi format+fakta+PoC.
 - Kontrol negatif belum bersih → belum boleh klaim terbukti/reward.
-- Gate 8/9/10 belum dicek → jangan kirim.
+- Gate 8/8X/9/10 belum dicek → jangan kirim.
 - PoC belum dua kali hasil sama / matriks identitas bolong → belum siap tulis.
-- Delapan pertanyaan gerbang (`../../RULES.md` §12) belum semua "ya" → tahan.
+- Delapan pertanyaan gerbang (`../../RULES.md` §11) belum semua "ya" → tahan.
 
 ## 1. Alur kita — tahap 8 Validasi, tahap 9 Laporan
 
-1. **Validasi dulu**— 8 pertanyaan gerbang + Gate 8/9/10 (RULES §12) sebelum kalimat pertama.
-3. **Format venue**— field wajib, batas, severity, syarat PoC dari listing resmi.
+1. **Validasi dulu**— 8 pertanyaan gerbang + Gate 8/8X/9/10 (`RULES.md` §11) sebelum kalimat pertama.
+2. **Format venue**— field wajib, batas, severity, syarat PoC dari listing resmi.
 3. **Fakta terverifikasi**— fungsi/baris/angka persis dari artefak.
 4. **Struktur**— ringkasan, dampak, reproduksi, kontrol negatif, fund-loss, perbaikan.
 5. **Cek mesin**— `report_check.py` menolak seksi hilang/placeholder.

@@ -1,11 +1,11 @@
 # Gerbang Laporan — otomatis di awal Laporan
 
-Berkas ini BUKAN skill terpisah: alur hunt Laporan wajib menjalankannya sebelum draf pertama, untuk semua arena dan venue. Bagian Remedy dan katalog format laporan menyatu di sini. Pembuat PDF PoC: `make_poc_pdfs.py` di paket ini.
+Berkas ini BUKAN skill terpisah: alur hunt Laporan wajib menjalankannya sebelum draf pertama, untuk semua arena dan venue. Bagian Remedy dan katalog format laporan menyatu di sini. Paket ini tidak menyertakan pembuat PDF PoC; gunakan alat PDF lokal yang disetujui operator bila venue mensyaratkannya.
 
 
 ---
 
-<!-- sumber: skills/hunt/ (../report-writing/SKILL.md)../hunt-methodology/SKILL.md -->
+<!-- Jalankan setelah validasi pada hunt-methodology. -->
 
 # Riset Format Laporan — Samakan dengan Laporan Disclosed Sebelum Menulis
 
@@ -82,27 +82,27 @@ Kerangka yang dipertahankan rewrite wiki dari laporan aslinya, dan yang konsiste
 - Tidak ada artefak persis: tanpa nama fungsi/baris, tanpa tx hash, tanpa angka PoC, tanpa log run.
 - Klaim melebihi bukti PoC (kelas fund-loss atau severity di atas yang dibuktikan).
 - Ringkasan yang menjanjikan lebih dari isi; caveat disembunyikan di akhir atau tidak ada.
-- Pola prosa AI dari daftar humanizer (skill `writing_craft` §10): kontras "bukan X, tapi Y", penutup satu baris yang mengulang poin, pembuka panggung ("mari kita selami"), signifikansi yang digelembungkan, otoritas tanpa nama, dan bold dekoratif pada setiap butir — triager mengenali bentuk-bentuk ini sebelum menilai isi.
+- Hindari prosa templatis: kontras kosong ("bukan X, tapi Y"), penutup yang mengulang poin, pembuka panggung, klaim signifikansi berlebihan, otoritas tanpa nama, dan bold dekoratif. Utamakan fakta dan batas bukti.
 - Untuk program yang melarang laporan hasil AI (mis. Guardian Defender): teks prosa apa pun yang ditulis AI untuk disubmit — skill ini tetap wajib menyiapkan formatnya (kartu format + struktur/templat laporan) dan PoC beserta fakta terverifikasi, tetapi operator menulis teks finalnya sendiri dan submit adalah bagian operator; Muse tidak pernah submit ke program seperti itu.
 
 ## Aturan tabrakan (siapa mengalahkan siapa)
 
 1. **Format wajib platform mengalahkan pola wiki — dan alurnya diriset segar, bukan diasumsikan.**Remedy: enam header persis + ASCII-only + Title ≤150 / Content ≤15.000 karakter (skill laporan (Remedy)). Immunefi: template + redaksi Impacts in Scope program. HackerOne: struktur field platform. Program yang melarang laporan hasil AI (mis. Guardian): format/templat + PoC + fakta dari Muse, teks final dan submit oleh operator. Email self-hosted (Braavos/Fractal/Minara): "alurnya" adalah instruksi submit program itu sendiri (alamat, subjek, lampiran yang diminta) + contoh laporan email yang terbukti diterima di program serupa; bila keduanya tidak ada, kerangka DNA di atas dan labeli hipotesis di kartu.
-2. **Isi mengalahkan format.**Kartu format tidak pernah mengubah fakta, angka, atau kelas fund-loss; ia hanya mengatur penyajian. Gate 8 (dedup tracker) dan Gate 9 (depresiasi) tetap berjalan SEBELUM riset format — jangan memoles temuan yang mati.
+2. **Isi mengalahkan format.**Kartu format tidak pernah mengubah fakta, angka, atau kelas fund-loss; ia hanya mengatur penyajian. Gate 8 (dedup tracker), 8X (prior-art), 9 (deprecation), dan 10 (rilis shipping) tetap berjalan SEBELUM riset format — jangan memoles temuan yang mati.
 3. **Struktur boleh dipinjam, kalimat tidak.**Menyalin kalimat dari laporan disclosed = plagiarisme dan risiko deteksi duplikat/AI; yang dipinjam hanya kerangka, konvensi bukti, dan kalibrasi.
 
 ## Alur kerja (gate pra-draf, berlaku untuk setiap laporan)
 
-1. Temuan dinyatakan VALIDATED (PoC lolos + Gate 8/9 bersih) — riset format tidak mendahului validasi.
+1. Temuan dinyatakan VALIDATED (PoC lolos + Gate 8/8X/9/10 bersih) — riset format tidak mendahului validasi.
 2. Riset alur venue (objek A), lalu jalankan tangga pencarian; kumpulkan ≥3 kecocokan terbukti diterima (atau catat dengan jujur bila program/platform itu tidak punya laporan disclosed — tangga berhenti di anak tangga terakhir yang menghasilkan, dan kekosongannya dicatat di kartu).
 3. Tulis FORMAT-CARD.md di folder submission temuan itu.
 4. Draf ditulis mengikuti sintesis kartu + format wajib platform (oleh Muse sebagai paket; kecuali program yang melarang laporan hasil AI: Muse menyerahkan format/templat + PoC + fakta terverifikasi, operator menulis teks finalnya sendiri dan submit adalah bagian operator — Muse tidak submit). Untuk program seperti itu kartu format wajib diperluas jadi panduan submit: Muse mengecek bagaimana dan apa saja yang dibutuhkan untuk melapor di platform/host itu (aturan venue, field wajib, format/batas, pemetaan severity, syarat PoC/bukti, gerbang akun/KYC/fee, tenggat) dan menulis panduan langkah demi langkah berbahasa Indonesia sederhana — urutan isi per field, fakta apa masuk ke mana, lampiran apa, cek terakhir sebelum kirim — agar operator bisa menulis dan submit sendiri.
 5. Langkah reviewer memeriksa draf TERHADAP kartu: kerangka cocok? artefak persis hadir? dampak terkuantifikasi dan terbatas? limitasi terbuka? tidak ada kalimat salinan? Bila satu saja gagal, draf diperbaiki sebelum paket dinyatakan siap.
-6. **Lewatan humanize terakhir**(dari blader/humanizer v4.0.0 — daftar periksa lengkapnya di skill `writing_craft` §10): jalankan pada prosa draf untuk membunuh pola panggung yang dikenali triager sebagai teks AI — kontras "bukan X, tapi Y", kalimat penutup dramatis satu baris, signifikansi yang digelembungkan ("menandai momen penting", "stands as a testament"), otoritas pinjaman tanpa nama ("para ahli berpendapat"), frasa -ing dangkal yang ditempel ke fakta, kata stok AI (delve, crucial, pivotal), dan sisa wrapper chatbot. Aturan keras lewatan ini: hanya penyajian kata yang disentuh — tidak satu pun fakta, angka, nama fungsi/baris, hash, kutipan, atau kelas fund-loss boleh berubah atau hilang; sesudah lewatan, draf diverifikasi ulang terhadap blok FACTS beku dan kartu format sebelum paket dinyatakan siap.
+6. **Revisi keterbacaan terakhir:** sederhanakan frasa templatis, hilangkan pengulangan, dan pastikan setiap klaim memiliki bukti yang dirujuk. Hanya penyajian yang boleh berubah; fakta, angka, nama fungsi/baris, hash, kutipan, dan kelas fund-loss harus tetap sama. Setelah revisi, bandingkan lagi dengan blok FACTS dan kartu format.
 
 ---
 
-<!-- sumber: skills/hunt/ (../report-writing/SKILL.md)../hunt-methodology/SKILL.md -->
+<!-- Format venue menjadi input untuk laporan yang sudah tervalidasi. -->
 
 # Remedy Bug Bounty Submissions
 
@@ -172,7 +172,7 @@ CHECKLIST-SUBMIT.md for every package must carry the exact form-field values (ti
 
 - Build one POC.pdf for each submittable package, with run instructions and the full PoC source inside the PDF.
 
-- Build the PDFs with the local helper at ~/workspace/bug-bounty/make_poc_pdfs.py, and keep the original PoC sources in the package poc folder for local reference.
+- Build the PDF with an approved local PDF tool only when the venue requires it. Keep the original PoC source in the evidence package and verify the rendered document manually; this repository does not include a PDF builder.
 
 - Write a submit guide for each program that names the submit order and tells the user to attach the POC.pdf for each report.
 
@@ -210,10 +210,10 @@ CHECKLIST-SUBMIT.md for every package must carry the exact form-field values (ti
 
 ---
 
-<!-- sumber: skills/hunt/ (../hunt-methodology/references/katalog.md + berkas arena)06-format-../report-writing/SKILL.md -->
+<!-- Gunakan detail kelas dari katalog arena saat menulis dampak dan mitigasi. -->
 # 06 — Format Laporan: Anatomi, Penyesuaian Venue, Template
 
-Pasangan berkas ini: skill `../report-writing/SKILL.md` (riset format
+Pasangan berkas ini: skill `../SKILL.md` (riset format
 venue + laporan disclosed terbayar sebelum menulis draf, dengan
 FORMAT-CARD.md per paket). Berkas ini merangkum anatomi yang berlaku
 umum; **format wajib venue selalu mengalahkan pola umum ini**.

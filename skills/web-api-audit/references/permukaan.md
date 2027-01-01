@@ -16,12 +16,11 @@ browser (XSS/DOM, CORS, CSRF, postMessage, origin).
 
 **Tool dasar lokal:**ZAP (proxy `zap`), `curl`+Python, katana+gau,
 httpx, nuclei (lead, bukan bukti), ffuf+SecLists, Dalfox, sqlmap
-(`python3 ~/workspace/tools/sqlmap`). Burp tidak dipasang, ZAP
+(`sqlmap`, bila tersedia secara lokal). Burp tidak dipasang, ZAP
 menutup proxy-nya; tooling API terverifikasi di detail tooling.
 
 **Penggalian API berstatus KANDIDAT**sampai menghasilkan (atau
 terukur mencegah kesalahan pada) temuan nyata, dicatat
-tanggal/target/hasil. Riset `~/workspace/research_notes/api-skill-20261202/`
-dan `web2-app-ideation-20261130/`. Pola referensi ditulis ulang sebagai
+tanggal/target/hasil. Pola referensi ditulis ulang sebagai
 pola saja (AgntX-Hunter BP5 MIT; famili 13–18 vs OWASP WSTG
 CC-BY-SA-4.0 + PayloadsAllTheThings; playbook Cybermes Apache-2.0).

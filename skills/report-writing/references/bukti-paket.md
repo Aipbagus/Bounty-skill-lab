@@ -30,7 +30,8 @@ jangkar tabel+preseden, follow-up bernilai+SLA. Lab .
 Verification loop: cek yang didefinisikan proyek dijalankan dengan
 toolchain terpaku (build, tipe, lint, tes, keamanan, diff),
 pindai secret hanya mencetak berkas:baris. Gerbang klaim selesai
-menolak selesai tanpa bukti cek. Lab ...
+menolak selesai tanpa bukti cek. Validasi dilakukan pada paket bukti
+fixture lokal sebelum laporan dinyatakan siap.
 
 ## Mutu bukti
 

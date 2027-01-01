@@ -1,10 +1,12 @@
 # Arena AI — detail RAG & agen (kelas 36–37)
 
+> Paket: [AI-RAG-01, AI-AGENT-01, AI-ROOT-01](metode-uji.md#routing-paket-ke-kelas)
+
 Detail kelas 36 (otorisasi retrieval & isolasi tenant) dan 37
 (otorisasi tindakan agen & tool): cara kerja seharusnya, pola
 berhasil yang dicari, jalur uji per tahap, dan pola pertahanan
 sudut auditor. Bentuk umum, severity, bukti minimum, dan alur uji
-inti ada di `../ai-audit/SKILL.md`.
+inti ada di `../SKILL.md`.
 
 ## 36. Otorisasi retrieval & isolasi tenant
 

@@ -1,6 +1,8 @@
 # Detail Infra — Aset, Secrets & DNS (kelas 26–27)
 
-Penggalian kelas 26 dan 27 dari `../infra-audit/SKILL.md`: cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap (seharusnya/pola yang sering terjadi/variasi uji terkontrol), dan pola pertahanan sudut auditor. Angka teknik korpus bugbounty.wiki di bawah per pembacaan 4 Des 2026. Buka saat menguji eksposur aset/secrets/konfigurasi atau subdomain takeover, atau saat menulis rekomendasi perbaikan kedua kelas itu; ringkasan, alur uji inti, dan bukti minimum tetap di `../infra-audit/SKILL.md`.
+> Paket: [INFRA-ASSET-01, INFRA-DNS-01](metode-uji.md#routing-paket-ke-kelas)
+
+Penggalian kelas 26 dan 27 dari `../SKILL.md`: cara kerja seharusnya, pola berhasil yang dicari, jalur uji per tahap (seharusnya/pola yang sering terjadi/variasi uji terkontrol), dan pola pertahanan sudut auditor. Angka teknik korpus bugbounty.wiki di bawah per pembacaan 4 Des 2026. Buka saat menguji eksposur aset/secrets/konfigurasi atau subdomain takeover, atau saat menulis rekomendasi perbaikan kedua kelas itu; ringkasan, alur uji inti, dan bukti minimum tetap di `../SKILL.md`.
 
 ## 26. Eksposur aset, secrets & konfigurasi
 

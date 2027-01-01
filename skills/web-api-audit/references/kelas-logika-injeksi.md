@@ -1,5 +1,7 @@
 # Detail Kelas 15–16 — Logika Bisnis/Race/Asinkron & Injeksi
 
+> Paket siap pakai: [WA-EDGE-01](metode-uji.md#routing-paket-ke-kelas)
+
 Katalog kelas 15–16 lengkap dengan worksheet invarian, jalur uji per tahap, dan pola pertahanan sudut auditor.
 
 ---

@@ -42,10 +42,11 @@ Triase → scope → recon → mapping → discovery → canary → uji dalam
   bukan audit absolut — celah stateful/fork/auth/private-tracker disebut.
 
 ## 4. Gerbang sebelum paket
-Tracker repo target sudah melaporkan (Gate 8), versi deprecated (Gate 9),
-rilis yang sedang dikirim sudah diperbaiki (Gate 10), duplikat diri,
-impacts in scope, mekanik reward nyata, format venue. Paket yang menginap
-dicek ulang sebelum kirim.
+Tracker repo target sudah diperiksa (Gate 8), prior-art ekosistem publik
+dibandingkan (Gate 8X), versi deprecated (Gate 9), rilis yang sedang
+dikirim diperiksa (Gate 10), duplikat diri, impacts in scope, mekanik
+reward nyata, dan format venue. Paket yang menginap dicek ulang sebelum
+kirim.
 
 ## 5. Fee, KYC, submit — keputusan operator
 Fee tidak menghalangi hunt; fee diverifikasi dan dilaporkan lawan reward
@@ -92,7 +93,7 @@ buang jam menggali permukaan yang sejak awal tidak bisa dibuktikan.
 - Satu parameter/invariant: 45 menit tanpa kemajuan terukur → parkir
   beralasan, lanjut antrean berikutnya di target yang sama.
 - Validasi temuan bertimer: 30 detik reality check, 2 menit dampak,
-  5 menit dedup (Gate 8/9/10), 10 menit kualitas laporan.
+  5 menit dedup (Gate 8/8X/9/10), 10 menit kualitas laporan.
 Timebox mengatur urutan kerja, bukan memotong bukti: yang belum terbukti
 tetap Belum, bukan Mati.
 
@@ -102,7 +103,8 @@ tetap Belum, bukan Mati.
 3. PoC dua kali hasil sama + kontrol negatif bersih + artefak ber-hash?
 4. Matriks identitas lengkap untuk klaim otorisasi (atau celahnya ditulis)?
 5. Dampak terbukti sebesar klaim; kelas fund-loss tidak melebihi PoC?
-6. Gate 8 tracker, Gate 9 deprecation, Gate 10 rilis shipping bersih?
+6. Gate 8 tracker, Gate 8X prior-art, Gate 9 deprecation, Gate 10 rilis
+   shipping sudah diperiksa?
 7. Bukan duplikat diri dan bukan known-issue publik?
 8. Format venue, severity, fee/KYC/submit sudah jelas keputusan operator?
 Satu saja "tidak/belum" → belum siap tulis/kirim; perbaiki atau turunkan
